@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Let Go</title>
+<meta name="claude:search" content="Let Go is a one-thumb arcade game. Hold to swing around a star, let go to fly to the next, and climb faster than the rising water. Fills a phone screen, bold blue with white stars and a round character with eyes; also known as a swing, orbit or grapple climber.">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<style>
+@font-face{font-family:"Dela Gothic One";src:url(dela.woff2) format("woff2");font-display:block}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#2b49e8;overflow:hidden;overscroll-behavior:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:pointer;outline:0}
+button{position:fixed;right:12px;bottom:12px;width:48px;height:48px;border:0;border-radius:14px;background:#07103f55;padding:12px;cursor:pointer}
+button svg{display:block;width:24px;height:24px;stroke:#fff;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+button[aria-pressed=true] .on{display:none}button[aria-pressed=false] .off{display:none}
+button:focus-visible{outline:3px solid #fff}
+</style></head><body>
+<div id="stage"><canvas id="c" tabindex="0" aria-label="Game area"></canvas></div>
+<button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M17 9q2 3 0 6"/><path class="off" d="M17 9l5 6M22 9l-5 6"/></svg></button>
+<script>
+{
+let H=800
+const W=600,TAU=Math.PI*2,STEP=1/120
+const cv=document.getElementById('c'),x=cv.getContext('2d'),stage=document.getElementById('stage')
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches
+const rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),lerp=(a,b,t)=>a+(b-a)*t
+const dist=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
+let mem={}
+try{mem=JSON.parse(localStorage.getItem('let-go'))||{}}catch{}
+const save=()=>{try{localStorage.setItem('let-go',JSON.stringify(mem))}catch{}}
+
+let ac=null
+const wake=()=>{try{ac=ac||new AudioContext();if(ac.state==='suspended')ac.resume()}catch{}}
+const tone=(f,to,d,type='sine',v=.15,at=0)=>{
+  if(!ac||mem.mute||ac.state!=='running')return
+  const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain()
+  o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d)
+  g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d)
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)
+}
+const scale=[0,2,4,7,9]
+const note=n=>262*2**((scale[n%5]+12*Math.min(2,Math.floor(n/5)))/12)
+
+let parts=[],shake=0,stop=0,pops=[]
+const burst=(px,py,n,color,sp=300,r=8)=>{for(let i=0;i<n;i++){const a=rnd(0,TAU),s=rnd(.2,1)*sp;parts.push({x:px,y:py,vx:Math.cos(a)*s,vy:Math.sin(a)*s,r:rnd(.4,1)*r,life:1,d:rnd(1.6,3.2),color})}}
+const ring=(px,py,r,color)=>pops.push({x:px,y:py,r,color,t:0})
+const disc=(px,py,r,c)=>{x.fillStyle=c;x.beginPath();x.arc(px,py,Math.max(0,r),0,TAU);x.fill()}
+const text=(s,px,py,size,c)=>{x.font=size+'px "Dela Gothic One",Impact,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillStyle=c;x.fillText(s,px,py)}
+const body=(o,r,c,ink,lx,ly,dead)=>{
+  const s=clamp(Math.hypot(o.vx,o.vy)/2600,0,.24),a=Math.atan2(o.vy,o.vx)
+  x.save();x.translate(o.x,o.y);x.rotate(a);x.scale(1+s,1-s);disc(0,0,r,c);x.restore()
+  const m=Math.hypot(lx,ly)||1,ex=lx/m*r*.28,ey=ly/m*r*.28
+  for(const k of[-1,1]){
+    const cx=o.x+ex+k*r*.36,cy=o.y+ey-r*.08
+    if(dead){x.strokeStyle=ink;x.lineWidth=r*.14;x.beginPath();x.moveTo(cx-r*.17,cy-r*.17);x.lineTo(cx+r*.17,cy+r*.17);x.moveTo(cx+r*.17,cy-r*.17);x.lineTo(cx-r*.17,cy+r*.17);x.stroke()}
+    else{x.fillStyle=ink;x.beginPath();x.ellipse(cx,cy,r*.15,r*.26,0,0,TAU);x.fill()}
+  }
+}
+
+const swing={
+  id:'swing',name:'Let Go',how:['Hold to grab the lit star. Let go to fly.','Stay above the water.'],bg:'#2b49e8',ink:'#07103f',
+  init(){
+    this.p={x:190,y:0,vx:0,vy:-480};this.pegs=[{x:300,y:0,seen:1}];this.top=0;this.cam=-H*.6;this.tide=H*.4+240;this.mark=mem.swing||0;this.passed=false;this.time=0;this.score=0;this.held=true;this.got=0;this.hook=this.pegs[0];this.L=110;this.sense=1;this.trail=[]
+    this.grow()
+  },
+  grow(){while(this.pegs.at(-1).y>this.cam-300){const l=this.pegs.at(-1),gap=rnd(120,165)+Math.min(45,this.score*.12);let nx;do nx=rnd(135,465);while(Math.abs(nx-l.x)<70);this.pegs.push({x:nx,y:l.y-gap,seen:0})}},
+  near(){let b=null,m=250;for(const g of this.pegs){const k=dist(g,this.p);if(k<m){m=k;b=g}}return b},
+  grab(){
+    const g=this.near();if(!g)return
+    this.hook=g;const p=this.p,rx=p.x-g.x,ry=p.y-g.y
+    this.sense=rx*p.vy-ry*p.vx>=0?1:-1;this.L=clamp(Math.hypot(rx,ry),66,112)
+    if(!g.seen){g.seen=1;this.got++}
+    buzz(12);ring(g.x,g.y,16,'#ffe14d');tone(note(this.got%15),note(this.got%15)*1.02,.2,'triangle',.2)
+  },
+  move(){},
+  down(){this.held=true;if(!this.hook)this.grab()},
+  up(){this.held=false;if(this.hook){this.hook=null;burst(this.p.x,this.p.y,8,'#ffffff',190,6);tone(330,760,.13,'sine',.14)}},
+  step(d){
+    const p=this.p,S=Math.min(720,510+this.score*.5);this.time+=d
+    if(this.held&&!this.hook)this.grab()
+    if(this.hook){
+      const g=this.hook,rx=p.x-g.x,ry=p.y-g.y,m=Math.hypot(rx,ry)||1,ux=rx/m,uy=ry/m,k=1-Math.exp(-16*d),pull=clamp((this.L-m)*9,-S,S)
+      const inward=S*S/m
+      p.vx=lerp(p.vx,-uy*this.sense*S+ux*pull,k)-ux*inward*d;p.vy=lerp(p.vy,ux*this.sense*S+uy*pull,k)-uy*inward*d
+    }else p.vy+=560*(S/510)**2*d
+    p.x+=p.vx*d;p.y+=p.vy*d
+    if(p.x<20||p.x>W-20){p.x=clamp(p.x,20,W-20);p.vx*=-.9;this.sense*=-1;tone(180,130,.06,'sine',.1)}
+    if(p.y<this.top)this.top=p.y
+    this.score=Math.floor(-this.top/10)
+    if(this.mark>20&&!this.passed&&this.score>this.mark){this.passed=true;burst(p.x,p.y,30,'#ffe14d',520,10);buzz([20,40,20]);[0,2,4].forEach((n,i)=>tone(note(n+5),note(n+5),.18,'triangle',.16,i*.08))}
+    this.cam=Math.min(this.cam,lerp(this.cam,p.y-H*.5,1-Math.exp(-5*d)))
+    this.tide=Math.min(this.tide-Math.min(230,48+this.time*2.1)*d,this.cam+H+90)
+    this.grow();this.pegs=this.pegs.filter(g=>g.y<this.tide+60||g===this.hook)
+    this.trail.push({x:p.x,y:p.y});if(this.trail.length>50)this.trail.shift()
+    if(p.y>this.tide){burst(p.x,this.tide,26,'#9fe8ff',520,11);die()}
+  },
+  draw(){
+    for(let i=0;i<26;i++){const y=((i*137-this.cam*.3)%(H+20)+H+20)%(H+20);disc((i*223)%W,y,1.5+i%3,'#6f86ff')}
+    x.save();x.translate(0,-this.cam)
+    if(this.mark>20){const y=-this.mark*10;x.strokeStyle='#ffe14d99';x.lineWidth=5;x.lineCap='round';x.setLineDash([2,15]);x.beginPath();x.moveTo(10,y);x.lineTo(W-10,y);x.stroke();x.setLineDash([]);text('Best',46,y-20,20,'#ffe14d')}
+    const p=this.p,n=this.hook||this.near()
+    if(n){x.strokeStyle=this.hook?'#ffe14d':'#ffffff66';x.lineWidth=this.hook?6:4;x.lineCap='round';x.setLineDash(this.hook?[]:[2,13]);x.beginPath();x.moveTo(p.x,p.y);x.lineTo(n.x,n.y);x.stroke();x.setLineDash([])}
+    for(const g of this.pegs){
+      if(state==='ready'&&g.y-this.cam<H*.36)continue
+      const lit=g===n,R=lit?23:17;x.save();x.translate(g.x,g.y);x.rotate(g.y*.1+(lit?clock*1.5:0));x.fillStyle=lit?'#ffe14d':g.seen?'#7f93ff':'#ffffff';x.beginPath()
+      for(let i=0;i<10;i++){const r=i%2?R*.55:R,a=i*TAU/10;x.lineTo(Math.cos(a)*r,Math.sin(a)*r)}
+      x.lineJoin='round';x.lineWidth=7;x.strokeStyle=x.fillStyle;x.closePath();x.fill();x.stroke();x.restore()
+    }
+    this.trail.forEach((q,i)=>{if(i%4===0)disc(q.x,q.y,i*.34,'#ffffff30')})
+    body(p,21,'#ffffff',this.ink,p.vx,p.vy,state==='dead')
+    x.fillStyle='#7fe0ff';x.beginPath();x.moveTo(0,this.cam+H+400)
+    for(let i=0;i<=30;i++)x.lineTo(i*20,this.tide+Math.sin(i*.7+clock*3)*9)
+    x.lineTo(W,this.cam+H+400);x.fill()
+    x.restore()
+  }
+}
+
+const G=swing,buzz=p=>{if(!mem.mute)try{navigator.vibrate?.(p)}catch{}}
+let state='ready',clock=0,deadAt=0,fresh=false
+const reset=()=>{parts=[];pops=[];shake=stop=0;G.init();state='ready'}
+const die=()=>{
+  if(state!=='play')return
+  state='dead';deadAt=clock;fresh=G.score>(mem[G.id]||0)
+  if(fresh){mem[G.id]=G.score;save()}
+  shake=22;buzz(90);tone(300,45,.45,'sawtooth',.14)
+}
+const press=(p,touch)=>{
+  wake()
+  if(state==='dead'){if(clock-deadAt<.4)return;reset()}
+  if(state==='ready')state='play'
+  G.down(p,touch)
+}
+const at=e=>{const r=cv.getBoundingClientRect(),s=view();return{x:(e.clientX-r.left-s.ox)/s.k,y:(e.clientY-r.top-s.oy)/s.k}}
+const fit=()=>{H=clamp(W*stage.clientHeight/(stage.clientWidth||1),800,1400)}
+const view=()=>{const w=stage.clientWidth,h=stage.clientHeight,k=Math.min(w/W,h/H);return{k,ox:(w-W*k)/2,oy:(h-H*k)/2,w,h}}
+let pid=null
+cv.addEventListener('pointerdown',e=>{if(e.button||pid!==null)return;e.preventDefault();cv.focus({preventScroll:true});pid=e.pointerId;try{cv.setPointerCapture(pid)}catch{}press(at(e),e.pointerType!=='mouse')})
+cv.addEventListener('pointermove',e=>{const t=e.pointerType!=='mouse';if(!t||e.pointerId===pid)G.move(at(e),t)})
+const lift=e=>{if(e.pointerId===pid){pid=null;G.up()}}
+cv.addEventListener('pointerup',lift);cv.addEventListener('pointercancel',lift)
+cv.addEventListener('contextmenu',e=>e.preventDefault())
+addEventListener('keydown',e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey)return
+  if(e.code==='KeyM'){document.getElementById('mute').click();return}
+  if(e.target.tagName==='BUTTON'&&/Space|Enter/.test(e.code))return
+  if(e.code!=='Space')return
+  e.preventDefault();if(!e.repeat)press(G.p,false)
+})
+addEventListener('keyup',e=>{if(e.code==='Space')G.up()})
+addEventListener('blur',()=>{pid=null;if(state==='play')G.up()})
+const mb=document.getElementById('mute');mb.setAttribute('aria-pressed',!!mem.mute)
+mb.addEventListener('click',()=>{mem.mute=!mem.mute;mb.setAttribute('aria-pressed',mem.mute);save();mb.blur()})
+
+const tick=d=>{
+  clock+=d
+  if(stop>0){stop-=d;return}
+  if(state==='play')G.step(d)
+  shake*=Math.exp(-9*d)
+  for(const q of parts){q.x+=q.vx*d;q.y+=q.vy*d;q.vx*=1-3*d;q.vy*=1-3*d;q.life-=q.d*d}
+  parts=parts.filter(q=>q.life>0)
+  for(const q of pops)q.t+=d*3.5
+  pops=pops.filter(q=>q.t<1)
+}
+const render=()=>{
+  const v=view(),r=Math.min(2,devicePixelRatio||1),bw=Math.round(v.w*r),bh=Math.round(v.h*r)
+  if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
+  x.setTransform(r,0,0,r,0,0);x.fillStyle=G.bg;x.fillRect(0,0,v.w,v.h)
+  const s=calm?0:shake
+  x.translate(v.ox+rnd(-s,s)*v.k,v.oy+rnd(-s,s)*v.k);x.scale(v.k,v.k)
+  x.save();x.beginPath();x.rect(0,-v.oy/v.k,W,v.h/v.k+20);x.clip()
+  x.fillStyle='#3353f2';x.fillRect(0,-H,W,H*3)
+  if(state==='play')text(G.score,300,H*.2,190,'#4a69ff')
+  G.draw()
+  const cy=-G.cam
+  for(const q of parts){x.globalAlpha=Math.min(1,q.life*2);disc(q.x,q.y+cy,q.r*q.life,q.color)}
+  x.globalAlpha=1
+  for(const q of pops){x.globalAlpha=1-q.t;x.strokeStyle=q.color;x.lineWidth=9*(1-q.t);x.beginPath();x.arc(q.x,q.y+cy,q.r+q.t*70,0,TAU);x.stroke()}
+  x.globalAlpha=1
+  const light='#ffffff'
+  if(state==='ready'){const y=H*.14;text(G.name,300,y,92,light);G.how.forEach((l,i)=>text(l,300,y+82+i*32,21,light));if(mem.swing)text('Best '+mem.swing,300,y+164,28,'#ffe14d')}
+  if(state==='dead'){
+    const e=Math.min(1,(clock-deadAt)*6),py=G.p.y-G.cam,home=py<H/2?H*.72:H*.3,y=lerp(home+40,home,e)
+    x.globalAlpha=e;x.fillStyle=G.ink;x.beginPath();x.roundRect(110,y-118,380,236,30);x.fill()
+    text(G.score,300,y-42,100,'#ffffff');text(fresh?'New best!':'Best '+(mem[G.id]||0),300,y+32,26,fresh?'#ffe14d':'#ffffff');text(matchMedia('(pointer:coarse)').matches?'Tap to go again':'Click to go again',300,y+76,20,'#ffffff');x.globalAlpha=1
+  }
+  x.restore()
+}
+let then=0,left=0
+const loop=t=>{const d=Math.min(.05,(t-then)/1000);then=t;if(!window.bot){left+=d;while(left>=STEP){tick(STEP);left-=STEP}}render();requestAnimationFrame(loop)}
+fit();reset()
+addEventListener('resize',()=>{fit();if(state!=='play')reset()})
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ac?.suspend();else ac?.resume()})
+document.fonts?.load('20px "Dela Gothic One"')
+window.lab={G,tick,press,reset,get H(){return H},get state(){return state},STEP}
+requestAnimationFrame(loop)
+}
+</script></body></html>
