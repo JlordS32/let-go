@@ -2,6 +2,12 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.17.1
+
+- The water is blue again, with pale foam. It keeps the toothed waves and the watching eyes
+- The first card choice comes at 300 points instead of 150, or at 150 and 400 when starting from a later place
+- The screen no longer shakes behind the card choice or the pause screen
+
 ## 0.17
 
 - Momentum: stay on a star past 0.65 seconds and the swing winds up. A full wind-up takes about 2.3 seconds and throws the ball about three times as far, while the water rises faster

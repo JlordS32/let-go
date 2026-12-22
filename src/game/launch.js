@@ -29,8 +29,8 @@ const vary = () => {
   if (g) g.kind = any(OPENERS)
 }
 
-const FIRST = [150],
-  HEADSTART = [40, 160]
+const FIRST = [300],
+  HEADSTART = [150, 400]
 
 const climbed = () => G.score - G.begin
 

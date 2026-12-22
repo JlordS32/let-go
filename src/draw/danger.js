@@ -1,5 +1,7 @@
 const DANGER = '#ff3348',
-  PIT = '#1b0716'
+  PIT = '#1b0716',
+  FOAM = '#a9ecff',
+  DEEP = '#0b2f86'
 
 const barb = (r) => {
   glow(x, 0, 0, r * 3.1 + 5 * Math.sin(clock * 6), DANGER, 0.9)
@@ -21,7 +23,7 @@ const barb = (r) => {
   x.restore()
 }
 
-const glare = (px, py, z, open = 1, look = 0) => {
+const glare = (px, py, z, open = 1, look = 0, pupil = DANGER) => {
   for (const e of [-1, 1]) {
     x.save()
     x.translate(px + e * 9 * z, py)
@@ -32,14 +34,14 @@ const glare = (px, py, z, open = 1, look = 0) => {
     x.arc(0, -2, 7, 0, Math.PI)
     x.closePath()
     x.fill()
-    disc(look * 2.4, 1.2, 2.7, DANGER)
+    disc(look * 2.4, 1.2, 2.7, pupil)
     x.restore()
   }
 }
 
 const peril = (y, left, wide, low, t, w, near, px) => {
-  const body = tint(tint(w.sea[2], '#160a2e', 0.72), PIT, near * 0.45),
-    back = tint(w.sea[2], '#160a2e', 0.4),
+  const body = tint(tint(w.sea[2], '#1c62d8', 0.8), DEEP, 0.35 + near * 0.3),
+    back = tint(tint(w.sea[1], '#4fb4ff', 0.75), DEEP, near * 0.2),
     end = left + wide
   const crest = (n, high, lean, speed, lift) => {
     const go = (((t * speed) % n) + n) % n
@@ -59,15 +61,15 @@ const peril = (y, left, wide, low, t, w, near, px) => {
   }
   x.save()
   x.lineJoin = 'round'
-  streak(x, 300, y - 6, 520, 120 + near * 90, DANGER, 0.45 + near * 0.55)
+  streak(x, 300, y - 6, 520, 120 + near * 90, '#4fb4ff', 0.45 + near * 0.55)
   crest(74, 48 + near * 18, 0.16, -38, 2)
   x.fillStyle = back
   x.fill()
   crest(58, 36 + near * 20, 0.2, 64, 12)
-  x.strokeStyle = DANGER + '55'
+  x.strokeStyle = FOAM + '55'
   x.lineWidth = 20
   x.stroke()
-  x.strokeStyle = DANGER
+  x.strokeStyle = FOAM
   x.lineWidth = 8
   x.stroke()
   x.fillStyle = body
@@ -76,9 +78,9 @@ const peril = (y, left, wide, low, t, w, near, px) => {
     const k = clamp((near - 0.12) * 2.2, 0, 1),
       blink = (t * 0.31) % 1 > 0.965 ? 0.12 : 1,
       u = clamp(px, 110, 490)
-    glow(x, u, y + 84, 150, DANGER, k * 0.9)
+    glow(x, u, y + 84, 150, '#4fb4ff', k * 0.9)
     x.globalAlpha = k
-    glare(u, y + 84, 2.5 + near, blink * k, Math.sin(t * 1.3) * 0.6)
+    glare(u, y + 84, 2.5 + near, blink * k, Math.sin(t * 1.3) * 0.6, DEEP)
     x.globalAlpha = 1
   }
   x.restore()

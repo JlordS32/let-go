@@ -81,7 +81,7 @@ const scene = () => {
   dusk += ((state === 'ready' ? 0 : 1) - dusk) * follow(0.06)
   x.fillStyle = paintSky(x, G.turn < 1 ? G.from : G.stage, v.h, dusk)
   x.fillRect(0, 0, v.w, v.h)
-  const s = calm ? 0 : shake
+  const s = calm || paused ? 0 : shake
   x.translate(v.ox + rnd(-s, s) * v.k, v.oy + rnd(-s, s) * v.k)
   x.scale(v.k, v.k)
   x.save()
