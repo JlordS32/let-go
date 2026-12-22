@@ -19,7 +19,7 @@ const main = async () => {
     for (const q of m.week.list) q.n = 1e9
     m.chests = 0
     const first = lab.settle()
-    r['daily rewards pay 200 stars and a chest'] = first.won === 200 && m.chests === 1
+    r['daily rewards pay 190 stars and a chest'] = first.won === 190 && m.chests === 1
     r['streak starts'] = m.streak.n === 1
     r['rewards pay only once'] = lab.settle().won === 0 && m.chests === 1
     m.day.id--
@@ -31,7 +31,7 @@ const main = async () => {
     r['streak grows the next day'] = m.streak.n === 2
     for (const q of m.week.list) q.p = q.n
     const week = lab.settle()
-    r['weekly rewards pay 1,000 stars and three chests'] = week.won >= 1000 && week.chests >= 3
+    r['weekly rewards pay 500 stars and three chests'] = week.won >= 500 && week.chests >= 3
     m.chests = 0
     return r
   })
@@ -174,7 +174,7 @@ const main = async () => {
   await tab.click('#shut')
   await tab.waitForTimeout(700)
   expect(
-    'new keepsakes arrive on the home screen',
+    'new keepsakes arrive on the island page',
     await tab.evaluate(() => lab.isle().seen === 3 && lab.state === 'ready'),
   )
   await tab.click('#play')

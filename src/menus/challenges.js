@@ -18,7 +18,7 @@ Object.assign(views, {
           n === 3
             ? 'All done, chest won'
             : w === 'day'
-              ? 'Finish all three for a chest'
+              ? 'Finish all three for a chest and three more'
               : 'Finish all three for 3 chests',
         ),
       )

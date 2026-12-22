@@ -17,6 +17,15 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Which stars and dangers appear, entering a biome | `run/level.js` |
 | Nitro, comet, power-up effects, water coins | `run/boosts.js` |
 | Being hit, hearts | `run/hits.js` |
+| Special stretches | `run/stretches.js` |
+| Halfway prizes and first-time labels | `run/halfway.js` |
+| Danger look and the water in a run | `draw/danger.js` |
+| Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
+| Starting biome, score climbed, first cards | `game/launch.js` |
+| Daily gifts | `game/daily-gift.js` |
+| Sets, tries and purchases | `content/sets.js`, `game/store.js`, `menus/sets.js` |
+| Ads | `game/ads.js`, `android/app/src/full` |
+| Menu background | `menus/look.js` |
 | Biome challenge progress | `run/quests.js` |
 | Grabbing, letting go, and everything that moves each step | `run/play.js` |
 | Drawing a run | `run/paint.js`, and `run/hud.js` for score, hearts and counters |

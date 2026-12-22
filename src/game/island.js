@@ -240,100 +240,17 @@ const isleDraw = (o = {}) => {
   for (const q of isleFlat(o)) q.f()
 }
 
-const isleHome = { y: 0, k: 1, born: null, sink: 0, back: 9 }
+let tideOut = 0
 
-const measureHome = () => {
-  const b = $('home')?.getBoundingClientRect(),
-    v = view()
-  if (!b || !b.height) return
-  const top = (b.top - v.oy) / v.k,
-    room = top - (H / 2 + 60)
-  isleHome.k = clamp(room / 350, 0.5, 1)
-  isleHome.y = top - (land() * 0.34 + 34) * isleHome.k
-}
-
-const isleShore = (d) => {
-  if (state === 'ready' && !isleHome.y) measureHome()
-  if (state === 'ready') isleHome.sink = 0
-  else if (state === 'play' && isleHome.sink < 1) isleHome.sink += d * 1.6
+const menuShore = (d) => {
+  if (state === 'ready') tideOut = 0
+  else if (state === 'play' && tideOut < 1) tideOut += d * 1.6
   else return
-  if (isleHome.sink >= 1 || !isleHome.y) return
-  const I = isle(),
-    far = Math.min(mem.far || 0, keepsakes.length - 1)
-  if (far > I.seen && !isleHome.born && state === 'ready' && !panel) {
-    isleHome.born = { from: I.seen, t: -0.6 }
-    I.seen = far
-    save()
-  }
-  if (isleHome.born) {
-    const was = isleHome.born.t
-    isleHome.born.t += d
-    const n = far - isleHome.born.from
-    for (let i = 0; i < n; i++) if (was < i * 0.5 + 0.7 && isleHome.born.t >= i * 0.5 + 0.7) landed()
-    if (isleHome.born.t > n * 0.5 + 1.2) isleHome.born = null
-  }
-  if (I.runs !== mem.stat.runs && state === 'ready' && !panel) {
-    if (I.runs != null) {
-      isleHome.back = -0.5
-      for (const b of folk) {
-        b.nap = 0
-        b.love = 1.4
-      }
-    }
-    I.runs = mem.stat.runs
-    save()
-  }
-  if (isleHome.back < 2) {
-    const was = isleHome.back
-    isleHome.back += d
-    if (was < 0 && isleHome.back >= 0) climb5(4, 4, 0.12)
-  }
-  roamers(d)
-  const e = isleHome.sink ** 2,
-    y = isleHome.y + e * 700
-  sea(
-    x,
-    y + 6,
-    -60 - view().ox / view().k,
-    W + 120 + (view().ox / view().k) * 2,
-    H * 1.6 + 800,
-    0,
-    clock,
-    1,
-    worlds[0],
-  )
-  x.save()
-  x.translate(300, y)
-  x.scale(isleHome.k, isleHome.k)
-  isleDraw({ born: isleHome.born, young: clamp(isleHome.back * 1.6, 0, 1) })
-  x.restore()
-}
-
-const landed = () => {
-  thud(1.3, 0.5)
-  climb5(5, 6, 0.18)
-  buzz([30, 20, 50])
-}
-
-const greet = (p) => {
-  const k = isleHome.k
-  let near = null,
-    m = 44
-  for (const b of folk) {
-    const [u, v] = spot(b.u, b.v),
-      d = Math.hypot(300 + u * k - p.x, isleHome.y + (v - 22) * k - p.y) / k
-    if (d < m) {
-      m = d
-      near = b
-    }
-  }
-  if (near) cheerUp(near)
-  else show('isle')
-}
-
-const onIsle = (p) => {
-  if (state !== 'ready' || !isleHome.y) return false
-  const u = (p.x - 300) / (land() * isleHome.k),
-    v = (p.y - isleHome.y + 14) / (land() * 0.5 * isleHome.k)
-  return u * u + v * v < 1
+  if (tideOut >= 1) return
+  const k = clamp(mem.menu || 0, 0, mem.far || 0),
+    deep = (n) => tint(flat(k), '#151a50', n),
+    side = view().ox / view().k
+  sea(x, H * 0.7 + tideOut ** 2 * 700, -60 - side, W + 120 + side * 2, H * 1.6 + 800, 0, clock, 1, {
+    sea: [deep(0.35), deep(0.62), deep(0.62), deep(0.2)],
+  })
 }

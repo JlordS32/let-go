@@ -549,6 +549,11 @@ const balls = [
 
 for (const q of balls) q.need ??= ['egg', 1]
 
+const grin = () => {
+  for (const e of [-1, 1]) el(e * 8, -2, 2.6, 3.8, INK)
+  arcs(3, INK, [0, 3, 6, 0.4, 2.74])
+}
+
 const skins = {
   gum(q) {
     const c = ['#7be07a', '#ffd84d', '#a98bff'][q.n % 3]
@@ -561,6 +566,7 @@ const skins = {
     x.roundRect(-26, -26, 52, 48, [26, 26, 10, 10])
     x.fill()
     puff('#ffffffb0', [-10, -10, 3], [4, -16, 2.4], [12, 0, 3], [-6, 8, 2.4], [-16, 2, 2])
+    grin()
   },
   shroom(q) {
     toad(q.n % 2 ? '#ff5f5f' : '#ff9d3d', '#fff1dc', 1)
@@ -570,7 +576,7 @@ const skins = {
     disc(0, 2, 27, shade(c, -0.2))
     disc(0, 0, 26, c)
     arcs(6, '#ffffffd0', [0, -30, 26, 0.7, 2.44])
-    disc(-9, -8, 4, '#ffffff')
+    grin()
   },
   cloud() {
     x.save()
@@ -582,44 +588,40 @@ const skins = {
   },
   jelly(q) {
     const w = Math.sin(clock * 4 + q.n) * 3
-    for (const u of [-12, -4, 4, 12]) ln(4, '#ffb8e6', u, 4, u + w, 16, u - w, 28)
-    x.fillStyle = '#ff8fd0'
+    for (const u of [-12, -4, 4, 12]) ln(4, '#8a2456', u, 4, u + w, 16, u - w, 28)
+    x.fillStyle = '#5c1440'
     x.beginPath()
-    x.arc(0, 4, 22, Math.PI, 0)
-    x.quadraticCurveTo(0, 12, -22, 4)
+    x.arc(0, 4, 21, Math.PI, 0)
+    x.quadraticCurveTo(0, 12, -21, 4)
     x.fill()
-    el(-7, -5, 2.6, 4, INK)
-    el(7, -5, 2.6, 4, INK)
+    glare(0, -5, 1)
   },
   bee(q) {
     const f = Math.sin(clock * 50) * 0.4
-    el(-4, -15, 8, 12, '#ffffffcc', -0.4 + f)
-    el(7, -15, 8, 12, '#ffffffcc', 0.4 - f)
-    el(0, 2, 21, 15, '#ffd83d')
-    ln(5, '#3a3050', -5, -10, -5, 14)
-    ln(5, '#3a3050', 6, -10, 6, 14)
-    el(-14, 0, 2.4, 3.6, INK)
+    el(-4, -15, 8, 12, '#ff9aa6', -0.4 + f)
+    el(7, -15, 8, 12, '#ff9aa6', 0.4 - f)
+    el(0, 2, 20, 15, '#4a1024')
+    ln(5, DANGER, 5, -10, 5, 14)
+    ln(5, DANGER, 14, -6, 14, 10)
+    glare(-8, 0, 0.8)
   },
   ghost(q) {
-    x.fillStyle = '#f4f0ff'
-    x.globalAlpha *= 0.92
+    x.fillStyle = '#4b1a5c'
     x.beginPath()
-    x.arc(0, -4, 20, Math.PI, 0)
-    x.lineTo(20, 18)
+    x.arc(0, -4, 19, Math.PI, 0)
+    x.lineTo(19, 18)
     for (let i = 0; i < 4; i++)
-      x.quadraticCurveTo(15 - i * 10, (i % 2 ? 14 : 26) + Math.sin(clock * 5 + i) * 2, 10 - i * 10, 18)
+      x.quadraticCurveTo(14 - i * 9.5, (i % 2 ? 14 : 26) + Math.sin(clock * 5 + i) * 2, 9.5 - i * 9.5, 18)
     x.closePath()
     x.fill()
-    el(-7, -5, 3, 4.6, INK)
-    el(6, -5, 3, 4.6, INK)
-    el(0, 5, 3, 4, INK)
+    glare(0, -4, 1)
   },
   drone(q) {
-    box('#e8ecff', -17, -7, 34, 18, 9)
-    disc(0, 3, 5, '#ff5a5a')
+    box('#4a1024', -18, -9, 36, 21, 9)
+    glare(0, 0, 0.9)
     for (const e of [-1, 1]) {
-      ln(4, '#aab3dc', e * 12, -6, e * 24, -14)
-      el(e * 24, -16, 15, 3, '#ffffffb0', Math.sin(clock * 40) * 0.1)
+      ln(4, '#8a2440', e * 12, -8, e * 24, -14)
+      el(e * 24, -16, 14, 3, '#ff9aa6', Math.sin(clock * 40) * 0.1)
     }
   },
   planet(q) {
@@ -652,7 +654,7 @@ const skins = {
     }
     x.save()
     x.scale(1.22, 1.22)
-    soft('#ffb35c', 5, ...p)
+    soft(DANGER, 5, ...p)
     x.restore()
     soft('#3a2034', 5, ...p)
     puff('#5f3a50', [-5, -4, 5], [7, 5, 4])

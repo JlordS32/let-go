@@ -27,7 +27,16 @@ Object.assign(views, {
       name = make('b'),
       sub = make('span'),
       tray = make('div', null, 'tray'),
-      go = act('', () => show('shop'), 'wide')
+      go = act(
+        '',
+        () => {
+          if (now.need[0] === 'set') {
+            rack = setOf(now.need[1]).starter ? 'starter' : 'week'
+            show('sets')
+          } else show('shop')
+        },
+        'wide',
+      )
     scene.id = 'scene'
     c.id = 'show'
     tag.id = 'tag'
@@ -35,6 +44,7 @@ Object.assign(views, {
     const tell = () => {
       const has = open(now),
         k = now.need[0],
+        suit = k === 'set' && setOf(now.need[1]),
         w = k === 'world' && worlds[now.need[1]],
         r = RARE[now.rare]
       name.textContent = now.name
@@ -47,15 +57,20 @@ Object.assign(views, {
           : w
             ? 'Lives in ' + w.name
             : asks[k](now.need[1])
-      go.disabled = has || !won(now)
-      go.className = 'wide' + (!has && won(now) ? ' hot' : '')
+      const there = suit && (suit.starter || suit === weekly())
+      go.disabled = has || !(won(now) || there)
+      go.className = 'wide' + (!has && (won(now) || there) ? ' hot' : '')
       go.textContent = has
         ? 'Wearing this'
         : won(now)
           ? 'Go to the shop'
-          : w
-            ? 'Reach ' + w.name + ' at ' + w.at
-            : Math.min(have(k), now.need[1]) + ' of ' + now.need[1]
+          : suit
+            ? there
+              ? 'See the ' + suit.name + ' set'
+              : 'Back another week'
+            : w
+              ? 'Reach ' + w.name + ' at ' + w.at
+              : Math.min(have(k), now.need[1]) + ' of ' + now.need[1]
       for (const e of pg.grid.children) e.setAttribute('aria-pressed', e.item === now)
     }
     const pick = (q) => {

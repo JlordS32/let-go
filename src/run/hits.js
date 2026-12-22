@@ -1,6 +1,6 @@
 Object.assign(swing, {
   heal() {
-    if (this.safe < 3) {
+    if (this.safe < 3 && !this.lv('glass')) {
       this.safe++
       this.beatHp = 1
       return
@@ -9,6 +9,7 @@ Object.assign(swing, {
   },
   hurt(deep) {
     const p = this.p
+    if (this.lv('spite') && this.comet <= 0) this.fly('', 1.2)
     this.pain = Math.max(this.pain, deep ? 1 : 0.55)
     this.squash = deep ? -2.2 : -1.4
     this.squashV = 0

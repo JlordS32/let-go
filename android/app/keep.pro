@@ -1,0 +1,1 @@
+-keepclassmembers class com.jaylou.letgo.Phone { @android.webkit.JavascriptInterface <methods>; }

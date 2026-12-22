@@ -11,7 +11,7 @@ Object.assign(swing, {
     if (q.v < q.n) return
     q.done = 1
     q.t = 0
-    const pay = 20 + this.stage * 5
+    const pay = 10 + this.stage * 2
     this.paid += pay
     this.orb(this.p.x, this.p.y, 14, '#ffd21f')
     this.rays = Math.max(this.rays, 0.6)

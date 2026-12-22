@@ -5,6 +5,17 @@ $('play').addEventListener('click', () => {
   }
 })
 
+const shiftStart = (n) => {
+  mem.from = clamp(starts() + n, 0, mem.far)
+  save()
+  tone(420 + mem.from * 20, 520 + mem.from * 20, 0.08, 'triangle', 0.1)
+  dress()
+}
+
+$('b-less').addEventListener('click', () => shiftStart(-1))
+
+$('b-more').addEventListener('click', () => shiftStart(1))
+
 $('b-moth').addEventListener('click', () => {
   wake()
   show('moth')
@@ -13,6 +24,11 @@ $('b-moth').addEventListener('click', () => {
 $('b-runs').addEventListener('click', () => {
   board = 'all'
   show('runs')
+})
+
+$('b-look').addEventListener('click', () => {
+  wake()
+  show('look')
 })
 
 $('b-set').addEventListener('click', () => {
@@ -43,9 +59,33 @@ for (const k of ['b-day', 'b-week'])
     show('goal')
   })
 
+$('b-deal').addEventListener('click', () => {
+  wake()
+  rack = 'week'
+  stand.cheer = 9
+  show('sets')
+})
+
+$('again').addEventListener('click', () => {
+  if (clock - deadAt < 0.9) return
+  press(G.p, true)
+  G.held = !!G.hook
+  cv.focus({ preventScroll: true })
+})
+
+$('more').addEventListener('click', again)
+
+$('twice').addEventListener('click', doubled)
+
 $('b-chest').addEventListener('click', () => unbox())
 
 $('gift').addEventListener('click', () => {
+  if (trying) {
+    rack = trying.q.starter ? 'starter' : 'week'
+    stand.cheer = 9
+    show('sets')
+    return
+  }
   if (mem.chests) unbox()
   else {
     if (!pool(booth).some((o) => !open(o.q))) booth = booth === 'ball' ? 'style' : 'ball'
@@ -101,10 +141,6 @@ cv.addEventListener('pointerdown', (e) => {
   try {
     cv.setPointerCapture(pid)
   } catch {}
-  if (!panel && onIsle(at(e))) {
-    wake()
-    return greet(at(e))
-  }
   press(at(e), e.pointerType !== 'mouse')
 })
 

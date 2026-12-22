@@ -19,7 +19,7 @@ const kinds = {
   full: { sum: 1, say: (n) => 'Fully charge ' + n + ' boost stars', of: () => G.fulls },
   perf: { sum: 0, say: (n) => 'Get ' + n + ' Perfects in one run', of: () => G.marks[0] },
   star: { sum: 0, say: (n) => 'Grab ' + n + ' stars in one run', of: () => G.lit.length },
-  high: { sum: 0, say: (n) => 'Reach ' + n, of: () => G.score },
+  high: { sum: 0, say: (n) => 'Climb ' + n + ' in one run', of: () => climbed() },
   row: { sum: 0, say: (n) => 'Get ' + n + ' Perfects in a row', of: () => G.runTop },
   clean: { sum: 0, say: (n) => 'Grab ' + n + ' stars without getting hit', of: () => G.comboTop },
   loot: {
@@ -28,9 +28,9 @@ const kinds = {
     of: () => G.loots,
   },
   perfs: { sum: 1, say: (n) => 'Get ' + n + ' Perfects in total', of: () => G.marks[0] },
-  climb: { sum: 1, say: (n) => 'Climb ' + n + ' in total', of: () => G.score },
+  climb: { sum: 1, say: (n) => 'Climb ' + n + ' in total', of: () => climbed() },
   fire: { sum: 1, say: (n) => 'Set off nitro ' + n + ' times', of: () => G.blazes },
-  gates: { sum: 1, say: (n) => 'Enter ' + n + ' new biomes', of: () => G.stage },
+  gates: { sum: 1, say: (n) => 'Enter ' + n + ' new biomes', of: () => G.stage - G.first },
   days: {
     sum: 0,
     say: (n) => 'Finish all three daily challenges on ' + n + ' days',
@@ -74,5 +74,5 @@ const WEEKLY = [
   ],
 ]
 
-const PAY = { day: [40, 60, 100], week: [200, 300, 500] },
+const PAY = { day: [40, 60, 90], week: [150, 220, 350] },
   weekOf = () => Math.floor((span() + 3) / 7)

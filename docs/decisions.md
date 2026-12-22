@@ -51,11 +51,19 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Sound effects, later | Swinging (grab and release) keeps the 0.15 mallets and bells. Everything else uses the 0.14 sounds. Do not replace either without asking | "The sfx doesn't sound good i prefer tge previous, bring it back actually" "ibdo like the swinging sfx tho" |
 | Ads | Tap to watch only: double stars, a daily free pull, try a set, one more chance (once a run, off the leaderboard). Between runs: at most one every 5 minutes, none on the first day or after a best | "i approve of all the ad suggestions you made so add that" |
 | Money | Starter pack (exclusive set, stars, no between-run ads), weekly sets at a fixed price, a monthly pass later. No paid random pulls, nothing paid helps a leaderboard score | "also the monetisation" "add that too" |
+| Colours | Solid only, glow allowed | "Avoid gradients" "we're meant to only use solid colours" "U can use glow though" |
+| Menu | No island on it, darker behind the buttons, background from reached biomes | "i don't wanna see the island in the menu" "Allow players to change the menu based on the biome they unlocked" |
+| Game over | Restart must be obvious, no reason for the loss | "It took me a while to notice i just have to click to restart" "The \"out of hearts\" is unecessasry" |
+| Momentum | Longer swings fly higher, and the water is the risk | "the more player swings around as they risk the water touching them the higher they can fly" |
+| Tide | The water comes after 3 seconds on one star | "make the tide start going up the moment player keeps swinging by 3s" |
+| Danger | Must look different from power-ups, and the water must look threatening | "i can't also tell the difference between obstacle and power ups" "make the water look more like a danger" |
+| Quick swing | A perk card that spins faster | "On one of the rng build, add faster swing so player can launch quicker" |
+| GitHub | Private repository, no co-author lines | "remove the co-authorship" |
+| Code | Unit tests everywhere, 95% coverage, typed event logs, a speed benchmark, save repair, error recovery, random tapping and long session tests | "make sure that nothing goes wrong" "95% coverage" "make the logs event types" |
 | Folder | Its own project, apart from the Sabivoid channel | "sabivoid is a project for my channel we can't make the game here" |
 
 ## Proposed, not agreed
 
-- **Starting from a biome already reached**, since new players see only a few of the 21.
 - **A playtest with real people** before adding much more.
 - **A new subtitle** for the store, because "Let Go" alone is hard to find.
 

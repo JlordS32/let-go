@@ -1,3 +1,5 @@
+const coins = (n) => '+' + n + (n === 1 ? ' star' : ' stars')
+
 const graded = () => {
   const m = G.marks,
     n = m[0] + m[1] + m[2] + m[3],
@@ -35,17 +37,17 @@ const playSong = (d) => {
 }
 
 const picture = (c, h, upto, pulse) => {
-  const L = G.lit,
-    top = Math.min(-260, ...L.map((q) => q.y), G.top),
+  const all = G.lit,
+    skip = Math.ceil(all.length / 44),
+    L = all.filter((_, i) => i % skip === 0 || i === all.length - 1),
+    seen = Math.ceil(upto / skip),
+    o = -G.begin * 10,
+    top = Math.min(o - 260, ...L.map((q) => q.y), G.top),
     a = h * 0.15,
     b = h * 0.78,
     X = (v) => clamp(300 + (v - 300) * (L.length < 4 ? 0.82 : 1.35), 50, 550),
-    Y = (v) => b + (v / -top) * (b - a),
-    g = c.createLinearGradient(0, 0, 0, h)
-  const last = worlds[G.stage]
-  g.addColorStop(0, last.sky[0])
-  g.addColorStop(1, last.sky[1])
-  c.fillStyle = g
+    Y = (v) => b + ((v - o) / (o - top)) * (b - a)
+  c.fillStyle = paintSky(c, G.stage)
   c.fillRect(0, 0, W, h)
   for (let i = 0; i < 30; i++) {
     c.fillStyle = 'rgba(255,255,255,.22)'
@@ -66,12 +68,12 @@ const picture = (c, h, upto, pulse) => {
       const n = Q[i + 1] || q
       i ? c.quadraticCurveTo(q[0], q[1], (q[0] + n[0]) / 2, (q[1] + n[1]) / 2) : c.moveTo(q[0], q[1])
     })
-  else L.slice(0, upto).forEach((q) => c.lineTo(X(q.x), Y(q.y)))
+  else L.slice(0, seen).forEach((q) => c.lineTo(X(q.x), Y(q.y)))
   c.stroke()
   const R = clamp(110 / Math.sqrt(L.length || 1), 9, 38)
   L.forEach((q, i) => {
-    const on = i < upto,
-      z = on && i === upto - 1 ? 1 + 0.6 * pulse : 1,
+    const on = i < seen,
+      z = on && i === seen - 1 ? 1 + 0.6 * pulse : 1,
       px = X(q.x),
       py = Y(q.y)
     if (on) glow(c, px, py, R * 2.6 * z, '#fff0a0', 0.7)
@@ -95,7 +97,7 @@ const picture = (c, h, upto, pulse) => {
 }
 
 const print = (c, h, upto, pulse, stamp, thud) => {
-  const f = h - 214,
+  const f = h - 184,
     gr = graded(),
     b = best(),
     left = (t, px, py, n, q, w) => {
@@ -117,34 +119,35 @@ const print = (c, h, upto, pulse, stamp, thud) => {
   c.scale((W - 32) / W, (W - 32) / W)
   picture(c, ((f - 16) * W) / (W - 32), upto, pulse)
   c.restore()
-  left(G.score, 36, f + 68, 124, INK, 700)
+  left(climbed(), 36, f + 68, 124, INK, 700)
   const n = G.lit.length
-  left(
-    fresh ? 'New best!' : b > G.score ? b - G.score + ' below your best' : 'Matched your best',
-    40,
-    f + 140,
-    27,
-    fresh ? '#3353f0' : '#5a5f96',
-  )
-  const M = G.log.slice(-24),
-    w = Math.min(24, 520 / (M.length || 1)),
-    y = f + 181
-  M.forEach((m, i) => {
-    c.fillStyle = ['#ffc800', '#3353f0', '#b9c3f2', '#ff7a6b'][m]
-    c.beginPath()
-    c.arc(48 + i * w, y, [8.5, 7, 5.5, 5.5][m], 0, TAU)
-    c.fill()
-  })
+  const note = G.second
+      ? 'Extra chance'
+      : fresh
+        ? 'New best!'
+        : climbed() > b * 0.7
+          ? b - climbed() + ' below your best'
+          : 'Best ' + b,
+    gain = coins(earned() * (haul.twice ? 2 : 1))
+  c.font = face(27)
+  const spare = 500 - c.measureText(gain).width
+  left(note, 40, f + 140, 27 * Math.min(1, spare / c.measureText(note).width), fresh ? '#3353f0' : '#5a5f96')
   c.textAlign = 'right'
   c.font = face(27)
   c.fillStyle = '#5a5f96'
-  c.fillText('+' + (n + G.paid) + ' stars', 560, f + 140)
+  c.fillText(gain, 560, f + 140)
   if (gr && stamp) {
     c.save()
     c.translate(508, f + 66)
     c.scale(1 + thud * 1.2, 1 + thud * 1.2)
     c.globalAlpha = 1 - thud * 0.6
     badge(c, 0, 0, 48, gr)
+    if (climbed() < 10000) {
+      c.textAlign = 'right'
+      c.font = face(23)
+      c.fillStyle = '#5a5f96'
+      c.fillText('Timing', -60, 2)
+    }
     c.restore()
   }
 }
@@ -162,13 +165,26 @@ const postcard = () => {
     c = e.getContext('2d')
   e.width = 1080
   e.height = 1440
+  const suit = setOn()
   c.fillStyle = '#3353f0'
+  if (suit) {
+    c.fillStyle = suit.sky[1]
+  }
   c.fillRect(0, 0, 1080, 1440)
   c.save()
   c.translate(108, 232)
   c.scale(1.44, 1.44)
   print(c, 800, G.lit.length, 0, true, 0)
   c.restore()
-  logo(c, 540, 190, 0.78, 9, { wing: pickOf('wing'), hat: hats[0] })
+  logo(c, 540, 190, 0.78, 9, { wing: wings[0], hat: hats[0] })
+  if (suit) {
+    c.font = face(40, 700)
+    const w = c.measureText(suit.name + ' set').width + 70
+    c.fillStyle = suit.glow
+    c.beginPath()
+    c.roundRect(540 - w / 2, 1352, w, 70, 35)
+    c.fill()
+    say(c, suit.name + ' set', 540, 1389, 40, INK)
+  }
   return e
 }

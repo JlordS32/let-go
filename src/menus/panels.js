@@ -12,14 +12,14 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const show = (k) => {
   const same = panel === k,
-    full = k === 'moth' || k === 'shop' || k === 'index' || k === 'isle'
+    full = FULL.includes(k)
   if (full && !same) stand.hop = 0
   if (k !== 'shop') roll = null
   if (k === 'shop' && !same && !roll) roll = null
   panel = k
   $('veil').className = full
-    ? 'full' + (k === 'shop' ? ' vault' : '')
-    : k === 'goal'
+    ? 'full' + (k === 'shop' ? ' vault' : k === 'sets' ? ' rack' : '')
+    : k === 'goal' || k === 'gift'
       ? 'dark'
       : k === 'pick'
         ? 'dark pick'
@@ -30,12 +30,15 @@ const show = (k) => {
   }
   $('head').textContent = {
     goal: 'Challenges',
+    gift: 'Daily gift',
     moth: 'Your ball',
     shop: roll?.chest ? (roll.got.length > 1 ? 'Chests' : 'Chest') : 'Shop',
     index: 'Index',
     isle: 'Your island',
+    sets: 'Sets',
     runs: 'Best runs',
     set: 'Settings',
+    look: 'Menu background',
     pause: 'Paused',
     pick: 'Pick one',
   }[k]

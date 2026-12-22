@@ -8,12 +8,19 @@ const swing = {
     this.p = { x: 190, y: 0, vx: 0, vy: -480 }
     this.pegs = [{ x: 300, bx: 300, y: 0, by: 0, seen: 1, kind: 'plain', n: 0, hold: 0 }]
     this.top = 0
+    this.begin = this.first = 0
+    this.leg = this.lastLeg = null
+    this.toLeg = 6
+    this.hopped = this.early = this.beats = 0
+    this.surfed = -1
     this.cam = -H * 0.5
     this.tide = H * 0.4 + 240
     this.mark = best()
     this.old = mem.ghost || []
     this.blazes = 0
     this.safe = 3
+    this.thrown = false
+    this.second = null
     this.popped = 0
     this.steps = 0
     this.combo = 0
@@ -50,6 +57,7 @@ const swing = {
     this.chestPop = 0
     this.build = {}
     this.due = 0
+    this.half = -1
     this.hand = []
     this.big = 0
     this.prizes = []
@@ -80,7 +88,7 @@ const swing = {
     this.squash = 0
     this.squashV = 0
     this.note8 = 0
-    this.toGold = Math.round(12 + this.rand() * 26)
+    this.toGold = Math.round(9 + this.rand() * 9)
     this.toIce = 11
     this.passed = false
     this.time = 0
@@ -136,6 +144,7 @@ const swing = {
       this.comboTop = Math.max(this.comboTop, this.combo)
       this.comboPop = 1
       this.pass('clean')
+      if (this.lv('snow') && this.combo % 20 === 0 && this.comet <= 0) this.fly('', 1.2)
       if (this.combo % 25 === 0) {
         const n = this.combo / 5
         this.paid += n
@@ -159,6 +168,7 @@ const swing = {
     let b = null,
       m = 1200
     for (const g of this.pegs) {
+      if (!awake(g, this.time)) continue
       const e = dist(g, this.p),
         k = e * (g === this.last && this.time - this.left < 0.6 ? 3 : g.seen ? 1.5 : 1)
       if (e < reach && k < m) {

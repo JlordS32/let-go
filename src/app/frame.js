@@ -105,11 +105,18 @@ const scene = () => {
   x.rotate(state === 'play' ? G.lean : 0)
   x.translate(-lx, -ly)
   G.draw()
-  isleShore(beat / 60)
+  menuShore(beat / 60)
   const cy = -G.cam
   for (const q of parts) {
     x.globalAlpha = Math.min(1, q.life * 2)
-    disc(q.x, q.y + cy, q.r * q.life, q.color)
+    if (q.set) {
+      x.save()
+      x.translate(q.x, q.y + cy)
+      x.rotate(q.i + q.life * 2)
+      x.scale(q.r, q.r)
+      q.set.bit(q.i)
+      x.restore()
+    } else disc(q.x, q.y + cy, q.r * q.life, q.color)
   }
   x.globalAlpha = 1
   for (const q of pops) {
@@ -194,26 +201,19 @@ const scene = () => {
     x.globalAlpha = 1
   }
   if (state === 'play') {
-    const t = v.oy / v.k,
-      g = x.createLinearGradient(0, -t, 0, 190)
-    g.addColorStop(0, 'rgba(12,11,52,.62)')
-    g.addColorStop(0.55, 'rgba(12,11,52,.4)')
-    g.addColorStop(1, 'rgba(12,11,52,0)')
-    x.fillStyle = g
-    x.fillRect(0, -t, W, 190 + t)
     x.textAlign = 'left'
     x.textBaseline = 'middle'
     x.font = face(70 * (1 + Math.min(1, G.bump) * 0.1), 700)
     x.fillStyle = 'rgba(28,32,96,.25)'
-    x.fillText(G.score, 30, 63)
+    x.fillText(climbed(), 30, 63)
     x.fillStyle = '#ffffff'
-    x.fillText(G.score, 30, 58)
+    x.fillText(climbed(), 30, 58)
     G.hud()
   }
   if (state === 'ready') {
     const y = H * 0.13,
       o = boot ? clock : 9
-    logo(x, 290, y + (H < 1180 ? 118 : 104), 0.92, o, { wing: pickOf('wing'), hat: pickOf('hat') })
+    logo(x, 290, y + (H < 1180 ? 118 : 104), 0.92, o, { wing: wings[0], hat: hats[0] })
     x.globalAlpha = clamp((o - 0.7) * 3, 0, 1)
     x.save()
     x.translate(48, 56)
@@ -232,8 +232,14 @@ const scene = () => {
       down = G.held && !go,
       y = H * 0.8,
       p = (clock * 1.6) % 1
+    if (G.lit.length < 3 && mem.stat.runs < 2) {
+      box(go ? '#ffdf3d' : '#1c2060', 160, y + 74, 280, 60, 30)
+      text(go ? 'Let go!' : down ? 'Keep holding' : 'Press and hold', 300, y + 105, 32, go ? INK : '#ffffff')
+    }
     x.save()
     x.translate(300, y)
+    x.scale(0.8, 0.8)
+    x.globalAlpha = clamp(1 - (G.lit.length - 3) / 2, 0.35, 1)
     if (down) {
       x.strokeStyle = '#ffffff'
       x.lineWidth = 5
@@ -241,8 +247,7 @@ const scene = () => {
       x.beginPath()
       x.arc(0, 0, 34 + p * 34, 0, TAU)
       x.stroke()
-      x.globalAlpha = 1
-    } else ln(9, '#ffffff', -20, -66, 0, -86, 20, -66)
+    }
     {
       const h = down ? 0 : -15,
         c = go ? '#ffdf3d' : '#ffffff'
@@ -267,7 +272,7 @@ const scene = () => {
       ch = clamp(free / 0.9, 720, 980),
       k = Math.min(0.9, free / ch),
       top = v.oy / v.k
-    x.fillStyle = 'rgba(28,32,96,' + 0.6 * e + ')'
+    x.fillStyle = 'rgba(23,27,82,' + 0.94 * e + ')'
     x.fillRect(0, -top, W, H + top * 2)
     if (u > 0) {
       x.save()
@@ -280,7 +285,7 @@ const scene = () => {
       x.roundRect(0, 14, W, ch, 44)
       x.fill()
       const th = song.done ? Math.max(0, 1 - (clock - song.end) * 7) : 0,
-        key = [deadAt, ch, song.i, pulse > 0.03 ? clock : 0, th ? clock : 0, song.done].join()
+        key = [deadAt, ch, song.i, pulse > 0.03 ? clock : 0, th ? clock : 0, song.done, haul.twice].join()
       if (proof.key !== key) {
         proof.key = key
         const q = (proof.e ??= document.createElement('canvas')),
@@ -297,13 +302,6 @@ const scene = () => {
         nx = stages.find((q) => q[0] > G.score),
         rk = mem.runs.indexOf(mine) + 1
       x.globalAlpha = clamp((u - 0.8) * 5, 0, 1)
-      text(
-        (matchMedia('(pointer:coarse)').matches ? 'Tap' : 'Click') + ' to go again',
-        300,
-        y + 44,
-        36,
-        CREAM,
-      )
       const low = haul.did.length
         ? (haul.did.length > 1
             ? haul.did.length + ' challenges done'
@@ -315,19 +313,29 @@ const scene = () => {
           ? news.length > 1
             ? news.length + ' new looks unlocked'
             : 'New look unlocked: ' + news[0].name
-          : G.cause
+          : G.second
+            ? 'Extra chance runs stay off your best list'
+            : nearly()
+              ? kinds[nearly().k].say(nearly().n) + ': ' + nearly().p
+              : mem.stat.runs > 2 && eggs().length
+                ? mem.bank < price()
+                  ? price() - mem.bank + ' stars to your next pull'
+                  : 'You have enough stars for a pull'
+                : ''
       x.font = face(25)
-      text(low, 300, y + 84, 24 * Math.min(1, 560 / x.measureText(low).width), '#ffdf3d')
+      text(low, 300, y + 52, 24 * Math.min(1, 560 / x.measureText(low).width), '#ffdf3d')
       const S = G.stage,
         A = worlds[S].at,
         nb = worlds[S + 1],
-        B = nb ? nb.at : Math.max(G.score, best(), A + 1),
+        B = nb ? nb.at : Math.max(G.score, G.begin + best(), A + 1),
         m = 1 - (1 - clamp((clock - deadAt - 1) / 1.1, 0, 1)) ** 3,
         X = (n) => 92 + 416 * clamp((n - A) / (B - A), 0, 1),
-        at = lerp(92, X(G.score), m),
-        py = y + 140,
+        at = Math.min(462, lerp(92, X(G.score), m)),
+        py = y + 112,
+        mid = middle(S),
+        prizeAt = chestAhead(S) && G.score < mid ? mid - G.score : 0,
         gate = nb ? B - G.score : 1e9,
-        was = haul.best,
+        was = haul.best && haul.best + G.begin,
         beat = was - G.score,
         hot = Math.min(gate, beat > 0 ? beat : 1e9) < (B - A) * 0.2
       box('#ffffff30', 92, py - 7, 416, 14, 7)
@@ -353,8 +361,15 @@ const scene = () => {
         x.scale(k, k)
         disc(0, 3, 27, '#0c0b3455')
         disc(0, 0, 27, '#ffffff')
-        disc(0, 0, 22, w.sky[1])
+        disc(0, 0, 22, flat(worlds.indexOf(w)))
         paper(x, 10, 'plain', true, '#ffffff', false)
+        x.restore()
+      }
+      if (prizeAt) {
+        x.save()
+        x.translate(X(mid), py + 6)
+        x.scale(0.34, 0.34)
+        coffer(0, 0)
         x.restore()
       }
       if (was > A && was < B && was !== G.score) {
@@ -370,15 +385,17 @@ const scene = () => {
       x.scale(1.05, 1.05)
       hero({ ...pose(0, 0), lx: 1, ly: 0, dead: false, rim: 1 }, { wing: pickOf('wing'), hat: pickOf('hat') })
       x.restore()
-      const near = fresh
-        ? gate < 1e9
-          ? (was ? 'New best! ' : '') + gate + ' more to ' + nb.name
-          : 'New best!'
-        : beat > 0 && beat < gate
-          ? (hot ? 'Only ' : '') + beat + ' from your best'
-          : gate < 1e9
-            ? (hot ? 'Only ' : '') + gate + ' from ' + nb.name
-            : ''
+      const near = prizeAt
+        ? (fresh && was ? 'New best! ' : '') + prizeAt + ' more to a chest'
+        : fresh
+          ? gate < 1e9
+            ? (was ? 'New best! ' : '') + gate + ' more to ' + nb.name
+            : 'New best!'
+          : beat > 0 && beat < gate
+            ? (hot ? 'Only ' : '') + beat + ' from your best'
+            : gate < 1e9
+              ? (hot ? 'Only ' : '') + gate + ' from ' + nb.name
+              : ''
       x.font = face(26, 700)
       text(near, 300, py + 54, 27 * Math.min(1, 540 / x.measureText(near).width), '#ffffff')
       x.globalAlpha = 1
@@ -387,7 +404,7 @@ const scene = () => {
   x.restore()
 }
 
-const FULL = ['moth', 'shop', 'index', 'isle']
+const FULL = ['moth', 'shop', 'index', 'isle', 'sets']
 
 const render = () => {
   mixer()
@@ -427,9 +444,14 @@ const render = () => {
         clock = k
         return
       }
+      if (panel === 'sets') {
+        runway(cw, vh, ch, late)
+        clock = k
+        return
+      }
       if (panel === 'isle') {
         roamers(late)
-        plant(cw, vh, ch)
+        plant(cw, vh, ch, late)
         clock = k
         return
       }
@@ -484,7 +506,13 @@ const render = () => {
         poke = Math.exp(-6 * s.poke) * Math.cos(22 * s.poke),
         sq = 1 + 0.18 * land + 0.22 * poke - 0.06 * Math.sin(h * Math.PI) + 0.02 * Math.sin(idle * 3),
         spin = h < 1 && !calm ? Math.sin(h * Math.PI) * 0.25 : 0
-      if (entry && (entry.draw || !seen)) {
+      if (entry && !entry.i && !entry.draw && seen) {
+        x.save()
+        x.scale(1.15, 1.15)
+        x.lineCap = x.lineJoin = 'round'
+        keepsakes[0].draw()
+        x.restore()
+      } else if (entry && (entry.draw || !seen)) {
         x.save()
         x.translate(0, -30 + up + Math.sin(idle * 2) * 2)
         x.scale(0.72 * sq, 0.72 * (2 - sq))

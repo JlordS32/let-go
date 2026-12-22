@@ -7,7 +7,7 @@ const cue = () => {
   return (roll.got.length > 1 ? HASTY : WAIT)[roll.got[roll.i].q.rare]
 }
 
-const DUSK = { ball: ['#2a0f6b', '#7b1fa8', '#ff3f9a'], style: ['#0a1c6b', '#2b4be0', '#22d3ff'] }
+const DUSK = { ball: ['#3a35b8', '#312ca3', '#8f8bff'], style: ['#1c6fb5', '#1762a2', '#6fc4ff'] }
 
 const beams = (n, wide, far, c, a, turn) => {
   x.save()
@@ -26,19 +26,14 @@ const beams = (n, wide, far, c, a, turn) => {
 }
 
 const lobby = (cw, vh, ch) => {
-  const [deep, mid, hot] = DUSK[booth],
-    g = x.createLinearGradient(0, 0, 0, vh)
-  g.addColorStop(0, '#0b0730')
-  g.addColorStop(0.45, deep)
-  g.addColorStop(1, mid)
-  x.fillStyle = g
+  const [main, side, hot] = DUSK[booth]
+  x.fillStyle = main
   x.fillRect(0, 0, cw, ch)
   x.save()
   x.translate(cw / 2, vh * 0.5)
-  beams(14, 0.1, vh, '#ffffff', 0.05, idle * 0.09)
-  beams(9, 0.12, vh, hot, 0.16, -idle * 0.13)
+  beams(10, 0.157, vh * 1.4, side, 1, idle * 0.09)
   x.restore()
-  glow(x, cw / 2, vh * 0.52, vh * 0.55, hot, 1)
+  glow(x, cw / 2, vh * 0.52, vh * 0.55, hot, 0.8)
   for (let i = 0; i < 26; i++) {
     const f = (idle * (0.03 + (i % 5) * 0.012) + i * 0.137) % 1,
       u = ((i * 97) % 101) / 101,
@@ -89,10 +84,6 @@ const capsule = (r, q, o = null) => {
     c.width = c.height = 220
     onto(c.getContext('2d'), () => {
       x.translate(110, 110)
-      const f = x.createLinearGradient(0, 0, 0, 100)
-      f.addColorStop(0, shade(RARE[r].c, 0.25))
-      f.addColorStop(0.5, RARE[r].c)
-      f.addColorStop(1, shade(RARE[r].d, -0.25))
       x.fillStyle = 'rgba(255,255,255,.26)'
       x.beginPath()
       x.arc(0, 0, 100, Math.PI, 0)
@@ -104,7 +95,7 @@ const capsule = (r, q, o = null) => {
         x.arc(0, 0, 100, Math.PI, 0)
         x.fill()
       }
-      x.fillStyle = f
+      x.fillStyle = RARE[r].c
       x.beginPath()
       x.arc(0, 0, 100, 0, Math.PI)
       x.fill()
@@ -120,21 +111,15 @@ const capsule = (r, q, o = null) => {
   x.drawImage(orbs[key], -q * 1.1, -q * 1.1, q * 2.2, q * 2.2)
 }
 
-const PAINT = {
-  ball: ['#ff8fb4', '#ff2f74', '#a80f4b', '#6b0634'],
-  style: ['#8fd4ff', '#3a6bff', '#1a2fb8', '#0d1874'],
+const PAINT = { ball: ['#ff5f8f', '#d63d70'], style: ['#3a8bff', '#1f66d6'] }
+
+const slab = (px, py, w, h, r, c) => {
+  const lip = Math.min(8, h * 0.16)
+  box(c[1], px, py, w, h, r)
+  box(c[0], px, py, w, h - lip, r)
 }
 
-const slab = (px, py, w, h, r, c, down = 1) => {
-  const g = down ? x.createLinearGradient(0, py, 0, py + h) : x.createLinearGradient(px, 0, px + w, 0)
-  c.forEach((q, i) => g.addColorStop(i / (c.length - 1), q))
-  x.fillStyle = g
-  x.beginPath()
-  x.roundRect(px, py, w, h, r)
-  x.fill()
-}
-
-const GILT = ['#fff3b0', '#ffc83d', '#c97a06', '#ffd766', '#a85f00']
+const GILT = ['#ffc83d', '#d98a00']
 
 const bulbs = (list, fast) => {
   const s = Math.floor(idle * (fast ? 16 : 5))
@@ -163,29 +148,15 @@ const machine = (t, busy, hint) => {
     mad = busy ? clamp((t - 0.35) / 0.8, 0, 1) : 0
   x.save()
   x.translate(j, busy && !calm ? Math.cos(t * 47) * pow * 1.4 : 0)
-  el(0, 60, 86, 13, 'rgba(6,3,30,.55)')
+  el(0, 60, 86, 13, 'rgba(16,18,70,.45)')
   glow(x, 0, 60, 90, DUSK[booth][2], 0.8)
   if (busy) glow(x, 0, -74, 100 + mad * 70, hint, 0.9 + mad)
   slab(-62, 40, 124, 20, 8, GILT)
   slab(-56, -22, 112, 70, 14, A)
-  slab(
-    -56,
-    -22,
-    112,
-    70,
-    14,
-    ['rgba(0,0,0,.35)', 'rgba(255,255,255,.18)', 'rgba(255,255,255,0)', 'rgba(0,0,0,.4)'],
-    0,
-  )
-  box('#ffffff55', -50, -14, 100, 4, 2)
   x.save()
   x.beginPath()
   x.arc(0, -76, 57, 0, TAU)
-  const d = x.createRadialGradient(-14, -96, 6, 0, -76, 58)
-  d.addColorStop(0, busy ? '#ffffff' : '#7d6bff')
-  d.addColorStop(0.35, busy ? hint : '#4636b8')
-  d.addColorStop(1, '#130a45')
-  x.fillStyle = d
+  x.fillStyle = busy ? hint : '#1c2060'
   x.fill()
   x.clip()
   glow(x, 0, -40, 62, busy ? hint : DUSK[booth][2], 1.2)
@@ -218,11 +189,11 @@ const machine = (t, busy, hint) => {
   slab(-64, -31, 128, 14, 7, GILT)
   const sign = booth === 'ball' ? 'BALLS' : 'STYLE'
   slab(-41, -152, 82, 29, 10, GILT)
-  slab(-37, -148.5, 74, 22, 7, ['#2a0b4f', '#120428'])
+  slab(-37, -148.5, 74, 22, 7, ['#1c2060', '#1c2060'])
   x.save()
   x.shadowBlur = 0
   glow(x, 0, -137, 40, DUSK[booth][2], 1.3)
-  text(sign, 0, -136.5, 17, '#fff6cf')
+  text(sign, 0, -136.5, 17, '#ffffff')
   x.restore()
   const ring = []
   for (let i = 0; i < 13; i++) {
@@ -232,21 +203,16 @@ const machine = (t, busy, hint) => {
   for (let i = 0; i < 9; i++) ring.push([-56 + i * 14, -24])
   bulbs(ring, busy)
   slab(-46, -6, 38, 44, 10, GILT)
-  slab(-42, -2, 30, 36, 7, ['#12021f', '#3a0b4a'])
+  slab(-42, -2, 30, 36, 7, ['#1c2060', '#1c2060'])
   if (busy && t > 1.6) glow(x, -27, 18, 30, hint, 1.8)
   box('#ffffff2e', -39, 1, 24, 5, 2.5)
   x.save()
   x.translate(24, 15)
   disc(0, 2, 23, 'rgba(0,0,0,.3)')
-  x.beginPath()
-  x.arc(0, 0, 22, 0, TAU)
-  const m = x.createLinearGradient(-20, -20, 20, 20)
-  GILT.forEach((c, i) => m.addColorStop(i / 4, c))
-  x.fillStyle = m
-  x.fill()
+  disc(0, 0, 22, GILT[0])
   disc(0, 0, 16.5, '#fff7dc')
   x.rotate(busy ? Math.min(t, 1.1) ** 2 * 11 : Math.sin(idle * 1.2) * 0.14)
-  slab(-17, -5.5, 34, 11, 5.5, ['#ffe27a', '#ff9f1f', '#c55c00'])
+  slab(-17, -5.5, 34, 11, 5.5, ['#ff9f1f', '#d97a00'])
   disc(0, 0, 6, '#fff3b0')
   x.restore()
   x.restore()
@@ -266,7 +232,7 @@ const showcase = (cw, vh, z) => {
     x.scale(pop, pop)
     glow(x, 0, 0, r * 2.4, '#ffb81f', 1.3)
     beams(8, 0.13, r * 1.7, '#ffe27a', 0.4, idle * 0.6 * e)
-    disc(0, 0, r, '#1a0c52d8')
+    disc(0, 0, r, '#1c2060')
     arcs(3 * Z, '#ffcf4d', [0, 0, r])
     arcs(1.4 * Z, '#ffffff99', [0, 0, r - 4 * Z])
     x.save()
@@ -365,7 +331,7 @@ const waiting = (s, cw, ch, f) => {
     arcs(22 * f * hit, c, [0, 0, f * (70 + (1 - hit) * 240)])
   }
   if (hush) {
-    x.fillStyle = 'rgba(3,1,16,' + hush * 0.93 + ')'
+    x.fillStyle = 'rgba(16,18,64,' + hush * 0.93 + ')'
     x.fillRect(-cw, -ch * 1.5, cw * 2, ch * 3)
     const k = 1 + 0.5 * Math.sin(s.t * 40)
     glow(x, 0, 0, f * 60 * k, '#ffd766', 2)
@@ -392,14 +358,12 @@ const party = (o, u, cw, ch, f) => {
   beams(12, 0.13, far, c.c, 0.16 + r * 0.09, clock * 0.25)
   if (r > 0) beams(18, 0.045, far, '#ffffff', 0.08 + r * 0.05, -clock * 0.18)
   if (r > 1) {
-    const w = f * (60 + 210 * Math.exp(-2.2 * u) + r * 16),
-      g = x.createLinearGradient(-w, 0, w, 0)
-    g.addColorStop(0, c.c + '00')
-    g.addColorStop(0.5, r > 2 ? '#fff3c0' : '#f0d9ff')
-    g.addColorStop(1, c.c + '00')
-    x.globalAlpha = 0.35 + 0.65 * Math.exp(-1.7 * u)
-    x.fillStyle = g
+    const w = f * (60 + 210 * Math.exp(-2.2 * u) + r * 16)
+    x.globalAlpha = 0.25 + 0.5 * Math.exp(-1.7 * u)
+    x.fillStyle = r > 2 ? '#ffc83d' : '#c78bff'
     x.fillRect(-w, -ch * 1.2, w * 2, ch * 2.4)
+    x.fillStyle = r > 2 ? '#fff3c0' : '#f0d9ff'
+    x.fillRect(-w * 0.45, -ch * 1.2, w * 0.9, ch * 2.4)
     x.globalAlpha = 1
   }
   glow(x, 0, 0, f * (330 + r * 45 + Math.sin(clock * 4) * 12), c.c, 1 + r * 0.15)
@@ -451,26 +415,16 @@ const prize = (o, u) => {
     wide = 320,
     fancy = o.q.rare > 1
   if (fancy) {
-    x.save()
-    const g = x.createConicGradient(clock * 2.4, 0, 0),
-      l = o.q.rare > 2 ? GILT : ['#ffffff', '#c78bff', '#6a2bff', '#ff8ff0', '#8a4bff']
-    ;[...l, l[0]].forEach((c, i) => g.addColorStop(i / l.length, c))
-    x.fillStyle = g
-    x.beginPath()
-    x.roundRect(-169, -209, 338, 418, 46)
-    x.fill()
-    x.restore()
+    glow(x, 0, 0, 330, r.c, 1)
+    box(o.q.rare > 2 ? '#ffdf3d' : '#ffffff', -169, -209, 338, 418, 46)
   }
-  slab(-160, -200, wide, 400, 38, [shade(r.c, 0.28), r.c, r.d, shade(r.d, -0.35)])
+  slab(-160, -200, wide, 400, 38, [r.d, shade(r.d, -0.25)])
   text(r.name, 0, -171, 30, '#ffffff')
   x.save()
   x.beginPath()
   x.roundRect(-148, -146, 296, 206, 24)
   x.clip()
-  const g = x.createRadialGradient(0, -43, 10, 0, -43, 190)
-  g.addColorStop(0, shade(r.d, -0.1))
-  g.addColorStop(1, '#0d0833')
-  x.fillStyle = g
+  x.fillStyle = '#1c2060'
   x.fillRect(-150, -150, 300, 214)
   x.translate(0, -43)
   beams(12, 0.12, 230, r.c, 0.35, clock * 0.4)
@@ -531,7 +485,7 @@ const gacha = (cw, ch, low) => {
       zoom = s ? 1 + 0.2 * clamp(s.t / LEAD, 0, 1) ** 2 : 1,
       hint = s ? RARE[tease(s)].c : '#ffffff'
     if (s) {
-      x.fillStyle = 'rgba(5,2,24,' + 0.72 * clamp(s.t / 0.5, 0, 1) + ')'
+      x.fillStyle = 'rgba(20,22,80,' + 0.72 * clamp(s.t / 0.5, 0, 1) + ')'
       x.fillRect(0, 0, cw, low)
     }
     x.save()
@@ -575,7 +529,7 @@ const gacha = (cw, ch, low) => {
     room = ch - head - (s.done ? 18 : 64) * Z,
     big = Math.min(room, cw * 1.08, 470 * Z),
     f = big / 430
-  x.fillStyle = 'rgba(6,3,28,.93)'
+  x.fillStyle = 'rgba(23,27,82,.96)'
   x.fillRect(0, 0, cw, low)
   x.save()
   x.translate(cw / 2, head + room / 2)

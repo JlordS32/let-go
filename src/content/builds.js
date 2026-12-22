@@ -15,6 +15,16 @@ const BUILD = {
       x.restore()
     },
   },
+  quick: {
+    name: 'Quick swing',
+    tip: 'You spin round faster, so you launch sooner',
+    c: '#00a3c4',
+    draw() {
+      arcs(7, '#ffffff', [0, 0, 22, -0.6, 3.6])
+      poly('#ffffff', 8, -14, 30, -14, 19, 4)
+      disc(0, 0, 7, '#ffffff')
+    },
+  },
   hands: {
     name: 'Magnet hands',
     tip: 'Grab stars from further away',

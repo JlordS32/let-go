@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.2, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.17, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16.2 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.17 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 

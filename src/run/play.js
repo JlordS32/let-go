@@ -29,6 +29,8 @@ Object.assign(swing, {
     if (g.kind === 'freeze' && !g.seen) {
       this.ices++
       this.ice = 5.5
+      const safe = hint('ice', 'Frozen, safe to touch')
+      if (safe) this.say(safe, true)
       this.frost = 1
       this.punch(0.9)
       slow = calm ? 0.8 : 0.6
@@ -78,11 +80,16 @@ Object.assign(swing, {
       rx = p.x - g.x,
       ry = p.y - g.y
     this.sense = rx * p.vy - ry * p.vx >= 0 ? 1 : -1
-    this.L = clamp(Math.hypot(rx, ry), 84, 112 + this.lv('rope') * 16)
+    const arm = g.way ? STRETCHES[g.way].arm : 1
+    this.L = clamp(Math.hypot(rx, ry), 84 * arm, (112 + this.lv('rope') * 10) * arm)
+    this.hopped = 0
+    this.enter(g)
     if (!g.seen) {
       g.seen = 1
       const f = this.light(g)
       this.got++
+      flourish(g.x, g.y, 7)
+      setOn()?.accent(f)
       this.orb(g.x, g.y, g.kind === 'plain' ? 3 : 7, g.color)
       const pan = (g.x - 300) / 420
       strike('mallet', inKey(f), 0.5, 0, 0.35, pan)
@@ -96,16 +103,30 @@ Object.assign(swing, {
   down() {
     this.held = true
     if (!this.hook) this.grab()
+    if (!this.hook && this.lv('hop') && !this.hopped && this.comet <= 0 && state === 'play') {
+      const p = this.p
+      this.hopped = 1
+      p.vy = Math.min(p.vy, -this.speed() * 0.7)
+      this.squashV = -12
+      this.aim = null
+      ring(p.x, p.y + 14, 22, '#ffffff')
+      burst(p.x, p.y + 14, 10, '#ff7a3c', 320, 8)
+      strike('mallet', step5(7), 0.3, 0, 0.3)
+      whoosh(500, 2000, 0.2, 0.2)
+      buzz(15)
+    }
   },
   up() {
     this.held = false
     if (!this.hook) return
     const p = this.p,
-      mark = this.rate(),
+      echo = this.lv('echo') && this.plan && ++this.beats % 5 === 0,
+      mark = echo ? 0 : this.rate(),
       plan = this.plan,
       hit = mark === 0,
       l = this.launch(p, this.charge, hit ? undefined : [0, 1.09, 1.05, 1][mark < 0 ? 2 : mark]),
-      boost = this.hook.kind === 'boost' && this.charge > 0.35,
+      boost = this.charge > 0.35,
+      sprung = this.hook.kind === 'boost',
       rushed = !hit && this.hook.hold < HASTE
     this.slop = clamp(this.slop + (rushed ? 2 : [-2, -2, -1, MISS][mark] || 0), 0, 6)
     if (rushed || mark === 3) {
@@ -133,7 +154,8 @@ Object.assign(swing, {
       this.judge(mark)
       if (hit) this.chain--
     }
-    burst(p.x, p.y, 6, pickOf('wing').a, 230, 6)
+    if (setOn()) flourish(p.x, p.y, hit ? 10 : 5)
+    else burst(p.x, p.y, 6, pickOf('wing').a, 230, 6)
     const fair = !plan?.q.seen
     if (hit && fair) this.paid += 1 + this.lv('rich')
     this.snaps.push({ g: this.hook, x: p.x, y: p.y, t: 0 })
@@ -151,11 +173,12 @@ Object.assign(swing, {
     if (hit) {
       if (
         plan &&
-        Math.abs(plan.t - this.time) < 0.06 * (this.on.focus > 0 ? 1.7 : 1) + Math.abs(mem.set.lag) / 1000
+        Math.abs(plan.t - this.time) <
+          0.06 * (this.on.focus > 0 ? 1.7 : 1) * (1 + this.lv('quick') * 0.18) + Math.abs(mem.set.lag) / 1000
       ) {
         p.vx = plan.vx
         p.vy = plan.vy
-      } else if (this.on.touch > 0) {
+      } else if (this.on.touch > 0 || echo) {
         const up = this.pegs
           .filter((q) => q !== this.last && !q.seen && q.y < p.y - 60 && q.y > p.y - 420)
           .sort((a, b) => dist(a, p) - dist(b, p))[0]
@@ -211,7 +234,7 @@ Object.assign(swing, {
       buzz(late ? [30] : [12, 30, 12])
     } else whoosh(700, 1200, 0.14, 0.08)
     if (boost) {
-      if (this.charge >= 1) {
+      if (this.charge >= 1 && sprung) {
         this.fulls++
         this.pass('boost')
       }
@@ -220,7 +243,6 @@ Object.assign(swing, {
       ;[0, 7, 12, 19].forEach((n, i) =>
         tone(262 * 2 ** (n / 12), 262 * 2 ** (n / 12) * 1.02, 0.4, 'triangle', 0.12, i * 0.04),
       )
-      this.glide = l.glide
       shake = Math.max(shake, calm ? 0 : 10)
       burst(p.x, p.y, 12, '#ff8a3d', 520, 9)
       tone(180, 900, 0.45, 'sawtooth', 0.07)
@@ -228,14 +250,29 @@ Object.assign(swing, {
       whoosh(300, 4200, 0.6, 0.4)
       buzz([30, 20, 50])
     }
+    this.glide = Math.max(this.glide, l.glide)
     this.charge = 0
-    if (hit) this.streakUp()
+    if (hit) {
+      this.streakUp()
+      if (this.lv('fast') && this.comet <= 0) this.streakUp()
+      if (this.lv('spark'))
+        this.pegs
+          .filter((q) => !q.seen && !q.lit && q.y < p.y)
+          .sort((a, b) => b.y - a.y)
+          .slice(0, 2)
+          .forEach((q) => {
+            this.light(q)
+            ring(q.x, q.y, 24, '#ffdf3d')
+            burst(q.x, q.y, 8, '#ffdf3d', 300, 8)
+            this.snaps.push({ g: q, x: p.x, y: p.y, t: 0 })
+          })
+    }
   },
   chase(d) {
-    const calmed = this.ice > 0 || this.on.drain > 0 || this.rest > 0 || this.comet > 0
-    this.idle = calmed ? 0 : this.idle + d
+    const calmed = this.ice > 0 || this.on.drain > 0 || this.comet > 0
+    this.idle = calmed ? 0 : this.rest > 0 ? this.idle : this.idle + d
     const was = this.hunt,
-      late = this.idle - lerp(GRACE, 2, clamp(this.score / 6000, 0, 1))
+      late = this.idle - GRACE
     this.hunt = late > 0 ? Math.min(1, late / 2.2) : Math.max(0, was - d * 4)
     if (this.hunt && !was) {
       this.warn = 1
@@ -431,15 +468,20 @@ Object.assign(swing, {
     } else if (this.hook) {
       const g = this.hook
       g.hold += d
-      if (g.kind === 'boost') {
+      {
         const was = this.charge
-        this.charge = Math.min(1, this.charge + d / 1.05)
+        this.charge = this.wound(g, was, g.hold, d)
         if (Math.floor(was * 6) !== Math.floor(this.charge * 6)) {
           tone(300 + this.charge * 500, 330 + this.charge * 560, 0.12, 'triangle', 0.13)
           buzz(6)
         }
         if (this.charge >= 1 && !this.full) {
           this.full = 1
+          if (g.kind !== 'boost' && (mem.wound || 0) < 3) {
+            mem.wound = (mem.wound || 0) + 1
+            this.say('Full swing! Fly higher', true, '#ffdf3d')
+            Object.assign(this.words.at(-1), { x: 300, y: g.y - 160 })
+          }
           ring(g.x, g.y, 40, '#ffffff')
           this.punch(0.7)
           tone(1318, 1318, 0.6, 'triangle', 0.18)
@@ -448,6 +490,10 @@ Object.assign(swing, {
         }
       }
       this.orbit(p, g, g.hold, this.charge, d)
+      const riding = this.ride(g, d)
+      if (this.lv('slow') && this.plan && Math.abs(this.plan.t - this.time) < 0.12)
+        slow = Math.min(slow, 0.55)
+      if (this.learning() && this.plan && Math.abs(this.plan.t - this.time) < 0.1) slow = Math.min(slow, 0.45)
       if (this.plan && this.time >= this.plan.t && !this.plan.rung) this.plan.rung = 1
       if (this.plan && this.time > this.plan.t + 0.16 + Math.max(0, mem.set.lag / 1000)) {
         this.lastT = this.plan.t
@@ -457,7 +503,7 @@ Object.assign(swing, {
         this.scan = 0
       }
       this.scan -= d
-      if (this.scan <= 0 && (!this.plan || this.plan.t - this.time > 0.45)) {
+      if (!riding && this.scan <= 0 && (!this.plan || this.plan.t - this.time > 0.45)) {
         this.scan = 0.1
         this.plan = this.foresee()
         this.gate = this.plan ? this.trace() : null
@@ -488,10 +534,34 @@ Object.assign(swing, {
     if (p.x < 20 || p.x > W - 20) {
       p.x = clamp(p.x, 20, W - 20)
       p.vx *= -0.9
+      if (this.lv('wall') && !this.hook && this.comet <= 0) {
+        p.vy = Math.min(p.vy, -this.speed() * 0.78)
+        p.vx = clamp(p.vx * 1.1, -420, 420)
+        this.squashV = -12
+        ring(p.x, p.y, 26, '#7ff5ff')
+        burst(p.x, p.y, 10, '#7ff5ff', 380, 9)
+        strike('mallet', step5(6), 0.3, 0, 0.3)
+        buzz(15)
+      }
       this.sense *= -1
       tone(180, 130, 0.06, 'sine', 0.1)
     }
-    if (p.y < this.top) this.top = p.y
+    if (this.hook) this.thrown = false
+    else if (this.lv('sweep'))
+      for (const q of this.pegs)
+        if (!q.lit && dist(q, p) < 115) {
+          this.light(q)
+          ring(q.x, q.y, 24, '#e3a0ff')
+          strike('bell', inKey(q.tone * 2), 0.14, 0, 0.5)
+        }
+    const steps = this.begin ? HEADSTART : FIRST
+    if (this.early < steps.length && climbed() >= steps[this.early] && mem.stat.runs > 0) {
+      this.early++
+      this.due = 0.4
+    }
+    this.halfway()
+    this.explain()
+    if (p.y < this.top && !this.thrown) this.top = p.y
     this.airT -= d
     if (this.airT <= 0) {
       this.airT = 0.033
@@ -597,8 +667,13 @@ Object.assign(swing, {
       buzz(25)
     }
     const swept = lift > 12 || (!!this.hook && this.sea < this.hook.y - 10)
-    if (p.y > this.sea + (this.hook ? 10 : 0) && !swept && this.safe > 1) {
-      this.safe--
+    if (
+      p.y > this.sea + (this.hook ? 10 : 0) &&
+      !swept &&
+      (this.safe > 1 || (this.lv('surf') && this.surfed !== this.stage))
+    ) {
+      if (this.lv('surf') && this.surfed !== this.stage) this.surfed = this.stage
+      else this.safe--
       this.beatHp = 1
       this.popped = 1
       this.hook = null
@@ -606,6 +681,8 @@ Object.assign(swing, {
       this.held = false
       this.charge = 0
       p.y = this.sea - 6
+      this.thrown = true
+      this.rest = Math.max(this.rest, 1.2)
       p.vy = -this.speed() * 1.7
       p.vx = (300 - p.x) * 0.7
       this.glide = 0.55
@@ -614,6 +691,7 @@ Object.assign(swing, {
       this.hurt(1)
       {
         const n = this.safe
+        if (mem.stat.runs < 2) this.say(n > 1 ? n + ' hearts left' : 'Last heart', true, '#ffffff')
         this.show(
           (t) => {
             for (let i = 0; i < 3; i++) {

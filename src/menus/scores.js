@@ -22,7 +22,11 @@ Object.assign(views, {
       e.append(
         make('span', i + 1),
         make('span', q.s),
-        make('small', (q.d ? 'Daily, ' : '') + (q.t ? d.getDate() + ' ' + months[d.getMonth()] : 'Earlier')),
+        make(
+          'small',
+          (q.w ? 'From ' + worlds[q.w].name + ', ' : '') +
+            (q.t ? d.getDate() + ' ' + months[d.getMonth()] : 'Earlier'),
+        ),
         make('b', q.g),
       )
       ol.append(e)

@@ -12,6 +12,8 @@ const play = async ([name, miss]) => {
   await tab.evaluate((miss) => {
     window.bot = 1
     window.runs = []
+    lab.mem.mute = true
+    lab.mem.stat.runs = 9
     const g = lab.G
     const wobble = () =>
       Math.sqrt(-2 * Math.log(1 - Math.random())) * Math.cos(2 * Math.PI * Math.random()) * miss

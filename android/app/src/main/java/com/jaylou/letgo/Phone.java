@@ -13,8 +13,18 @@ import java.io.OutputStream;
 
 public class Phone {
     private final Activity activity;
+    private final Ads ads;
 
-    Phone(Activity activity) { this.activity = activity; }
+    Phone(Activity activity, Ads ads) {
+        this.activity = activity;
+        this.ads = ads;
+    }
+
+    @JavascriptInterface
+    public boolean hasAd(String kind) { return ads.ready(kind); }
+
+    @JavascriptInterface
+    public void showAd(String kind) { activity.runOnUiThread(() -> ads.show(kind)); }
 
     @JavascriptInterface
     public void pace(int rate) {

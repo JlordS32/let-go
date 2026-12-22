@@ -9,6 +9,10 @@ const deal = () => {
       })
     }
   if (mem.day?.id !== span()) mem.day = { id: span(), list: roll(DAILY, span() * 77 + 3) }
+  else if (mem.day.list.every((q) => q.done)) {
+    const lap = (mem.day.lap || 0) + 1
+    mem.day = { id: span(), lap, list: roll(DAILY, span() * 77 + 3 + lap * 7919) }
+  }
   if (mem.week?.id !== weekOf()) mem.week = { id: weekOf(), full: 0, list: roll(WEEKLY, weekOf() * 131 + 9) }
 }
 
@@ -23,7 +27,7 @@ const settle = () => {
     m.list.forEach((q, i) => {
       if (q.done) return
       const k = kinds[q.k],
-        v = k.of()
+        v = k.of(q.n)
       q.p = k.sum ? q.p + v : Math.max(q.p, v)
       if (q.p < q.n) return
       q.done = 1
@@ -33,7 +37,7 @@ const settle = () => {
     })
     if (!was && m.list.every((q) => q.done)) {
       chests += w === 'day' ? 1 : 3
-      if (w === 'day') mem.week.full++
+      if (w === 'day' && !m.lap) mem.week.full++
     }
   }
   if (did.some((q) => q.w === 'day') && mem.streak.last !== span()) {

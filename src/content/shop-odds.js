@@ -5,7 +5,7 @@ const RARE = [
   { name: 'Legendary', c: '#ffb81f', d: '#ee9200', odds: 3, back: 400 },
 ]
 
-const PULL = 100,
-  TEN = 900,
+const PULL = 200,
+  TEN = 1800,
   EPIC = 10,
   LEGEND = 50

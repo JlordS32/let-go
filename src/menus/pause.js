@@ -45,11 +45,18 @@ Object.assign(views, {
         t = make('div'),
         l = make('i')
       b.style.setProperty('--c', q.c)
-      for (let j = 0; j < 3; j++) l.append(make('u', null, j < n ? 'on' : j === n ? 'next' : ''))
+      if (q.wild) b.classList.add('wild')
+      if (q.wild) l.append(make('em', 'Changes the rules'))
+      else for (let j = 0; j < 3; j++) l.append(make('u', null, j < n ? 'on' : j === n ? 'next' : ''))
       t.append(make('strong', q.name), make('small', q.tip), l)
       b.append(chip(k), t)
       d.append(b)
     })
     box.append(d)
+    if (!G.swapped && G.lit.length + G.paid >= SWAP) {
+      const b = act(null, swapCards, 'swap')
+      b.innerHTML = 'New cards' + '<small>' + COIN + SWAP + ' from this run</small>'
+      box.append(b)
+    }
   },
 })

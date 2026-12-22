@@ -26,12 +26,35 @@ const decorChip = (q, dim) => {
   return c
 }
 
-const plant = (cw, vh, ch) => {
-  const g = x.createLinearGradient(0, 0, 0, vh)
-  g.addColorStop(0, '#2b7bff')
-  g.addColorStop(0.7, '#8fdcff')
-  g.addColorStop(1, '#d8f7ff')
-  x.fillStyle = g
+const newborn = { from: 0, t: 0, on: false }
+
+const landed = () => {
+  thud(1.3, 0.5)
+  climb5(5, 6, 0.18)
+  buzz([30, 20, 50])
+}
+
+const keeps = () => Math.min(mem.far || 0, keepsakes.length - 1)
+
+const arrive = (d) => {
+  const I = isle(),
+    far = keeps()
+  if (far > I.seen) {
+    Object.assign(newborn, { from: I.seen, t: -0.5, on: true })
+    I.seen = far
+    save()
+  }
+  if (!newborn.on) return null
+  const was = newborn.t,
+    n = far - newborn.from
+  newborn.t += d
+  for (let i = 0; i < n; i++) if (was < i * 0.5 + 0.7 && newborn.t >= i * 0.5 + 0.7) landed()
+  if (newborn.t > n * 0.5 + 1.2) newborn.on = false
+  return newborn
+}
+
+const plant = (cw, vh, ch, d) => {
+  x.fillStyle = '#3f8dff'
   x.fillRect(0, 0, cw, ch)
   x.save()
   x.scale(cw / W, cw / W)
@@ -47,7 +70,7 @@ const plant = (cw, vh, ch) => {
   x.save()
   x.translate(field.x, field.y)
   x.scale(field.k, field.k)
-  isleDraw({ held })
+  isleDraw({ held, born: arrive(d) })
   x.restore()
 }
 
@@ -192,7 +215,11 @@ Object.assign(views, {
             mem.bank -= q.cost
             I.own[q.id] = (I.own[q.id] || 0) + 1
           }
-          I.put.push({ k: q.id, u: +rnd(-0.35, 0.35).toFixed(3), v: +rnd(0.1, 0.5).toFixed(3) })
+          const taken = [...I.put, ...folk],
+            [u, v] = Array.from({ length: 24 }, () => [rnd(-0.6, 0.6), rnd(0.05, 0.62)])
+              .map((e) => [...e, Math.min(9, ...taken.map((t) => Math.hypot(t.u - e[0], t.v - e[1])))])
+              .sort((a, b) => b[2] - a[2])[0]
+          I.put.push({ k: q.id, u: +u.toFixed(3), v: +v.toFixed(3) })
           const n = I.put.length - 1
           save()
           thud(1.6, 0.4)

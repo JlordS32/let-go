@@ -22,18 +22,11 @@ const draw1 = (b = booth, min = 0) => {
   return { ...o, rep, back: RARE[r].back }
 }
 
-const pull = (n) => {
-  const cost = n > 1 ? TEN : PULL
-  if (mem.bank < cost) return
-  wake()
-  mem.bank -= cost
-  const got = Array.from({ length: n }, () => draw1())
-  save()
-  dress()
-  haul = { ...haul, up: 0, did: [], from: mem.bank, to: mem.bank }
+const reveal = (got, chest) => {
   news = []
   roll = {
     got,
+    chest,
     i: -1,
     t: 0,
     knock: 0,
@@ -44,21 +37,24 @@ const pull = (n) => {
   show('shop')
 }
 
+const pull = (n, free) => {
+  const cost = free ? 0 : n > 1 ? TEN : PULL
+  if (mem.bank < cost) return
+  wake()
+  mem.bank -= cost
+  const got = Array.from({ length: n }, () => draw1())
+  save()
+  dress()
+  haul = { ...haul, up: 0, did: [], from: mem.bank, to: mem.bank }
+  reveal(got)
+}
+
 const inside = () => {
   const u = Math.random() * 100
-  if (u < 8) return draw1(Math.random() < 0.5 ? 'ball' : 'style')
-  const r = u < 11 ? 3 : u < 21 ? 2 : u < 48 ? 1 : 0,
-    n =
-      Math.round(
-        rnd(
-          ...[
-            [15, 30],
-            [40, 70],
-            [100, 140],
-            [250, 350],
-          ][r],
-        ) / 5,
-      ) * 5
+  if (u < 35) return draw1(Math.random() < 0.5 ? 'ball' : 'style')
+  if (u < 36) return draw1(Math.random() < 0.5 ? 'ball' : 'style', 3)
+  const r = u < 43 ? 2 : u < 65 ? 1 : 0,
+    n = [80, 140, 260][r] + Math.floor(Math.random() * 5) * 10
   mem.bank += n
   return { k: 'stars', n, rep: 0, q: { name: n + ' stars', rare: r } }
 }
@@ -70,18 +66,7 @@ const unbox = () => {
   mem.chests -= got.length
   save()
   dress()
-  news = []
-  roll = {
-    got,
-    chest: 1,
-    i: -1,
-    t: 0,
-    knock: 0,
-    boom: false,
-    done: false,
-    top: Math.max(...got.map((o) => o.q.rare)),
-  }
-  show('shop')
+  reveal(got, 1)
 }
 
 const onward = () => {
@@ -230,9 +215,10 @@ Object.assign(views, {
           if (o.k !== 'stars' && !o.rep) {
             mem.look[o.k] = o.q.id
             save()
-            tab = o.k
             roll = null
-            show('moth')
+            hide()
+            reset()
+            start()
             return
           }
           roll = null
@@ -245,7 +231,7 @@ Object.assign(views, {
         }),
         word = () => {
           const o = pickd()
-          ok.textContent = o.k !== 'stars' && !o.rep ? 'Wear it' : 'Done'
+          ok.textContent = o.k !== 'stars' && !o.rep ? 'Play with it' : 'Done'
         }
       if (roll.got.length > 1) {
         const g = make('div', null, 'won')
@@ -314,12 +300,17 @@ Object.assign(views, {
             '.',
           'luck',
         ),
-        make('p', left.filter((o) => open(o.q)).length + ' of ' + left.length + ' collected', 'luck'),
+        make('p', left.filter((o) => open(o.q)).length + ' of ' + left.length + ' from this machine', 'luck'),
       )
       const ten = pay(10, TEN, 'Pull 10')
       ten.classList.add('best')
       ten.append(make('em', 'Epic or better'))
       two.append(pay(1, PULL, 'Pull 1'), ten)
+      if (freePull()) {
+        const f = act(null, takeFree, 'free')
+        f.innerHTML = AD + 'Free pull today'
+        two.append(f)
+      }
     }
     tray.append(two)
     box.append(tray)

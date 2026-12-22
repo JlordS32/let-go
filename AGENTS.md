@@ -16,16 +16,16 @@ Jaylou's newest message wins, then this file, then `docs/`. When Jaylou says som
 ## Game rules
 
 1. One mechanic. No story, no RPG. "The core premise is gameplay, everything else is noise."
-2. The game explains itself. No text during play except the timing word and the biome's name on its gate. Use shapes, motion, colour and sound.
-3. The player is always a ball. The look is bright, flat and simple, for everyone.
-4. The ball, the next star and the gold mark must stand out first. Red spikes mean danger, a white bubble means power-up.
+2. The game explains itself. No text during play except the timing word, the biome's name on its gate, a few short rewards, and a small label the first two times a new thing appears. Use shapes, motion, colour and sound.
+3. The player is always a ball. The look is bright, flat and simple, for everyone. Solid colours only, never gradients. Glow is fine.
+4. The ball, the next star and the gold mark must stand out first. Dark red spikes mean danger, a glowing white bubble means power-up, a smile means it only bounces.
 5. Slow burn: calm at first, chaotic later. The last biome is about 30 minutes of near-perfect play away.
 6. The water must be visible and pressing, and still fair. Reward skill and improvement, never ragebait.
 7. Three hearts a run and no refills. If the wave touches the player, the run ends.
 8. Big moments are dramatic, above all nitro and comet mode. The calm setting must tone them down.
 9. Every menu page has one big thing to look at, and no scroll bar.
 10. Looks never change how the game plays. Stars cannot be bought.
-11. Do not bring up making money until Jaylou does.
+11. Nothing paid may help a leaderboard score, and there are no paid random pulls. All money code sits behind the `MONEY` switch, so the store version can leave it out.
 
 ## Coding preferences
 
@@ -54,7 +54,8 @@ Jaylou's newest message wins, then this file, then `docs/`. When Jaylou says som
 
 ## Git
 
-- Git is local only. Never add a remote or push unless Jaylou asks.
+- The remote is the private repository https://github.com/JlordS32/let-go. Push `main` and the version tag with every version Jaylou gets.
+- Commit messages never carry co-author or tool lines. Jaylou had them removed.
 - One commit for each finished piece of work, with a Conventional Commit message such as `feat(shop): ...`, `fix(water): ...`, `docs: ...`.
 - Tag every version Jaylou gets, such as `v0.15`.
 - Never commit passwords, keys for outside services or a store release key. `android/debug.keystore` is a test key and belongs here.

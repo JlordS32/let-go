@@ -3,14 +3,26 @@ Object.assign(swing, {
     return 560 * (this.speed() / 510) ** 2 * (this.on.feather > 0 ? 0.6 : 1) * (1 - this.lv('light') * 0.09)
   },
   speed() {
-    return Math.min(900, 500 + this.score * 0.06) * (this.on.turbo > 0 ? 1.22 : 1)
+    return (
+      Math.min(900, 500 + this.score * 0.06) * (this.on.turbo > 0 ? 1.22 : 1) * (1 + this.lv('fast') * 0.16)
+    )
   },
-  launch(p = this.p, charge = this.charge, lift = 1.12 + Math.min(8, this.chain) * 0.012) {
-    return { vx: p.vx * lift, vy: p.vy * lift, glide: this.hook?.kind === 'boost' ? charge * 0.75 : 0 }
+  launch(
+    p = this.p,
+    charge = this.charge,
+    lift = (1.12 + Math.min(8, this.chain) * 0.012) / (1 + this.lv('quick') * 0.14 * (1 - charge)),
+  ) {
+    return { vx: p.vx * lift, vy: p.vy * lift, glide: charge * 0.9 }
+  },
+  wound(g, charge, hold, d) {
+    if (g.kind === 'boost') return Math.min(1, charge + d / 1.05)
+    const k = 1 + this.lv('quick') * 0.2
+    return hold > 0.65 / k && !(g.ride > 0) ? Math.min(1, charge + (d * k) / 1.6) : charge
   },
   orbit(p, g, hold, charge, d) {
     const S =
         this.speed() *
+        (1 + this.lv('quick') * 0.2 * (1 - charge)) *
         (1 + charge * 0.75 + Math.min(8, this.chain) * 0.015 + this.lv('rope') * 0.02) *
         (1 + 0.15 * clamp((p.y - g.y) / 90, -1, 1)),
       rx = p.x - g.x,
@@ -57,6 +69,7 @@ Object.assign(swing, {
         continue
       }
       for (const o of up) {
+        if (charge > 0.2 && o.y > this.p.y - 330 * charge) continue
         if (Math.abs(o.y - py) > near + 40) continue
         const z = this.where(o, tt),
           e = Math.hypot(z[0] - px, z[1] - py)
@@ -75,7 +88,7 @@ Object.assign(swing, {
   foresee(near = 90, again = false) {
     const g = this.hook,
       p = { ...this.p },
-      up = this.pegs.filter((q) => q !== g && (again || !q.seen) && q.y < g.y - 50 && q.y > g.y - 700),
+      up = this.pegs.filter((q) => q !== g && (again || !q.seen) && q.y < g.y - 50 && q.y > g.y - 1150),
       d = 1 / 60,
       out = []
     let c = this.charge,
@@ -84,12 +97,12 @@ Object.assign(swing, {
     for (let t = 0; t < 2; t += d) {
       const a = this.aimed(p, c, up, near, t)
       if (run && (!a || a.q !== run.q)) {
-        if (run.t > 0.28) out.push(run)
+        if (run.t > 0.28 / (1 + this.lv('quick') * 0.25)) out.push(run)
         run = null
         if (out.length > 1) break
       }
       if (a && (!run || a.miss < run.miss)) run = { ...a, t }
-      if (g.kind === 'boost') c = Math.min(1, c + d / 1.05)
+      c = this.wound(g, c, h, d)
       h += d
       this.orbit(p, g, h, c, d)
       p.x += p.vx * d
@@ -114,7 +127,7 @@ Object.assign(swing, {
       c = this.charge
     for (let t = this.time - f.t; t <= 0.165; t += STEP) {
       if (t >= -0.165) pts.push([t, p.x, p.y])
-      if (g.kind === 'boost') c = Math.min(1, c + STEP / 1.05)
+      c = this.wound(g, c, h, STEP)
       h += STEP
       this.orbit(p, g, h, c, STEP)
       p.x += p.vx * STEP
@@ -122,7 +135,15 @@ Object.assign(swing, {
     }
     return { t: f.t, pts, q: f.q, gx: g.x, gy: g.y }
   },
+  learning() {
+    return !mem.stat.runs && this.lit.length < 6 && this.time < 20
+  },
   tight() {
-    return lerp(0.055, 0.042, rushOf(this.score)) * (1 + this.lv('eye') * 0.2) * (this.on.focus > 0 ? 1.7 : 1)
+    return (
+      lerp(0.055, 0.042, rushOf(this.score)) *
+      (1 + this.lv('eye') * 0.2 + this.lv('quick') * 0.18) *
+      (this.learning() ? 1.7 : 1) *
+      (this.on.focus > 0 ? 1.7 : 1)
+    )
   },
 })
