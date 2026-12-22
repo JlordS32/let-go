@@ -558,6 +558,10 @@ Object.assign(swing, {
       this.early++
       this.due = 0.4
     }
+    if (this.twist === 'cards' && climbed() >= 100 + this.storm * 400) {
+      this.storm++
+      this.due = 0.4
+    }
     this.halfway()
     this.explain()
     if (p.y < this.top && !this.thrown) this.top = p.y
@@ -632,6 +636,9 @@ Object.assign(swing, {
     if (gap > 120 && this.close) {
       this.close = 0
       this.nears++
+      this.paid += 3
+      this.orb(p.x, p.y, 3, '#ffd21f')
+      this.say('Saved!', true, '#8fe6ff')
       if (!this.hook) {
         p.vy *= 1.12
       }
@@ -686,6 +693,7 @@ Object.assign(swing, {
       p.vx = (300 - p.x) * 0.7
       this.glide = 0.55
       this.tide += 130
+      this.rescue()
       slow = calm ? 0.7 : 0.45
       this.hurt(1)
       {
@@ -722,6 +730,10 @@ Object.assign(swing, {
       burst(p.x, this.sea, 24, '#ffffff', 520, 9)
     }
     if (p.y > this.sea + (this.hook ? 10 : 0)) {
+      if (swept) {
+        this.safe = 0
+        this.popped = 1
+      }
       this.cause = swept ? 'The wave caught you' : 'Out of hearts'
       burst(p.x, this.sea, 26, '#9fe8ff', 520, 11)
       whoosh(1600, 200, 0.6, 0.4)

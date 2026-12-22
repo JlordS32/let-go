@@ -11,6 +11,10 @@ const swing = {
     this.begin = this.first = 0
     this.leg = this.lastLeg = null
     this.toLeg = 6
+    this.toSpike = 3
+    this.planted = 0
+    this.twist = null
+    this.storm = 0
     this.hopped = this.early = this.beats = 0
     this.surfed = -1
     this.cam = -H * 0.5

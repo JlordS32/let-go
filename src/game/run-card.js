@@ -99,7 +99,7 @@ const picture = (c, h, upto, pulse) => {
 const print = (c, h, upto, pulse, stamp, thud) => {
   const f = h - 184,
     gr = graded(),
-    b = best(),
+    b = twist ? twistBest() : best(),
     left = (t, px, py, n, q, w) => {
       c.textAlign = 'left'
       c.textBaseline = 'middle'

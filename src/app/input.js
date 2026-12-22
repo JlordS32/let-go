@@ -66,6 +66,14 @@ $('b-deal').addEventListener('click', () => {
   show('sets')
 })
 
+$('b-twist').addEventListener('click', () => {
+  if (state !== 'ready') return
+  twist = todays()
+  press(G.p, true)
+  G.held = !!G.hook
+  cv.focus({ preventScroll: true })
+})
+
 $('again').addEventListener('click', () => {
   if (clock - deadAt < 0.9) return
   press(G.p, true)

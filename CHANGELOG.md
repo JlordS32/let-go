@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.18
+
+- Moving spikes from Jungle on, a new kind for each of the first four places: one that paces, a pair that closes like jaws, a turning wheel and one that lunges up and down. They hit only in flight and break the combo. The gold never points into one
+- After losing a heart, the next plain star becomes a boost star
+- Escaping the water at the last second says Saved! and pays 3 stars
+- A card at the halfway point of every place after Beach
+- A daily twist on the menu: a different special run each day of the week, with double stars and its own best score for the day
+- All hearts empty when the wave catches the ball
+
 ## 0.17.2
 
 - The first card choice comes 500 points into every run, wherever it starts

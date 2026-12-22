@@ -1501,6 +1501,32 @@ button:disabled {
   width: 104px;
   height: 104px;
 }
+#b-twist {
+  position: fixed;
+  display: none;
+  right: calc((100vw - var(--w)) / 2 / var(--z) + 12px);
+  top: calc(43vh / var(--z) + 118px);
+  width: 72px;
+  transform: translateY(-50%);
+  zoom: var(--z);
+}
+#b-deal[hidden] + #b-twist {
+  top: calc(43vh / var(--z));
+}
+[data-state='ready'] #b-twist {
+  display: block;
+}
+.roomy #b-twist {
+  right: calc((100vw - var(--w)) / 4 / var(--z) - 72px);
+  top: calc(50vh / var(--z) + 170px);
+  width: 144px;
+}
+.roomy #b-deal[hidden] + #b-twist {
+  top: calc(50vh / var(--z));
+}
+.roomy #b-twist .cap {
+  flex-direction: column;
+}
 .ad {
   display: inline-block;
   font-style: normal;

@@ -4,8 +4,8 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.17**. 21 biomes, momentum, 22 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
-- Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5 and 7 out of 10. All said "almost" addictive. Rounds go on until one says yes.
+- The game is at **0.18**. 21 biomes, momentum, 22 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
+- Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5, 7 and 7.5 out of 10. All said "almost" addictive. Rounds go on until one gives at least 8.5 (Jaylou, 22 December).
 - Jaylou wants to publish as soon as possible. The Google Play side is handled in its own thread.
 
 ## Open
@@ -19,14 +19,15 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 | What | Where |
 | --- | --- |
-| Play in a browser | https://claude.ai/artifact/VVhyNe1gDV2bYm9HCt4Tbi |
+| Play in a browser, public, store build | https://claude.ai/artifact/VVhyNe1gDV2bYm9HCt4Tbi |
+| Test build with purchases, private | https://claude.ai/artifact/8AfophxHikNJ743gGj3sBG |
 | Design document | https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv |
 | Older look, 0.4, for comparison | https://claude.ai/artifact/K826YbUcrUbbGM6XQtaEUD |
 | Android builds | `releases/` |
 | Test signing key | `android/debug.keystore` |
 | Old copy of this game | `Sabivoid\games\let-go` in Animations. Leave it alone, it is not used any more |
 
-Both Claude pages are private to Jaylou and were made in the Sabivoid project. Update them in place, so that the links stay the same. If a new project cannot update one, make a new page and change the links here and in `README.md` and `AGENTS.md`.
+The Claude pages were made in the Sabivoid project. The game page is public, so it always gets the `--store` build. Update them in place, so that the links stay the same. If a new project cannot update one, make a new page and change the links here and in `README.md` and `AGENTS.md`.
 
 ## Good to know
 

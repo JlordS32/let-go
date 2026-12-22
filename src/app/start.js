@@ -73,6 +73,14 @@ window.lab = {
   decor,
   keepsakes,
   climbed,
+  get twist() {
+    return twist
+  },
+  set twist(q) {
+    twist = q
+  },
+  TWISTS,
+  todays,
   middle,
   showMenu,
   spot,

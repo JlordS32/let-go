@@ -11,6 +11,7 @@ const hint = (k, words) => {
 
 const TELL = {
   drift: ['Breaks your combo', 1],
+  spike: ['Breaks your combo', 1],
   bump: ['Bounces you'],
   planet: ['Pulls you in'],
   crumble: ['Breaks if you hold on'],
@@ -40,6 +41,7 @@ Object.assign(swing, {
       this.say('Halfway, +10 stars', true, '#ffdf3d')
     }
     this.rays = Math.max(this.rays, 0.8)
+    if (this.stage) this.due = 1
     climb5(4, 5, 0.2)
     buzz([20, 30, 50])
   },
@@ -48,7 +50,7 @@ Object.assign(swing, {
     q.told = hint(k, TELL[k][0])
   },
   explain() {
-    for (const q of this.things) this.point(q, q.k)
+    for (const q of this.things) if (!q.i) this.point(q, q.k)
     for (const g of this.pegs) if (!g.lit) this.point(g, g.way || g.kind)
   },
   labels() {

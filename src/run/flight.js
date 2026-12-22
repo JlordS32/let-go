@@ -1,6 +1,12 @@
 Object.assign(swing, {
   pull() {
-    return 560 * (this.speed() / 510) ** 2 * (this.on.feather > 0 ? 0.6 : 1) * (1 - this.lv('light') * 0.09)
+    return (
+      560 *
+      (this.speed() / 510) ** 2 *
+      (this.on.feather > 0 ? 0.6 : 1) *
+      (this.twist === 'moon' ? 0.6 : 1) *
+      (1 - this.lv('light') * 0.09)
+    )
   },
   speed() {
     return (
@@ -36,7 +42,7 @@ Object.assign(swing, {
     p.vx = lerp(p.vx, -uy * this.sense * S + ux * pull, k) - ux * inward * d
     p.vy = lerp(p.vy, ux * this.sense * S + uy * pull, k) - uy * inward * d
   },
-  aimed(p, charge, up, near, t0 = 0) {
+  aimed(p, charge, up, near, t0 = 0, foes = []) {
     const l = this.launch(p, charge)
     if (l.vy > -120) return null
     let px = p.x,
@@ -60,6 +66,7 @@ Object.assign(swing, {
       py += vy * 0.02
       const tt = this.time + t0 + i * 0.02
       if (px < 20 || px > W - 20) break
+      if (foes.length && this.blocked(foes, px, py, t0 + i * 0.02)) return null
       if (q) {
         const o = this.where(q, tt),
           e = Math.hypot(o[0] - px, o[1] - py)
@@ -89,13 +96,14 @@ Object.assign(swing, {
     const g = this.hook,
       p = { ...this.p },
       up = this.pegs.filter((q) => q !== g && (again || !q.seen) && q.y < g.y - 50 && q.y > g.y - 1150),
+      foes = this.lurking(),
       d = 1 / 60,
       out = []
     let c = this.charge,
       h = g.hold,
       run = null
     for (let t = 0; t < 2; t += d) {
-      const a = this.aimed(p, c, up, near, t)
+      const a = this.aimed(p, c, up, near, t, foes)
       if (run && (!a || a.q !== run.q)) {
         if (run.t > 0.28 / (1 + this.lv('quick') * 0.25)) out.push(run)
         run = null

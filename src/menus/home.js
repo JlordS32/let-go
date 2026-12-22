@@ -76,6 +76,7 @@ const buildSide = () => {
   }
   d.setAttribute('aria-label', q.name + ' set')
   d.querySelector('em').textContent = owns(q.id) ? 'Yours' : timeLeft('week').replace(' left', '')
+  twistCard()
   const c = $('b-chest')
   c.hidden = !mem.chests
   c.innerHTML = '<div class="cap"><i>' + CHEST + '</i><strong>Open</strong><em>' + mem.chests + '</em></div>'

@@ -20,8 +20,8 @@ const die = () => {
   state = 'dead'
   deadAt = clock
   const more = G.second,
-    top = best()
-  fresh = !more && climbed() > top
+    top = twist ? twistBest() : best()
+  fresh = twist ? twistOver(climbed()) && !more : !more && climbed() > top
   const was = Object.values(closet).flatMap(([, l]) => l.filter(open)),
     t = mem.stat,
     gr = graded()
@@ -34,23 +34,24 @@ const die = () => {
   if (!more) {
     if (gr === 'S') t.s++
     mine = { s: climbed(), w: G.first, g: gr, t: Date.now(), d: 0 }
-    mem.runs.push(mine)
+    if (!twist) mem.runs.push(mine)
   }
   mem.runs.sort((a, b) => b.s - a.s)
   mem.runs = mem.runs.filter((q, i) => i < 10 || sameDay(q)).slice(0, 60)
   const from = mem.bank
   haul = more ? { won: 0, did: [], chests: 0 } : settle()
   haul.best = top
-  const usual = !more && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
+  const usual =
+    !more && !twist && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
   haul.up = usual && climbed() > usual ? Math.min(25, 5 + Math.round((climbed() / usual - 1) * 20)) : 0
-  if (!more) mem.recent = [...mem.recent, climbed()].slice(-5)
+  if (!more && !twist) mem.recent = [...mem.recent, climbed()].slice(-5)
   haul.won += haul.up
   haul.gain = earned() + haul.won - (more?.gain || 0)
   mem.bank += haul.gain
   haul.from = from
   haul.to = mem.bank
   haul.need = price()
-  if (fresh) keep(G)
+  if (fresh && !twist) keep(G)
   save()
   mem.chests += G.chests - (more?.chests || 0)
   save()
@@ -88,8 +89,9 @@ const start = () => {
   document.body.classList.remove('boot')
   const p = G.p,
     g = G.hook
-  leapTo(starts())
+  leapTo(twist ? 0 : starts())
   vary()
+  bend()
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
   if (trying) trying.used = true
@@ -119,7 +121,7 @@ const take = (k) => {
   if (k === 'glass') G.safe = 1
 }
 
-const earned = () => (G.lit.length + G.paid) * (1 + G.lv('glass'))
+const earned = () => (G.lit.length + G.paid) * (1 + G.lv('glass')) * (G.twist ? 2 : 1)
 
 const SWAP = 10
 
@@ -198,6 +200,7 @@ const home = () => leave(homeward)
 const homeward = () => {
   paused = false
   count = 0
+  twist = null
   hide()
   reset()
   greetDay()

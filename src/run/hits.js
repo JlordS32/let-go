@@ -7,6 +7,14 @@ Object.assign(swing, {
     }
     this.paid += 5
   },
+  rescue() {
+    const g = this.pegs
+      .filter((q) => !q.lit && !q.seen && q.kind === 'plain' && !q.way && q.y < this.p.y - 220)
+      .sort((a, b) => b.y - a.y)[0]
+    if (!g) return
+    g.kind = 'boost'
+    ring(g.x, g.y, 40, '#ff9a3d')
+  },
   hurt(deep) {
     const p = this.p
     if (this.lv('spite') && this.comet <= 0) this.fly('', 1.2)

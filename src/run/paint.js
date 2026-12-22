@@ -276,8 +276,15 @@ Object.assign(swing, {
       const z = this.time - q.hitAt
       x.save()
       x.globalAlpha = clamp((q.y - this.cam - 105) / 90, 0.1, 1)
+      if (q.k === 'spike') this.rail(q)
       x.translate(q.x, q.y)
       if (q.k === 'drift') barb(q.r)
+      if (q.k === 'spike') {
+        barb(q.r)
+        glare(0, 0, 0.95, 1, clamp((this.p.x - q.x) / 200, -1, 1))
+        x.restore()
+        continue
+      }
       if (q.k === 'bump') {
         const k = boing(q, z)
         x.scale(k, 2 - k)

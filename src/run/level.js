@@ -2,11 +2,11 @@ Object.assign(swing, {
   kind(h) {
     const R = (a, b) => a + this.rand() * (b - a)
     if (--this.toGold <= 0) {
-      this.toGold = Math.round(R(30, 60))
+      this.toGold = Math.round(this.twist === 'gold' ? R(2, 5) : R(30, 60))
       return 'gold'
     }
     if (--this.toBoost <= 0) {
-      this.toBoost = Math.round(R(6, 9))
+      this.toBoost = Math.round(this.twist === 'boost' ? R(2, 3) : R(6, 9))
       return 'boost'
     }
     if (--this.toIce <= 0 && h > 60) {
@@ -69,6 +69,7 @@ Object.assign(swing, {
     }
   },
   furnish(g, l, h, ob) {
+    this.plant(g, l, h)
     const R = (a, b) => a + this.rand() * (b - a),
       k = this.pegs.at(-3)
     if ((ob.bump && this.rand() < 0.34) || (ob.planet && this.rand() < 0.3)) {
@@ -185,6 +186,10 @@ Object.assign(swing, {
     const p = this.p,
       ob = this.w.ob
     for (const q of this.things) {
+      if (q.k === 'spike') {
+        this.stalk(q, d)
+        continue
+      }
       const m = dist(q, p),
         big = this.on.giant > 0,
         near = m < q.r + (big ? 46 : 20)
@@ -218,7 +223,7 @@ Object.assign(swing, {
         } else this.bounceOff(q, p)
       }
     }
-    this.things = this.things.filter((q) => !q.dead && q.y < this.tide + 80)
+    this.things = this.things.filter((q) => !q.dead && (q.by ?? q.y) < this.tide + 80)
     if (ob.bolt) {
       this.nextBolt -= d
       if (this.nextBolt <= 0) {

@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.17, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.18, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.17 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.18 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -12,7 +12,7 @@ Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a s
 4. **Deaths feel fair.** The player should think “I need to do better”, so every danger gives a warning first, and stars that break come back.
 5. **Restart is instant.** One tap from death to the next run.
 6. **Skill earns the reward.** The pull comes from getting better and near misses, not guilt or fake prizes.
-7. **The game explains itself.** No instructions during play. Shapes, motion, colour and sound do the teaching. The only words in a run are the timing word after a release and the biome’s name on its gate. Longer explanations live in the Index and the pause menu. The ball, the next star and the gold mark come first, and scenery stays at the edges or very faint.
+7. **The game explains itself.** No instructions during play. Shapes, motion, colour and sound do the teaching. The only words in a run are the timing word after a release, the biome’s name on its gate, a few short rewards, and a small label the first two times a new thing appears. Longer explanations live in the Index and the pause menu. The ball, the next star and the gold mark come first, and scenery stays at the edges or very faint.
 8. **Anyone gets it at a glance.** Simple shapes, bright colours and no theme the player has to know. The player is always a ball.
 
 **Platform:** Android first, played upright with one thumb. It also runs in a browser. **Target:** a game someone plays for a few days.
@@ -27,7 +27,7 @@ Let Go is a little ball swinging from star to star. It should look bright, flat 
 | Wordmark | Bold rounded white letters. The “o” is the ball, swinging from a yellow star |
 | App icon | The ball hanging from a star on blue |
 | Lettering | Fredoka everywhere, a rounded font |
-| Surface | Flat colour with one soft shade. In play the sky is darkened and the scenery faded, and the ball has a thin white outline, so the ball, stars and dangers stand out |
+| Surface | Solid colours only, never gradients. Glow is allowed. In play the sky is darkened and the scenery faded, and the ball has a thin white outline, so the ball, stars and dangers stand out |
 | Words on screen | Short and plain |
 
 | Colour | Hex | Used for |
@@ -39,7 +39,7 @@ Let Go is a little ball swinging from star to star. It should look bright, flat 
 | Navy | #1C2060 | Text on white, falling rocks |
 | Orange | #FF9A4D | Boost stars |
 
-Timing has its own three colours: aqua is early, gold is Perfect and coral is late. They mean the same thing everywhere in play. Three shapes work the same way: a red spiky disc is a danger, a white bubble is a power-up, and a soft white disc bounces the ball.
+Timing has its own three colours: aqua is early, gold is Perfect and coral is late. They mean the same thing everywhere in play. Three shapes work the same way: dark red spikes with angry eyes are a danger, a glowing white bubble is a power-up, and a smiling thing only bounces the ball. The water is blue with pale foam, toothed waves and eyes that watch the ball.
 
 ## Core loop
 
@@ -48,7 +48,7 @@ Timing has its own three colours: aqua is early, gold is Perfect and coral is la
 3. Let go inside the gold. The game rates the timing and shows where the release landed.
 4. Hold again to catch the ringed star before falling into the water.
 
-The score is the greatest height reached in the run. The run ends when the player loses all three hearts, or when the wave catches them.
+The score is how far the player climbed from where the run started. The run ends when the player loses all three hearts, or when the wave catches them.
 
 ### The swing
 
@@ -74,7 +74,7 @@ After each release the player sees the result in two places, gone in under a sec
 
 Early or Late covers both a Good rating and a miss, so there is one word to learn.
 
-- **On screen:** score, hearts and the Perfect streak sit in the top left. The combo sits on the right beside a small star. The bar at the top shows the way to the next biome, with the challenge badge under it. None of them have labels.
+- **On screen:** score, hearts and the Perfect streak sit in the top left. The stars this run will pay sit on the right, with the combo under them. The bar at the top shows the way to the next biome, with the challenge badge under it. None of them have labels.
 
   **First runs:** for the first three runs, a white dot shows a thumb pressing. It turns gold and lifts when it’s time to let go, and disappears after five stars.
 
@@ -154,6 +154,58 @@ Shortly after each new biome the game pauses with three cards, and the player pi
 | Lucky charm | 13% more power-ups |
 | Rich swings | 1 more star for each Perfect |
 
+### Rule-changing cards
+
+One of the three cards in a hand can change the rules, up to three in a run. Each one makes the water 10% faster. Six are open from the start: Bouncy walls, Second jump, Glass heart, Speed demon, Revenge and Chain spark. Six more open by reaching biomes 1 to 6: Wild sky, Slow hands, Star sweeper, Echo, Surfer and Snowball. The first card comes 500 points into a run, after the first run ever. After that there is one at each new place, and one at the halfway point of every place after Beach. Once a pick, 10 stars from the run swap the hand for three new cards.
+
+**Quick swing** is a normal perk. Each level spins the ball 20% faster and shows the gold mark sooner, with a slightly wider window to match.
+
+### Momentum
+
+Holding on past 0.65 seconds winds the swing up, and it is full about 1.6 seconds later. A ring around the star fills and turns gold. A full swing throws the ball about 500 units, against 165 for a quick one, and the gold mark aims at a higher star. The risk is the water: it rises up to 45% faster during the wind-up and rushes after 3 seconds on one star.
+
+### Stretches
+
+From height 250, or 1,000 in the first three runs, the sky sometimes changes for 6 to 12 stars. Each of the first six biomes brings in a new one, and more than half of the stretches there are its own.
+
+| Stretch | From | What changes |
+| --- | --- | --- |
+| Gold road | Beach | Glowing stars that pay 2 extra |
+| Tiny stars | Jungle | Short, quick swings |
+| Giant stars | Candy Land | Long, wide swings |
+| Sliding stars | Blossom Valley | Stars glide sideways |
+| Blinking stars | Desert | Stars come and go |
+| Lifts | Coral Reef | A star carries the ball up while held |
+
+### Halfway prizes
+
+Halfway through each biome there is a chest the first time, and 10 stars after that. The bar at the top and the game over screen show how far away it is.
+
+### Starting further up
+
+A run can start at any biome already reached. Its first card comes after 500 points, like any other run. All runs share one best score, because the score counts the climb and not the starting height.
+
+### Moving spikes
+
+From Jungle on, dark red spikes move between the stars. They only hit a ball in flight, and a hit breaks the combo but costs no heart. The gold mark never points into a spike, so waiting for the gold is always safe.
+
+| Spikes | First seen in | Movement |
+| --- | --- | --- |
+| Pacer | Jungle | Side to side |
+| Jaws | Candy Land | Two close in from the walls and open again |
+| Wheel | Blossom Valley | Two turn around a point |
+| Lunger | Desert | Up and down |
+
+Later places mix all four, and they come a little more often with height.
+
+### Getting back up
+
+After a lost heart, the next plain star above becomes a boost star. Escaping the water at the last second shows “Saved!” and pays 3 stars.
+
+### Daily twist
+
+The menu offers one special run each day, with double stars. It starts from Beach and has its own best score for the day, so it never touches the main best list. The seven are Moon day (slow falling), Strange stars (special stretches all the way), Spike day, Fast day, Boost day, Card storm (a card every 400 points) and Gold rush.
+
 ## Biomes
 
 A biome is a milestone the player reaches. Each one takes about 20 seconds or more, and they get longer the higher you go. The Never Ending Zone starts at 76,200, about 30 minutes of near-perfect play.
@@ -201,9 +253,9 @@ These values change smoothly with height. Speeds are in game units per second, a
 | Perfect window | 0.055 s | 0.042 s from 20,000 |
 | Meteors, waves, lightning and wind | None yet | Reach full strength at 20,000, in biomes that have them |
 
-The water slows down when it gets close to the player, to a fifth of its speed early on, so a mistake can be recovered. That help fades until 25,000. If the player goes 5 seconds without grabbing a new star (2 seconds from height 6,000), the water rushes up with bigger waves, spray and a warning, until they grab one or it catches them. Circling one star ends a run in about 7 to 17 seconds. If the player gets far ahead, the water catches up so that it stays near the bottom of the screen. A Perfect pushes it back 34 units and a Great 14.
+The water slows down when it gets close to the player, to a fifth of its speed early on, so a mistake can be recovered. That help fades until 25,000. If the player goes 3 seconds without grabbing a new star, at any height, the water rushes up with bigger waves, spray and a warning, until they grab one or it catches them. Circling one star ends a run in about 7 to 17 seconds. Tapping without timing doesn’t work either: a release within 0.24 seconds of grabbing, or off the beat, weakens the next throws and shortens the reach for stars, and good timing brings both back. Bots that tap at random finish around 33 to 152. If the player gets far ahead, the water catches up so that it stays near the bottom of the screen. A Perfect pushes it back 34 units and a Great 14.
 
-**Bot check for 0.14.3**, by how far off the beat releases typically were (26 to 144 runs each). A sharp bot that couldn’t die took 25 minutes to reach the Never Ending Zone, not counting time spent picking perks.
+**Bot check for 0.14.3**, by how far off the beat releases typically were (25 to 95 runs each). A sharp bot that couldn’t die took 26 to 28 minutes to reach the Never Ending Zone, not counting time spent picking perks.
 
 | Player | Typical error | Middle score | Biome reached | Average run |
 | --- | --- | --- | --- | --- |
@@ -211,13 +263,11 @@ The water slows down when it gets close to the player, to a fifth of its speed e
 | Good | 0.10 s | 3,638 | Candy Land | 2 min 45 s |
 | New | 0.19 s | 698 | Beach | 1 min 7 s |
 
-**Tapping without timing:** six bots that tap at random speeds now finish around 33 to 152. Before 0.14.3 the best of them reached 1,469, more than a new player. Releasing within 0.24 seconds of grabbing, or missing the beat, weakens the next throws and shortens the reach for stars. Good timing brings both straight back.
-
 Bots only show that timing pays off. They can’t show that it’s fun.
 
 ## Look, sound and feel
 
-**Look:** each world has its own two-colour sky, flat scenery along the edges, faint shapes behind, and its own liquid rising below. White stars that turn yellow, the yellow rope and the ball stay the same everywhere.
+**Look:** each world has its own solid sky colour, flat scenery along the edges, faint shapes behind, and its own liquid rising below. White stars that turn yellow, the yellow rope and the ball stay the same everywhere.
 
 **Slime ball:** the ball is soft. It stretches with speed, pulls to a point towards the rope, wobbles after grabs, releases and bounces, and drips when it lets go. Its eyes lag slightly behind.
 
@@ -247,7 +297,7 @@ The phone vibrates on grabs, Perfects, hits and big moments. Mute turns off soun
   **Index:** a collection book for 21 biomes, every danger and every boost. Each one reached or met can be collected for stars: 50 for the first biome and 10 more for each one after, 15 for a danger or boost, 30 for nitro and 150 for comet mode. Anything not found yet shows a question mark and a hint.
 - **Scores:** the top 10 of all time and of today.
 - **Best line and ghost:** a dotted line marks the best height, and the best run flies alongside.
-- **Daily and weekly challenges:** always on, three of each, and everyone gets the same types. Daily ones pay 40, 60 and 100 stars, and all three give a chest. Weekly ones pay 200, 300 and 500, and all three give three chests. Weeks start on Monday, and rewards are paid at the end of a run. Finishing one a day builds a streak, and streaks of 3, 7 and 30 days unlock the Sun, Galaxy and Rainbow balls for good.
+- **Daily and weekly challenges:** always on, three of each, and everyone gets the same types. Daily ones pay 40, 60 and 90 stars, and all three give a chest and three more challenges. Weekly ones pay 150, 220 and 350, and all three give three chests. Weeks start on Monday, and rewards are paid at the end of a run. Finishing one a day builds a streak, and streaks of 3, 7 and 30 days unlock the Sun, Galaxy and Rainbow balls for good.
 
   **Near miss:** the game over screen shows the path to the next biome, with the ball rolling along it and a flag at the best height. It says how little was left.
 
@@ -255,10 +305,10 @@ The phone vibrates on grabs, Perfects, hits and big moments. Mute turns off soun
 
 ## The island
 
-The player's own island sits on the home screen and grows as they play. Everything on it is for looks only.
+The player’s own island has its own page and grows as they play. Everything on it is for looks only.
 
 - **Balls:** up to 9 owned balls hop about and nap at home, and 16 on the island page. Tap one and it jumps, plays a chime and shows hearts.
-- **Keepsakes:** each biome reached adds one for good, from the Beach sandcastle to the star portal of The Never Ending Zone. New ones drop in when the player comes home.
+- **Keepsakes:** each biome reached adds one for good, from the Beach sandcastle to the star portal of The Never Ending Zone. New ones drop in the next time the player opens the page, and a red dot on its button says so.
 - **Decorations:** 15 things to buy, from a flower bed (40 stars) to a hot air balloon (3,000). Drag them anywhere. Putting one away is free and it stays owned. At most 24 stand at once.
 - **After every run:** one new wildflower grows, up to 70, and the balls cheer.
 - The island is a little bigger with each biome reached.
@@ -296,7 +346,7 @@ The player's own island sits on the home screen and grows as they play. Everythi
 
 The game is plain JavaScript with no engine. The source is split into small files, and one command joins them into a single web page with a font and a music file. A small Android app shows that page full screen and works offline. The game lowers its drawing resolution by itself on slow phones. The app is about 560 KB, mostly music, and needs Android 8 or newer. Sharing a picture needs Android 10 or newer.
 
-Scores stay on the device. There are no accounts, ads or tracking. The current app is signed with a test key, so a Play Store release needs a proper release key.
+Scores stay on the device. There are no accounts. The test app shows Google’s test ads, and the store version for Google Play testing has no ads, no purchases and no internet permission. The current app is signed with a test key, so a Play Store release needs a proper release key.
 
 ## Standing out
 
@@ -340,7 +390,7 @@ These notes come from store pages. The games haven’t been played for this comp
 
 ## Stars, the currency
 
-Nearly every run pays out, even a bad one. Stars can’t be bought with real money.
+Nearly every run pays out, even a bad one. Stars are earned by playing. The only paid ones are the 3,000 in the one-time starter pack.
 
 | Earn | Stars |
 | --- | --- |
@@ -355,9 +405,7 @@ Nearly every run pays out, even a bad one. Stars can’t be bought with real mon
 
 ### The shop
 
-There are two capsule machines: one gives balls (34), the other gives trails, auras, outlines and extras (46). The shop is a dark hall with turning light beams. The machine is gold-trimmed with blinking bulbs, a lit sign and the real prizes inside, and Legendary prizes float beside it.
-
-**The pull:** the crank spins, the capsules whirl and the machine shakes for 2.7 seconds while the light climbs through the rarity colours. The capsule then drops in, cracks open with light and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a held chord. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
+There are two capsule machines: one gives balls (34), the other gives trails, auras, outlines and extras (46). The machine is gold-trimmed with blinking bulbs and the real prizes inside, and Legendary prizes float beside it. During a pull the capsules whirl for 2.7 seconds while the light climbs through the rarity colours, then the capsule cracks open and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a held chord. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
 
 | Rarity | Chance | Repeat pays back |
 | --- | --- | --- |
@@ -369,6 +417,19 @@ There are two capsule machines: one gives balls (34), the other gives trails, au
 An Epic or better comes within 10 pulls, and a Legendary within 50. A repeat only happens once the player owns everything in that rarity.
 
 Beating the average of your last five runs also pays 10 to 60 stars, so improving is rewarded at any level.
+
+## Money
+
+Purchases are pretend for now, and ads are Google’s test ads. Nothing paid raises a score, and there are no paid random pulls. One switch in the build leaves all of this out for the store version.
+
+| What | Rule |
+| --- | --- |
+| Sets | A ball, trail, rope, sparks, sounds and comet of its own. One is offered each week, A$4.99 (proposed). Free to try for one run |
+| Starter pack | The Royal set, 3,000 stars and no ads between runs, once, A$2.99 (proposed) |
+| Ads the player taps | Double stars, one free pull a day, another try of a set, and one more chance once a run |
+| Ads between runs | At most one every 5 minutes, never on the first day and never after a new best |
+
+A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars, 3 chests, then an Epic look.
 
 ## Change log
 
@@ -383,6 +444,12 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.18:** moving spikes for each place, a boost star after a fall, a reward for last-second saves, a card at every halfway point and a daily twist.
+
+**0.17.2:** blue water, and the first card at 500 points.
+
+**0.17:** momentum, water that comes after 3 seconds on one star, a danger look for the water and obstacles, glowing power-ups, solid colours only, a new menu with a choice of background, a clear game over page, 13 new cards, six stretches, halfway chests, starting from reached biomes, daily gifts, sets, a starter pack and ads.
 
 **0.16.2:** the 0.15 swing sounds are back, only for grabbing and letting go. Menus, the home island and runs draw far less per frame, sounds and biomes are prepared in small pieces, and slow motion is much lighter so it never feels like a freeze.
 

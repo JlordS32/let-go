@@ -67,6 +67,12 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 - **A playtest with real people** before adding much more.
 - **A new subtitle** for the store, because "Let Go" alone is hard to find.
 
+## Later on 22 December
+
+- **Blue water.** "why is it red it doesn't fit the theme quite well", "back to blue". Spikes and other dangers stay dark red
+- **First card at 500 points.** "nah make the first one at 500"
+- **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
+
 ## Tried and dropped
 
 - Lanterns, a moth, woodblock art and the "Lantern Song" subtitle

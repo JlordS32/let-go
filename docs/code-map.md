@@ -19,6 +19,8 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Being hit, hearts | `run/hits.js` |
 | Special stretches | `run/stretches.js` |
 | Halfway prizes and first-time labels | `run/halfway.js` |
+| Moving spikes | `run/spikes.js` |
+| Daily twist | `game/twist.js` |
 | Danger look and the water in a run | `draw/danger.js` |
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
