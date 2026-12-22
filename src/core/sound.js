@@ -6,9 +6,20 @@ const wake = () => {
   try {
     ac = ac || new AudioContext()
     if (ac.state === 'suspended') ac.resume()
-    if (window.LOOP && !loop1) band()
+    if ((window.LOOP || tape.p) && !loop1) band()
   } catch {}
 }
+
+const tape = () => {
+  if (!window.LOOP) return
+  const b = atob(window.LOOP),
+    u = new Uint8Array(b.length)
+  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i)
+  window.LOOP = ''
+  tape.p = new OfflineAudioContext(2, 1, 48000).decodeAudioData(u.buffer)
+}
+
+chore(tape)
 
 const band = async () => {
   const f = ac.createBiquadFilter(),
@@ -18,18 +29,16 @@ const band = async () => {
   f.frequency.value = 900
   g.gain.value = 0
   f.connect(g).connect(ac.destination)
-  const b = atob(window.LOOP),
-    u = new Uint8Array(b.length)
-  for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i)
+  tape()
   try {
     const n = ac.createBufferSource()
-    n.buffer = await ac.decodeAudioData(u.buffer)
-    window.LOOP = ''
+    n.buffer = await tape.p
     n.loop = true
     n.loopStart = window.LOOPAT[0]
     n.loopEnd = window.LOOPAT[1]
     n.connect(f)
     n.start(0, n.loopStart)
+    loop1.from = ac.currentTime
     loop1.on = true
   } catch {}
 }
@@ -59,11 +68,7 @@ const tune = [
 
 const whoosh = (from, to, d, v) => {
   if (!ac || mem.mute || ac.state !== 'running') return
-  if (!whoosh.b) {
-    whoosh.b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate)
-    const n = whoosh.b.getChannelData(0)
-    for (let i = 0; i < n.length; i++) n[i] = Math.random() * 2 - 1
-  }
+  if (!whoosh.b) return
   const t = ac.currentTime,
     o = ac.createBufferSource(),
     f = ac.createBiquadFilter(),
@@ -100,6 +105,8 @@ const air = (v, f, pan) => {
     o.start()
   }
   const t = ac.currentTime
+  if (v && t - (wind.at || 0) < 0.06) return
+  wind.at = t
   wind.g.gain.setTargetAtTime(mem.mute ? 0 : v, t, 0.05)
   wind.f.frequency.setTargetAtTime(f, t, 0.05)
   wind.p.pan.setTargetAtTime(clamp(pan, -0.7, 0.7), t, 0.05)
@@ -113,8 +120,8 @@ const tune1 = (...a) => {
   }
 
 const mixer = () => {
-  if (!loop1) return
-  const t = ac.currentTime,
+  if (!loop1 || ac.currentTime - (mixer.at || 0) < 0.06) return
+  const t = (mixer.at = ac.currentTime),
     live = state === 'play' && !paused
   const h = live ? G.heat : 0,
     low = live && G.crash > 0.3

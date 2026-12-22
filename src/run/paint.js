@@ -141,13 +141,24 @@ Object.assign(swing, {
   back() {
     const lay = (i) => {
       const t = tile(i),
+        s = glass.k,
         y = (((-this.cam * 0.32) % 900) + 900) % 900
-      for (let k = -1; k < 3; k++) {
-        const v = y + k * 900,
-          a = Math.max(0, v),
-          b = Math.min(H, v + 900)
-        if (b > a) x.drawImage(t, 0, (a - v) * 1.5, W * 1.5, (b - a) * 1.5, 0, a, W, b - a)
+      x.save()
+      if (Math.abs(t.width - W * s) < 1) {
+        const h = t.height,
+          low = Math.round(H * s)
+        x.setTransform(1, 0, 0, 1, glass.x, glass.y)
+        x.imageSmoothingEnabled = false
+        for (let v = Math.round(y * s) - h; v < low; v += h) {
+          const a = Math.max(0, v),
+            b = Math.min(low, v + h)
+          if (b > a) x.drawImage(t, 0, a - v, t.width, b - a, 0, a, t.width, b - a)
+        }
+      } else {
+        x.setTransform(s, 0, 0, s, glass.x, glass.y)
+        for (let v = y - 900; v < H; v += 900) x.drawImage(t, 0, v, W, 900)
       }
+      x.restore()
     }
     const veil = (x.globalAlpha = lerp(1, 0.42, dusk))
     lay(this.turn < 1 ? this.from : this.stage)
@@ -171,8 +182,12 @@ Object.assign(swing, {
       x.arc(p.x, p.y - this.cam, e * 1500, 0, TAU)
       x.stroke()
     } else if (state !== 'ready') {
-      const n = worlds[this.stage + 1]
-      if (n && this.score > n.at - 120) tile(this.stage + 1)
+      this.sketched = ((this.sketched || 0) + 1) % 4
+      if (!this.sketched && worlds[this.stage + 1]) {
+        const e = sketchOn(this.stage + 1, 1)
+        if (e.fresh) x.drawImage(e, 0, 0, 1, 1, 0, 0, 1, 1)
+        e.fresh = false
+      }
     }
     for (let i = 0; i < 16; i++) {
       const far = i % 3,

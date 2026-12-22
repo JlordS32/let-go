@@ -2,6 +2,7 @@
   "core/setup.js",
   "core/save.js",
   "core/state.js",
+  "core/chores.js",
   "core/sound.js",
   "core/synth.js",
   "draw/shapes.js",

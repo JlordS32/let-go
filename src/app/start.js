@@ -12,9 +12,12 @@ addEventListener('resize', () => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
     pause()
+    flush()
     ac?.suspend()
   } else ac?.resume()
 })
+
+if (window.Phone) wake()
 
 document.fonts?.load('600 40px Fredoka')
 
@@ -85,5 +88,7 @@ window.lab = {
   },
   STEP,
 }
+
+stock().mix.forEach((o) => chore(() => capsule(o.q.rare, 0, o)))
 
 requestAnimationFrame(loop)

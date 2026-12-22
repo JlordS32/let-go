@@ -1,36 +1,62 @@
 const tiles = new Map()
 
-const tile = (i) => {
-  if (tiles.has(i)) return tiles.get(i)
+const glass = { k: 1.5, x: 0, y: 0 }
+
+const sketch = (i) => {
+  const had = tiles.get(i),
+    q = Math.min(2, glass.k)
+  if (had && (state === 'play' || Math.abs(had.q - q) < 0.01)) {
+    tiles.delete(i)
+    tiles.set(i, had)
+    return had
+  }
   const e = document.createElement('canvas'),
-    q = 1.5
-  e.width = W * q
-  e.height = 900 * q
-  const w = worlds[i],
-    n = clock
-  onto(e.getContext('2d'), () => {
-    for (const o of [-900, 0, 900]) {
-      for (let k = 0; k < 6; k++) {
-        x.setTransform(q, 0, 0, q, 0, 0)
+    w = worlds[i],
+    left = []
+  e.width = Math.round(W * q)
+  e.height = Math.round(900 * q)
+  for (const o of [-900, 0, 900]) {
+    for (let k = 0; k < 6; k++)
+      left.push(() => {
         x.globalAlpha = 1
         x.translate(130 + ((k * 211) % 340), 80 + k * 150 + (k % 2) * 40 + o)
         w.far(k)
-      }
-      for (let k = 0; k < 8; k++) {
+      })
+    for (let k = 0; k < 8; k++)
+      left.push(() => {
         const r = k % 2
-        x.setTransform(q, 0, 0, q, 0, 0)
         x.translate(r ? W + 6 : -6, 60 + k * 112 + o)
         x.scale(r ? -1 : 1, 1)
         x.lineCap = x.lineJoin = 'round'
         x.globalAlpha = 0.86
         w.side(Math.floor(k / 2) + r)
-      }
-    }
-  })
+      })
+  }
+  const t = { e, q, left }
+  tiles.delete(i)
   if (tiles.size > 2) tiles.delete(tiles.keys().next().value)
-  tiles.set(i, e)
-  return e
+  tiles.set(i, t)
+  return t
 }
+
+const sketchOn = (i, n) => {
+  const t = sketch(i),
+    c = t.e.getContext('2d')
+  if (t.left.length) {
+    onto(c, () => {
+      for (const f of t.left.splice(0, n)) {
+        x.save()
+        x.setTransform(t.q, 0, 0, t.q, 0, 0)
+        f()
+        x.restore()
+      }
+    })
+    t.e.fresh = !t.left.length
+  }
+  return t.e
+}
+
+const tile = (i) => sketchOn(i, 99)
 
 let dusk = 0
 

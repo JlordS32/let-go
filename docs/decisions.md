@@ -48,7 +48,7 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Outlines | A cosmetic type of its own, thick white as the first one, and players can turn it off | "what if we make this into another cosmetic?" "allow players to disable it too" |
 | Premium looks | More glow, and one skin that feels really premium | "we need more glowing shit on the cosmetics for the more premium ones" |
 | Sound effects | Satisfying, rewarding and musical with each swing. ElevenLabs may be used | "i wanna feel good when hearing the sfx" "i like the direction where the music sound musical for each swing" |
-| Sound effects, later | The 0.15 mallets, bells and choir are gone, the 0.14 sounds are back. Do not replace them again without asking | "The sfx doesn't sound good i prefer tge previous, bring it back actually" |
+| Sound effects, later | Swinging (grab and release) keeps the 0.15 mallets and bells. Everything else uses the 0.14 sounds. Do not replace either without asking | "The sfx doesn't sound good i prefer tge previous, bring it back actually" "ibdo like the swinging sfx tho" |
 | Ads | Tap to watch only: double stars, a daily free pull, try a set, one more chance (once a run, off the leaderboard). Between runs: at most one every 5 minutes, none on the first day or after a best | "i approve of all the ad suggestions you made so add that" |
 | Money | Starter pack (exclusive set, stars, no between-run ads), weekly sets at a fixed price, a monthly pass later. No paid random pulls, nothing paid helps a leaderboard score | "also the monetisation" "add that too" |
 | Folder | Its own project, apart from the Sabivoid channel | "sabivoid is a project for my channel we can't make the game here" |

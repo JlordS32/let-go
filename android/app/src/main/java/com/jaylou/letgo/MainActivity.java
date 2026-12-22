@@ -4,6 +4,7 @@ import android.app.Activity;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Display;
 import android.view.View;
 import android.view.WindowManager;
 import android.webkit.WebView;
@@ -15,6 +16,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         getWindow().getAttributes().layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
+        fast();
         web = new WebView(this);
         web.setBackgroundColor(Color.parseColor("#12183F"));
         web.getSettings().setJavaScriptEnabled(true);
@@ -23,6 +25,16 @@ public class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= 29) web.addJavascriptInterface(new Phone(this), "Phone");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
+    }
+
+    private void fast() {
+        Display display = getWindowManager().getDefaultDisplay();
+        Display.Mode now = display.getMode(), best = now;
+        for (Display.Mode mode : display.getSupportedModes())
+            if (mode.getPhysicalWidth() == now.getPhysicalWidth() && mode.getPhysicalHeight() == now.getPhysicalHeight() && mode.getRefreshRate() > best.getRefreshRate() && mode.getRefreshRate() < 125) best = mode;
+        WindowManager.LayoutParams look = getWindow().getAttributes();
+        look.preferredDisplayModeId = best.getModeId();
+        getWindow().setAttributes(look);
     }
 
     @Override

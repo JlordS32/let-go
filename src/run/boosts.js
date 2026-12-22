@@ -154,7 +154,7 @@ Object.assign(swing, {
       this.orb(l.x, l.y, 14, '#ffd21f')
       for (const c of ['#ffd21f', '#ffffff', '#ff9a3d']) burst(l.x, l.y, 14, c, 720, 11)
       ring(l.x, l.y, 34, '#ffd21f')
-      slow = calm ? 0.6 : 0.14
+      slow = calm ? 0.8 : 0.6
       this.punch(1.3)
       buzz([20, 20, 60])
       ;[0, 4, 7, 12, 16].forEach((n, i) =>

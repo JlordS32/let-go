@@ -17,7 +17,7 @@ Object.assign(swing, {
     burst(p.x, p.y, deep ? 10 : 5, '#ffffff', 520, 7)
     ring(p.x, p.y, 26, '#ff4f7d')
     shake = Math.max(shake, calm ? 0 : deep ? 30 : 16)
-    if (!calm) stop = deep ? 0.13 : 0.06
+    if (!calm) stop = deep ? 0.05 : 0.025
     this.punch(deep ? 2.4 : 1.2)
     tone(210, 46, 0.5, 'sawtooth', deep ? 0.2 : 0.12)
     tone(95, 34, 0.45, 'sine', deep ? 0.6 : 0.4)
@@ -42,7 +42,7 @@ Object.assign(swing, {
     tone(140, 50, 0.35, 'square', 0.12)
     whoosh(1400, 200, 0.35, 0.35)
     shake = Math.max(shake, free ? 18 : 10)
-    slow = calm ? 0.6 : 0.3
+    slow = calm ? 0.8 : 0.6
     buzz(free ? 80 : 35)
     this.chain = Math.floor(this.chain / 2)
     if (free) {

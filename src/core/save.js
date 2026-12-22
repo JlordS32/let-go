@@ -20,6 +20,18 @@ const save = () => {
   } catch {}
 }
 
+const soon = () => {
+  if (soon.t) return
+  soon.t = setTimeout(flush, 1500)
+}
+
+const flush = () => {
+  if (!soon.t) return
+  clearTimeout(soon.t)
+  soon.t = 0
+  save()
+}
+
 const best = () => mem.swing || 0
 
 const keep = (g) => {

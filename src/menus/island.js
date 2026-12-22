@@ -196,7 +196,7 @@ Object.assign(views, {
           const n = I.put.length - 1
           save()
           thud(1.6, 0.4)
-          run5(5, 5, 0.16)
+          climb5(5, 5, 0.16)
           buzz([20, 20, 40])
           show('isle')
           held = n

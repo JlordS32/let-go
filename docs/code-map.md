@@ -27,8 +27,9 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Game over card, song and shared picture | `game/run-card.js` |
 | Menu pages | `menus/`, one file for each page |
 | Ball, stars, scenery, logo, shared shapes | `draw/` |
+| Slow jobs done in small pieces between frames | `core/chores.js` |
 | Music, whooshes and simple tones | `core/sound.js` |
-| Chimes, chords and thuds for the shop and island | `core/synth.js` |
+| Swing sounds (mallet, bell, choir, boom) and simple chimes for the shop and island | `core/synth.js` |
 | Outlines | `content/outlines.js` |
 | Glowing premium balls | `content/premium.js` |
 | Keepsakes and decorations | `content/island.js` |

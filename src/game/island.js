@@ -37,19 +37,36 @@ const settlers = () => {
 
 const BLOOMS = 70
 
-const blooms = (n, young) => {
-  for (let i = 0; i < n; i++) {
-    const a = i * 2.39996,
-      m = Math.sqrt(((i * 23) % BLOOMS) + 0.5) / Math.sqrt(BLOOMS),
-      [u, v] = spot(Math.cos(a) * m * 0.93, Math.sin(a) * m * 0.93),
-      g = i === n - 1 ? young : 1
-    if (g <= 0) continue
-    const k = g < 1 ? g * (1 + 0.8 * Math.sin(g * Math.PI)) : 1
-    ln(2, '#35a257', u, v, u, v - 7 * k)
-    const c = ['#ffffff', '#ffdf3d', '#ff8fc4', '#b9a2ff'][i % 4]
-    spots(c, [u - 3 * k, v - 8 * k, 2.6 * k], [u + 3 * k, v - 8 * k, 2.6 * k], [u, v - 11 * k, 2.6 * k])
-    disc(u, v - 8 * k, 1.8 * k, i % 4 === 1 ? '#ffffff' : '#ff9f1f')
+const bloom = (i, g = 1) => {
+  const a = i * 2.39996,
+    m = Math.sqrt(((i * 23) % BLOOMS) + 0.5) / Math.sqrt(BLOOMS),
+    [u, v] = spot(Math.cos(a) * m * 0.93, Math.sin(a) * m * 0.93)
+  if (g <= 0) return
+  const k = g < 1 ? g * (1 + 0.8 * Math.sin(g * Math.PI)) : 1
+  ln(2, '#35a257', u, v, u, v - 7 * k)
+  const c = ['#ffffff', '#ffdf3d', '#ff8fc4', '#b9a2ff'][i % 4]
+  spots(c, [u - 3 * k, v - 8 * k, 2.6 * k], [u + 3 * k, v - 8 * k, 2.6 * k], [u, v - 11 * k, 2.6 * k])
+  disc(u, v - 8 * k, 1.8 * k, i % 4 === 1 ? '#ffffff' : '#ff9f1f')
+}
+
+const lawn = (n) => {
+  const key = 'lawn' + land() + '/' + n
+  if (lawn.key !== key) {
+    delete arts[lawn.key]
+    lawn.key = key
   }
+  return art(
+    key,
+    680,
+    300,
+    (c) =>
+      onto(c, () => {
+        x.translate(340, 150)
+        turf()
+        for (let i = 0; i < n; i++) bloom(i)
+      }),
+    2,
+  )
 }
 
 const roamers = (d) => {
@@ -102,11 +119,9 @@ const snooze = (o) => {
   return (cast[key] = c)
 }
 
-const ground = () => {
+const turf = () => {
   const r = land(),
     h = r * 0.34
-  el(0, 20, r + 34, h + 22, '#ffffff66')
-  el(0, 16, r + 22 + Math.sin(clock * 1.7) * 4, h + 14, '#d8f7ffb0')
   el(0, 14, r + 12, h + 8, '#e2b566')
   el(0, 6, r + 12, h + 8, '#ffe2a0')
   el(0, 4, r - 4, h - 4, '#3fa860')
@@ -116,6 +131,15 @@ const ground = () => {
     const [u, v] = spot(Math.cos(i * 2.4) * 0.7, Math.sin(i * 2.4) * 0.72 * ((i % 3) * 0.3 + 0.4))
     ln(2.4, '#4cc168', u - 4, v - 5, u - 1, v, u + 3, v - 6)
   }
+}
+
+const ground = (n, young) => {
+  const r = land(),
+    h = r * 0.34
+  el(0, 20, r + 34, h + 22, '#ffffff66')
+  el(0, 16, r + 22 + Math.sin(clock * 1.7) * 4, h + 14, '#d8f7ffb0')
+  put(x, lawn(young < 1 ? n - 1 : n), 0, 0)
+  if (young < 1 && n) bloom(n - 1, young)
 }
 
 const isleFlat = (o) => {
@@ -135,6 +159,19 @@ const isleFlat = (o) => {
   return l
 }
 
+const model5 = (q) =>
+  art(
+    'stood' + (q.name || q.id),
+    200,
+    180,
+    (c) =>
+      onto(c, () => {
+        x.translate(100, 150)
+        q.draw()
+      }),
+    2.5,
+  )
+
 const stand1 = (q, [u, v], drop = 1, held) => {
   if (!drop) return
   const [px, py] = spot(u, v),
@@ -149,7 +186,8 @@ const stand1 = (q, [u, v], drop = 1, held) => {
   const k = 0.9 + v * 0.12
   x.scale(k * s, k * (2 - s))
   x.lineCap = x.lineJoin = 'round'
-  q.draw()
+  if (q.live) q.draw()
+  else x.drawImage(model5(q), -100, -150, 200, 180)
   x.restore()
 }
 
@@ -198,8 +236,7 @@ const dweller = (b) => {
 
 const isleDraw = (o = {}) => {
   x.lineCap = x.lineJoin = 'round'
-  ground()
-  blooms(Math.min(BLOOMS, mem.stat.runs), o.young ?? 1)
+  ground(Math.min(BLOOMS, mem.stat.runs), o.young ?? 1)
   for (const q of isleFlat(o)) q.f()
 }
 
@@ -249,7 +286,7 @@ const isleShore = (d) => {
   if (isleHome.back < 2) {
     const was = isleHome.back
     isleHome.back += d
-    if (was < 0 && isleHome.back >= 0) run5(4, 4, 0.12)
+    if (was < 0 && isleHome.back >= 0) climb5(4, 4, 0.12)
   }
   roamers(d)
   const e = isleHome.sink ** 2,
@@ -274,7 +311,7 @@ const isleShore = (d) => {
 
 const landed = () => {
   thud(1.3, 0.5)
-  run5(5, 6, 0.18)
+  climb5(5, 6, 0.18)
   buzz([30, 20, 50])
 }
 

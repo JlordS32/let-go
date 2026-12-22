@@ -26,6 +26,7 @@ const keepsakes = [
   {
     name: 'Palm tree',
     at: [-0.72, -0.42],
+    live: 1,
     draw() {
       const s = Math.sin(clock * 1.3) * 2
       ln(10, '#a86b3c', 0, 0, 4, -30, 10 + s * 0.5, -62)
@@ -63,6 +64,7 @@ const keepsakes = [
   {
     name: 'Blossom tree',
     at: [0.76, -0.5],
+    live: 1,
     draw() {
       ln(9, '#8a5a44', 0, 0, -2, -24, 3, -44)
       ln(5, '#8a5a44', -1, -26, -14, -42)
@@ -99,6 +101,7 @@ const keepsakes = [
   {
     name: 'Beehive',
     at: [-0.5, -0.2],
+    live: 1,
     draw() {
       box('#9a6236', -17, -5, 34, 6, 2)
       for (const [v, w] of [
@@ -133,6 +136,7 @@ const keepsakes = [
   {
     name: 'Crystals',
     at: [-0.26, -0.8],
+    live: 1,
     draw() {
       glow(x, 0, -22, 44, '#8f7bff', 0.9 + 0.3 * Math.sin(clock * 2))
       for (const [u, h, w, a, b] of [
@@ -165,6 +169,7 @@ const keepsakes = [
   {
     name: 'Little volcano',
     at: [0, -0.9],
+    live: 1,
     draw() {
       poly('#6b3d4d', -46, 0, -15, -52, 15, -52, 46, 0)
       poly('#8a5261', -46, 0, -15, -52, -3, -52, -14, 0)
@@ -183,6 +188,7 @@ const keepsakes = [
   {
     name: 'Friendly ghost',
     at: [-0.36, 0.72],
+    live: 1,
     draw() {
       const v = -26 + Math.sin(clock * 2) * 4
       el(0, 0, 13, 4, 'rgba(10,20,60,.25)')
@@ -209,6 +215,7 @@ const keepsakes = [
   {
     name: 'Rain cloud',
     at: [0.96, -0.16],
+    live: 1,
     draw() {
       const v = -46 + Math.sin(clock * 1.4) * 3
       for (let i = 0; i < 4; i++) {
@@ -238,6 +245,7 @@ const keepsakes = [
   {
     name: 'Arcade machine',
     at: [0.5, -0.56],
+    live: 1,
     draw() {
       box('#3b1f8f', -16, -56, 32, 57, 5)
       box('#ff4fc8', -16, -58, 32, 11, 4)
@@ -261,6 +269,7 @@ const keepsakes = [
   {
     name: 'Igloo',
     at: [-0.52, -0.62],
+    live: 1,
     draw() {
       x.fillStyle = '#e9f6ff'
       x.beginPath()
@@ -288,6 +297,7 @@ const keepsakes = [
   {
     name: 'Moon rocket',
     at: [0.02, -0.4],
+    live: 1,
     draw() {
       const v = -2 - Math.abs(Math.sin(clock * 1.6)) * 3
       poly('#ff9f1f', -7, v - 4, 7, v - 4, 0, v + 6 + Math.sin(clock * 20) * 3)
@@ -322,6 +332,7 @@ const keepsakes = [
   {
     name: 'Star portal',
     at: [-0.12, 0.3],
+    live: 1,
     draw() {
       glow(x, 0, -34, 60, '#a85cff', 1.4)
       el(0, 0, 20, 5, 'rgba(10,20,60,.3)')
@@ -390,6 +401,7 @@ const decor = [
     id: 'fire',
     name: 'Campfire',
     cost: 160,
+    live: 1,
     draw() {
       glow(x, 0, -14, 52, '#ff9a2e', 1.3 + 0.3 * Math.sin(clock * 9))
       ln(6, '#8a5a34', -16, 0, 14, -5)
@@ -403,6 +415,7 @@ const decor = [
     id: 'lights',
     name: 'Party lights',
     cost: 220,
+    live: 1,
     draw() {
       for (const u of [-32, 32]) ln(4, '#8a5a34', u, 0, u, -48)
       x.strokeStyle = '#39407f'
@@ -425,6 +438,7 @@ const decor = [
     id: 'pond',
     name: 'Pond',
     cost: 300,
+    live: 1,
     draw() {
       el(0, 0, 38, 14, '#e8d3a0')
       el(0, 0, 33, 11, '#38b6ff')
@@ -451,6 +465,7 @@ const decor = [
     id: 'swing',
     name: 'Star swing',
     cost: 450,
+    live: 1,
     draw() {
       const a = Math.sin(clock * 2) * 0.5
       ln(5, '#8a5a34', -30, 0, -20, -58, 20, -58, 30, 0)
@@ -468,6 +483,7 @@ const decor = [
     id: 'fountain',
     name: 'Fountain',
     cost: 600,
+    live: 1,
     draw() {
       el(0, -2, 34, 12, '#b9c4e8')
       el(0, -6, 29, 9, '#5fd0ff')
@@ -484,6 +500,7 @@ const decor = [
     id: 'disco',
     name: 'Dance floor',
     cost: 800,
+    live: 1,
     draw() {
       const n = Math.floor(clock * 4)
       for (let i = 0; i < 4; i++)
@@ -530,6 +547,7 @@ const decor = [
     id: 'light',
     name: 'Lighthouse',
     cost: 1400,
+    live: 1,
     draw() {
       const a = Math.sin(clock * 0.9)
       x.globalAlpha *= 0.5
@@ -562,6 +580,7 @@ const decor = [
     id: 'balloon',
     name: 'Hot air balloon',
     cost: 3000,
+    live: 1,
     draw() {
       const v = -46 + Math.sin(clock * 0.9) * 8
       el(0, 0, 18, 5, 'rgba(10,20,60,.25)')

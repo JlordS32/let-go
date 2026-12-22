@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.1, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.2, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16.1 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16.2 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -89,7 +89,7 @@ Early or Late covers both a Good rating and a miss, so there is one word to lear
 
 ### Close calls
 
-Nearly touching the water slows time. Escaping shows “Close one!” and gives a small upward kick if the player is in the air.
+Nearly touching the water slows time a little. Escaping shows “Close one!” and gives a small upward kick if the player is in the air.
 
 **Comet mode (hidden):** three nitros without breaking the streak, so 15 Perfects in a row, turn the ball into a blue comet for 5 seconds. The sky goes almost black, stars spiral into the ball, and it blasts off in a white flash. It smashes through dangers and gives 20 stars. A rare comet star (1% of power-ups) starts it too. The game never explains it in advance.
 
@@ -221,7 +221,7 @@ Bots only show that timing pays off. They can’t show that it’s fun.
 
 **Slime ball:** the ball is soft. It stretches with speed, pulls to a point towards the rope, wobbles after grabs, releases and bounces, and drips when it lets go. Its eyes lag slightly behind.
 
-**Sound:** a 31-second loop of soft plucked strings at 92 bpm plays throughout, and opens up as the flow grows. Each new star plays the next note of a melody on top. Early and late releases have different sounds. The loop was made with ElevenLabs, and all other sounds are generated in code.
+**Sound:** a 31-second loop of soft plucked strings at 92 bpm plays throughout, and opens up as the flow grows. Each new star plays the next note of a melody on top, on a soft mallet. A Perfect answers with a full chord, a bell and a short run upwards that lands on the beat, and both get longer and brighter with the streak. These swing notes stay in the music’s key, C major. Menus, buffs, the shop and the island use plainer notes. Early and late releases have different sounds. The loop was made with ElevenLabs, and all other sounds are generated in code.
 
 ### Payoffs
 
@@ -229,7 +229,7 @@ Bots only show that timing pays off. They can’t show that it’s fun.
 | --- | --- |
 | Grabbing a new star | It turns yellow with a flash and a wobble, plays its note, twangs the rope, and sends sparks into the score |
 | Swinging | A smooth ribbon trail and a whoosh that follows speed and position |
-| Perfect | Brief slow motion, a deep thump, a three-note chime and a star into the Perfect streak |
+| Perfect | A tiny slow-down, a deep thump, a three-note chime and a star into the Perfect streak |
 | Great | A small burst in aqua (early) or coral (late), a softer thump and one note |
 | Boost | The star swells, chimes when full, then releases a chord, speed lines and a zoom |
 | Golden star | Time almost stops, with sun rays, gold sparks and a rising run of notes |
@@ -383,6 +383,8 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.16.2:** the 0.15 swing sounds are back, only for grabbing and letting go. Menus, the home island and runs draw far less per frame, sounds and biomes are prepared in small pieces, and slow motion is much lighter so it never feels like a freeze.
 
 **0.16.1:** the sound effects from before 0.15 are back.
 

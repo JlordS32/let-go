@@ -28,14 +28,14 @@ const tick = (d) => {
     const c = G.cine
     if (c && state === 'play') {
       c.t += d
-      if (c.t < c.wind) slow = c.big ? 0.08 : 0.3
+      if (c.t < c.wind) slow = c.big ? 0.2 : 0.5
       else {
         if (!c.boom) G.blast()
         if (G.comet <= 0 && c.t - (c.out || 0) > 0.6) G.cine = null
       }
     } else if (c && state !== 'play') G.cine = null
   }
-  slow = Math.min(1, slow + d * 3)
+  slow = Math.min(1, slow + d * 4)
   if (state === 'play' && G.due > 0 && (G.due -= d) <= 0) {
     if (G.comet > 0) G.due = 0.2
     else {
@@ -65,16 +65,18 @@ const proof = {}
 
 let lens = 0
 
-const render = () => {
-  mixer()
+const scene = () => {
   const v = view(),
-    r = Math.min(res, devicePixelRatio || 1, Math.max(0.75, Math.sqrt(2.1e6 / (v.w * v.h || 1)))),
+    r = Math.min(res, devicePixelRatio || 1, Math.max(0.75, Math.sqrt(1.6e6 / (v.w * v.h || 1)))),
     bw = Math.round(v.w * r),
     bh = Math.round(v.h * r)
   if (cv.width !== bw || cv.height !== bh) {
     cv.width = bw
     cv.height = bh
   }
+  glass.k = r * v.k
+  glass.x = Math.round(r * v.ox)
+  glass.y = Math.round(r * v.oy)
   x.setTransform(r, 0, 0, r, 0, 0)
   dusk += ((state === 'ready' ? 0 : 1) - dusk) * follow(0.06)
   x.fillStyle = paintSky(x, G.turn < 1 ? G.from : G.stage, v.h, dusk)
@@ -383,7 +385,15 @@ const render = () => {
     }
   }
   x.restore()
-  const c = (panel === 'moth' || panel === 'shop' || panel === 'index' || panel === 'isle') && $('show')
+}
+
+const FULL = ['moth', 'shop', 'index', 'isle']
+
+const render = () => {
+  mixer()
+  const full = FULL.includes(panel)
+  if (!full) scene()
+  const c = full && $('show')
   if (c) {
     const late = beat / 60
     if (panel === 'shop') rolling(late)
@@ -391,7 +401,7 @@ const render = () => {
     for (const k of ['hop', 'poke', 'cheer']) stand[k] += late
     const cw = c.clientWidth,
       ch = c.clientHeight,
-      q = Math.min(2, devicePixelRatio || 1),
+      q = Math.min(res, devicePixelRatio || 1, Math.sqrt(1.6e6 / (cw * ch || 1))),
       dock = c.closest('#inner').querySelector('.dock'),
       th = dock ? dock.offsetHeight : 0,
       vh = ch - th
@@ -553,13 +563,27 @@ const between = (f, draw) => {
 
 const follow = (k) => 1 - (1 - k) ** beat
 
+const LOW = 0.75
+
+const beats = { quick: 0, late: 0 }
+
+const steady = (d) => {
+  if (!window.Phone?.pace || paused || panel || state !== 'play') return
+  if (d < 0.0125) beats.quick++
+  else beats.late++
+  if (beats.quick + beats.late < 500) return
+  if (beats.quick > 60 && beats.late > beats.quick * 0.2) Phone.pace(60)
+  beats.quick = beats.late = 0
+}
+
 const loop = (t) => {
-  const d = Math.min(0.05, (t - then) / 1000)
+  const real = clamp((t - then) / 1000, 0, 0.25),
+    d = Math.min(state === 'play' ? 0.066 : 0.25, real)
   then = t
   pace += (d - pace) * 0.04
-  slowFor = pace > 0.0185 && !paused ? slowFor + 1 : 0
-  if (slowFor > 40 && res > 1) {
-    res -= 0.25
+  slowFor = pace > 0.0185 ? slowFor + 1 : 0
+  if (slowFor > 24 && res > LOW) {
+    res = Math.max(LOW, res - (pace > 0.027 ? 0.5 : 0.25))
     slowFor = 0
     pace = STEP
   }
@@ -575,6 +599,8 @@ const loop = (t) => {
     }
     beat = Math.max(0.2, d * 60)
     between(left / STEP, render)
+    tidy(state === 'play' ? 1.5 : 4)
+    steady(d)
   } catch (e) {
     console.error(e)
     left = 0

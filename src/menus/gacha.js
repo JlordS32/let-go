@@ -619,7 +619,7 @@ const jump = (n) => {
 const fanfare = (r) => {
   thud([1.7, 1.4, 1, 0.8][r], [0.4, 0.55, 0.85, 1][r])
   for (const k of [0, 2, 4]) chime(step5(k + r), 0.4)
-  run5(3 + r, 4 + r * 3, 0.17 + r * 0.02, r > 2 ? 0.75 : 0.5)
+  climb5(3 + r, 4 + r * 3, 0.17 + r * 0.02, r > 2 ? 0.75 : 0.5)
   if (r > 0) whoosh(400, 6000, 0.5 + r * 0.2, 0.2 + r * 0.05)
   if (r > 1) for (const k of [0, 3, 5, 7]) chord(step5(k), 0.13 + r * 0.03, 0.02)
   if (r > 2) {

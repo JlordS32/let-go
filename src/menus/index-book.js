@@ -252,7 +252,9 @@ const plate = (e) => {
       x.fillStyle = e.key[0] === 'b' ? '#3d5cf2' : paintSky(x, e.i, 150)
       x.fillRect(0, 0, 216, 150)
       if (!e.draw) {
-        x.drawImage(tile(e.i), 0, 60, 900, 625, 0, 0, 216, 150)
+        const t = tile(e.i),
+          k = t.width / 900
+        x.drawImage(t, 0, 60 * k, t.width, 625 * k, 0, 0, 216, 150)
         sea(x, 118, -10, 236, 170, 0, 1, 0.5, w)
       } else {
         x.translate(108, 64)

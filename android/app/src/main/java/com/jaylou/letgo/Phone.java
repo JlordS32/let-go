@@ -6,6 +6,7 @@ import android.content.Intent;
 import android.net.Uri;
 import android.provider.MediaStore;
 import android.util.Base64;
+import android.view.WindowManager;
 import android.webkit.JavascriptInterface;
 import android.widget.Toast;
 import java.io.OutputStream;
@@ -14,6 +15,16 @@ public class Phone {
     private final Activity activity;
 
     Phone(Activity activity) { this.activity = activity; }
+
+    @JavascriptInterface
+    public void pace(int rate) {
+        activity.runOnUiThread(() -> {
+            WindowManager.LayoutParams look = activity.getWindow().getAttributes();
+            look.preferredDisplayModeId = 0;
+            look.preferredRefreshRate = rate;
+            activity.getWindow().setAttributes(look);
+        });
+    }
 
     @JavascriptInterface
     public void share(String data, String name) {

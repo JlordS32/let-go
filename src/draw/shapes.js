@@ -4,8 +4,11 @@ const INK = '#1c2060',
 const onto = (c, f) => {
   const o = x
   x = c
-  f()
-  x = o
+  try {
+    f()
+  } finally {
+    x = o
+  }
 }
 
 const disc = (px, py, r, c) => {

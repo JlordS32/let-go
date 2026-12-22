@@ -144,9 +144,9 @@ Object.assign(swing, {
       mem.far = st
       this.prizes.push(...trophies.filter((q) => q.need[1] === st))
     }
-    save()
+    soon()
     if (first) this.banner = { ball: trophies[st - 1], t: 0 }
-    slow = calm ? 0.6 : 0.08
+    slow = calm ? 0.75 : 0.45
     shake = calm ? 0 : 16
     this.punch(1.8)
     this.rays = 1

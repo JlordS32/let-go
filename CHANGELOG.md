@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.16.2
+
+- The 0.15 swing sounds are back for grabbing a star and letting go. Everything else keeps the older sounds
+- Menus stop drawing the home screen behind them, so they cost about a third of what they did and no longer run in slow motion
+- The home island, the background art and the shop prizes are drawn once and reused
+- Sounds, music and the next biome are prepared in small pieces, never all at once in a run
+- Much lighter slow motion on Perfects, hits and boosts, because it felt like the game was freezing
+- Fast screens run at their full speed, and slow devices lower the sharpness sooner
+
 ## 0.16.1
 
 - The sound effects from before 0.15 are back, because Jaylou prefers them. The shop and island use the same simple notes
