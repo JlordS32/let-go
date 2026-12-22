@@ -6,12 +6,17 @@ const edge = (r, goo, w, c) => {
 }
 
 const spin = (goo, r, w, colors, turn) => {
-  const g = x.createConicGradient(turn, 0, 0)
-  colors.forEach((c, i) => g.addColorStop(i / (colors.length - 1), c))
-  blob(r, goo)
-  x.strokeStyle = g
-  x.lineWidth = w
-  x.stroke()
+  const n = colors.length - 1
+  for (let i = 0; i < n; i++) {
+    x.save()
+    x.beginPath()
+    x.moveTo(0, 0)
+    x.arc(0, 0, r * 2, turn + (i * TAU) / n, turn + ((i + 1.04) * TAU) / n)
+    x.closePath()
+    x.clip()
+    edge(r, goo, w, colors[i])
+    x.restore()
+  }
 }
 
 const halo = (r, c, a) => glow(x, 0, 0, r, c, a)

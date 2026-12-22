@@ -22,6 +22,9 @@ Every release is timed like a rhythm game. Hit it Perfect to fly further and pus
 21 BIOMES TO REACH
 Climb from the Beach through the Jungle, the Volcano and the Storm Clouds to The Never Ending Zone. Each one brings its own dangers and power-ups.
 
+RISK IT FOR HEIGHT
+Hang on and the swing winds up to throw you much further. But the water rises faster while you wait.
+
 EVERY RUN IS DIFFERENT
 Pick cards as you climb and build your run your way. Reach further, spin faster, or risk more water for more stars.
 
@@ -53,6 +56,6 @@ Three hearts. No refills. Let go.
 | --- | --- |
 | `icon.png` | App icon, 512 x 512 |
 | `banner.jpg` | Feature graphic, 1024 x 500 |
-| `shots/` | Phone screenshots, 1080 x 1920. Still to take, from 0.17 |
+| `shots/` | Eight phone screenshots, 1080 x 1920, from the store version of 0.17. Upload them in number order |
 
 Run `npm run store-art` to draw the icon and banner again.

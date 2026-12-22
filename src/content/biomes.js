@@ -93,7 +93,7 @@ const worlds = [
     name: 'Desert',
     tip: 'Sandstorms push you sideways',
     buff: 'clock',
-    sky: ['#b8432f', '#f39a56'],
+    sky: ['#d9702c', '#f2a14a'],
     sea: ['#ffe9b5', '#f6c56d', '#bd7a34', '#fff3d0'],
     style: 'slow',
     ob: { wind: 1 },

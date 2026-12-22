@@ -13,8 +13,8 @@ if (!fs.existsSync(path.join(android, 'release', 'key.properties'))) {
   process.exit(1)
 }
 
-build()
-const run = spawnSync(windows ? 'gradlew.bat' : './gradlew', ['--no-daemon', '-q', 'bundleRelease'], {
+build(true)
+const run = spawnSync(windows ? 'gradlew.bat' : './gradlew', ['--no-daemon', '-q', 'bundleStoreRelease'], {
   cwd: android,
   stdio: 'inherit',
   shell: windows,
@@ -24,7 +24,7 @@ if (run.status !== 0) process.exit(run.status || 1)
 const name = 'LetGo-' + version + '.aab'
 fs.mkdirSync(path.join(root, 'releases'), { recursive: true })
 fs.copyFileSync(
-  path.join(android, 'app/build/outputs/bundle/release/app-release.aab'),
+  path.join(android, 'app/build/outputs/bundle/storeRelease/app-store-release.aab'),
   path.join(root, 'releases', name),
 )
 console.log('releases/' + name)

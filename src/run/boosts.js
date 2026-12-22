@@ -109,6 +109,7 @@ Object.assign(swing, {
     if (big) this.rays = 1
     for (const q of big ? ['#7fe9ff', '#ffffff', '#ffd21f', '#ff8fe0'] : ['#ffd21f', '#ffffff'])
       burst(p.x, p.y, big ? 26 : 20, q, big ? 1150 : 760, big ? 14 : 12)
+    flourish(p.x, p.y, big ? 34 : 20)
     whoosh(5200, 150, big ? 1.8 : 0.9, 0.5)
     tone(big ? 58 : 70, 28, big ? 1.5 : 0.8, 'sine', 0.6)
     tone(big ? 120 : 160, 40, 0.3, 'square', 0.12)
@@ -120,7 +121,7 @@ Object.assign(swing, {
   },
   soar() {
     this.rays = 1
-    this.paid += 20
+    this.paid += 10
     this.fly('', 5, true)
   },
   coin(d) {
@@ -144,7 +145,7 @@ Object.assign(swing, {
     const up = clamp(l.t * 2, 0, 1) * clamp((9 - l.t) * 2, 0, 1)
     l.y = this.sea + 40 - (125 + 8 * Math.sin(l.t * 3)) * up
     if (dist(l, p) < (this.on.magnet > 0 ? 150 : 62) && up > 0.4) {
-      const n = 20 + this.stage * 5
+      const n = 10 + this.stage * 2
       this.paid += n
       this.loots++
       meet('b:loot')
@@ -195,7 +196,7 @@ Object.assign(swing, {
       x.rotate(clock * (big ? 0.9 : 0.6))
       for (let i = 0; i < 14; i++) {
         x.rotate(TAU / 14)
-        x.globalAlpha = g * (big ? 0.34 : 0.3)
+        x.globalAlpha = g * (big ? 0.34 : 0.16)
         x.fillStyle = big ? ['#2a6cff', '#c23cff', '#ff9a2a', '#12b7c9'][i % 4] : '#ff9a1f'
         x.beginPath()
         x.moveTo(0, 0)

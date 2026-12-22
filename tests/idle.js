@@ -5,6 +5,7 @@ const main = async () => {
   const rows = await tab.evaluate(() => {
     window.bot = 1
     const g = lab.G
+    lab.mem.stat.runs = 9
     return [0, 1000, 5000, 20000].map((height) => {
       const times = []
       for (let i = 0; i < 12; i++) {

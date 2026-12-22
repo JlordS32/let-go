@@ -35,8 +35,8 @@ const flush = () => {
 const best = () => mem.swing || 0
 
 const keep = (g) => {
-  mem.swing = g.score
-  mem.ghost = g.path
+  mem.swing = climbed()
+  if (!g.begin) mem.ghost = g.path
   save()
 }
 
@@ -63,5 +63,13 @@ const prep = () => {
   mem.streak ??= { last: 0, n: 0, best: 0 }
   mem.pity2 ??= { e: 0, l: 0 }
   mem.chests ??= 0
+  mem.buys ??= { sets: [], calm: 0 }
+  mem.tried ??= []
+  mem.from ??= 0
+  mem.menu ??= 0
+  mem.half ??= []
+  mem.told ??= {}
+  mem.gift ??= { last: 0, n: 0 }
+  mem.ads ??= { born: mem.stat.runs ? span() - 1 : span(), last: 0, free: 0 }
   deal()
 }

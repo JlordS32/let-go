@@ -2,6 +2,7 @@ Object.assign(swing, {
   star(g, near) {
     const hooked = g === this.hook,
       R = (g.kind === 'boost' || g.kind === 'gold' || GIFTS[g.kind] ? 26 : 21) + (near ? 2 : 0),
+      size = bigness(g),
       shiver = g.kind === 'crumble' && hooked ? g.hold * 4 : 0,
       since = this.time - Math.max(g.hitAt ?? -9, g.freeAt ?? -9),
       pop = 1 + 0.5 * Math.exp(-6 * since) * Math.cos(20 * since) + (hooked ? this.charge * 0.35 : 0),
@@ -24,9 +25,33 @@ Object.assign(swing, {
           )
       }
     }
+    if (g.way === 'road' && !g.lit) glow(x, gx, gy, 74, '#ffd21f', 0.8)
+    if (g.way === 'blink' && !g.lit) {
+      x.strokeStyle = '#ffffff'
+      x.lineWidth = 3
+      x.setLineDash([5, 9])
+      x.beginPath()
+      x.arc(gx, gy, 32, 0, TAU)
+      x.stroke()
+      x.setLineDash([])
+    }
+    if (g.way === 'lift' && g.ride > 0)
+      for (let i = 0; i < 3; i++) {
+        const u = (clock * 1.5 + i / 3) % 1,
+          a = x.globalAlpha
+        x.globalAlpha = a * Math.sin(u * Math.PI)
+        x.lineCap = x.lineJoin = 'round'
+        ln(7, '#7ff5ff', gx - 17, gy - 34 - u * 44, gx, gy - 50 - u * 44, gx + 17, gy - 34 - u * 44)
+        x.globalAlpha = a
+      }
     if (!g.lit && !hooked && g.kind !== 'plain' && g.kind !== 'crumble') {
-      const u = 43 + 1.6 * Math.sin(clock * 3 + g.n)
-      x.fillStyle = '#ffffff38'
+      const u = 45 + 1.6 * Math.sin(clock * 3 + g.n)
+      glow(x, gx, gy, 104, '#ffffff', 0.75)
+      for (let i = 0; i < 3; i++) {
+        const a = clock * 1.6 + g.n + (i * TAU) / 3
+        twinkle(gx + Math.cos(a) * (u + 12), gy + Math.sin(a) * (u + 12), 8, '#ffffff')
+      }
+      x.fillStyle = shade(base[g.kind], 0.72)
       x.strokeStyle = '#ffffff'
       x.lineWidth = 4
       x.beginPath()
@@ -46,13 +71,13 @@ Object.assign(swing, {
         this.wind * 0.0004 +
         (hooked ? Math.sin(since * 16) * 0.25 * Math.exp(-4 * since) : 0),
     )
-    x.scale(pop, pop)
+    x.scale(pop * size, pop * size)
     paper(
       x,
       R,
       g.kind,
       !!g.lit || hooked,
-      g.lit || hooked ? looks[g.kind] : base[g.kind],
+      g.lit || hooked ? looks[g.kind] : g.way === 'road' ? '#ffe98a' : base[g.kind],
       near && !g.lit && !hooked,
     )
     x.restore()
@@ -239,20 +264,20 @@ Object.assign(swing, {
     {
       const n = this.stage + 1,
         y = n < worlds.length ? -worlds[n].at * 10 : 1
-      if (state !== 'ready' && y < 0 && y > this.cam - 120 && y < this.cam + H + 80) this.arch(n, y, 0)
+      if (state !== 'ready' && y < 0 && y > this.cam - 120 && y < this.cam + H + 80) {
+        x.globalAlpha = clamp((y - this.cam - 90) / 130, 0.12, 1)
+        this.arch(n, y, 0)
+        x.globalAlpha = 1
+      }
       if (this.torn) this.arch(this.stage, this.torn.y, this.torn.t + 0.001)
     }
     for (const q of this.things) {
       if (q.y < this.cam - 60 || q.y > this.cam + H + 60) continue
       const z = this.time - q.hitAt
       x.save()
+      x.globalAlpha = clamp((q.y - this.cam - 105) / 90, 0.1, 1)
       x.translate(q.x, q.y)
       if (q.k === 'drift') barb(q.r)
-      else {
-        x.globalAlpha = 0.22
-        disc(0, 0, q.r + 13, '#ffffff')
-        x.globalAlpha = 1
-      }
       if (q.k === 'bump') {
         const k = boing(q, z)
         x.scale(k, 2 - k)
@@ -340,7 +365,13 @@ Object.assign(swing, {
     }
     const p = this.p,
       n = this.hook || this.near(),
-      ropeC = this.hook?.kind === 'boost' ? '#ff9a4d' : '#ffdf3d'
+      suit = setOn(),
+      strain = this.hook ? clamp((this.idle - 1.6) / 2.4, 0, 1) : 0,
+      ropeC = strain
+        ? hexMix(this.hook.kind === 'boost' ? '#ff9a4d' : '#ffdf3d', '#ff3348', strain)
+        : this.hook?.kind === 'boost'
+          ? '#ff9a4d'
+          : '#ffdf3d'
     if (this.rays > 0) {
       x.save()
       x.translate(p.x, p.y)
@@ -390,19 +421,27 @@ Object.assign(swing, {
         dx = p.x - g.x,
         dy = p.y - g.y,
         m = Math.hypot(dx, dy) || 1,
-        w = 26 * Math.exp(-6 * h) * Math.sin(38 * h) - this.sense * 7,
+        w = 26 * Math.exp(-6 * h) * Math.sin(38 * h) - this.sense * 7 + (calm ? 0 : rnd(-9, 9) * strain),
         q = clamp(105 / m, 0.6, 1.5)
       x.lineCap = 'round'
+      if (suit) suit.rope(g.x, g.y, p.x, p.y, (6 + this.charge * 6) * q)
       x.strokeStyle = ropeC
-      x.lineWidth = (6 + this.charge * 6) * q
+      x.lineWidth = (6 + this.charge * 6) * q * (1 - strain * 0.4)
       x.beginPath()
       x.moveTo(g.x, g.y)
       x.quadraticCurveTo(g.x + dx / 2 - (dy / m) * w, g.y + dy / 2 + (dx / m) * w, p.x, p.y)
-      x.stroke()
+      if (!suit) x.stroke()
+      else if (strain) {
+        x.globalAlpha = strain * 0.7
+        x.stroke()
+        x.globalAlpha = 1
+      }
     }
     for (const g of this.pegs) {
       if ((state === 'ready' && g.y - this.cam < H * 0.36) || g.y < this.cam - 150) continue
       x.globalAlpha =
+        (awake(g, this.time) ? 1 : 0.16) *
+        clamp((g.y - this.cam - 105) / 90, 0.1, 1) *
         (!g.seen && g !== n && g.y > p.y + 170 ? 0.4 : 1) *
         (this.w.ob.fade && !g.seen && g !== n && g.n % 2
           ? 0.3 + 0.7 * clamp(0.5 + Math.sin(this.time * 1.7 + g.n) * 0.9, 0, 1)
@@ -451,10 +490,14 @@ Object.assign(swing, {
       this.band(this.gone, false)
       x.globalAlpha = 1
     }
+    this.labels()
     this.verdict()
     if (this.charge) {
-      x.strokeStyle = '#ffffff'
-      x.lineWidth = 6
+      const at = this.hook || p,
+        q = this.charge
+      glow(x, at.x, at.y, 80 + q * 90, q >= 1 ? '#ffdf3d' : '#ffffff', q * 0.8)
+      x.strokeStyle = q >= 1 ? '#ffdf3d' : '#ffffff'
+      x.lineWidth = 6 + q * 4
       x.beginPath()
       x.arc(this.hook?.x ?? p.x, this.hook?.y ?? p.y, 58, -TAU / 4, -TAU / 4 + TAU * this.charge)
       x.stroke()
@@ -486,7 +529,7 @@ Object.assign(swing, {
       x.globalAlpha = 0.3
       body({ x: gx, y: gy, vx: 0, vy: 0 }, 19, '#cfd8ff', this.ink, gn[0] - gh[0], gn[1] - gh[1])
       x.globalAlpha = 1
-      if (gy < this.cam + 10) text('Best run', clamp(gx, 60, 540), this.cam + 70, 16, '#ffffff88')
+      if (gy < this.cam + 10) text('Best run', clamp(gx, 60, 540), this.cam + 235, 16, '#ffffff88')
     }
     glow(
       x,
@@ -497,30 +540,7 @@ Object.assign(swing, {
       0.2 + this.shine * 0.5,
     )
     if (this.comet > 0 && (!this.cine || this.cine.boom)) {
-      const a = Math.atan2(p.vy, p.vx)
-      x.save()
-      x.translate(p.x, p.y)
-      x.rotate(a)
-      for (const [c, l, w] of this.big
-        ? [
-            ['#5f7bff', 330, 58],
-            ['#5fe3ff', 230, 45],
-            ['#ffffff', 130, 31],
-          ]
-        : [
-            ['#ff5a3c', 150, 40],
-            ['#ffdf3d', 105, 31],
-            ['#fff6d0', 62, 22],
-          ]) {
-        x.fillStyle = c
-        x.beginPath()
-        x.moveTo(8, -w)
-        x.quadraticCurveTo(-l * 0.5, -w * 0.8, -l * (1 + 0.12 * Math.sin(clock * 40 + w)), 0)
-        x.quadraticCurveTo(-l * 0.5, w * 0.8, 8, w)
-        x.arc(8, 0, w, TAU / 4, -TAU / 4, true)
-        x.fill()
-      }
-      x.restore()
+      blaze(p.x, p.y, Math.atan2(p.vy, p.vx), suit, this.big)
     }
     const close = this.ice <= 0 && this.sea - p.y < 130 && state === 'play'
     this.me(p, close)
@@ -572,15 +592,16 @@ Object.assign(swing, {
       glow(x, l.x, l.y, 150, '#ffd21f', 0.75)
       x.save()
       x.translate(l.x, l.y)
-      x.save()
-      x.rotate(clock * 0.8)
-      x.fillStyle = '#ffe98a'
-      x.globalAlpha = 0.5
-      for (let i = 0; i < 8; i++) {
-        x.rotate(TAU / 8)
-        poly('#ffe98a', -7, -40, 7, -40, 0, -66 - 8 * Math.sin(clock * 5 + i))
+      disc(0, 0, 54, shade('#ffd21f', 0.72))
+      x.strokeStyle = '#ffffff'
+      x.lineWidth = 4
+      x.beginPath()
+      x.arc(0, 0, 54, 0, TAU)
+      x.stroke()
+      for (let i = 0; i < 3; i++) {
+        const a = clock * 1.6 + (i * TAU) / 3
+        twinkle(Math.cos(a) * 66, Math.sin(a) * 66, 9, '#ffffff')
       }
-      x.restore()
       x.scale(b, b)
       disc(0, 5, 37, '#c97a00')
       disc(0, 0, 37, '#ffb81f')
@@ -595,8 +616,20 @@ Object.assign(swing, {
       x.fill()
       x.restore()
     }
-    const ice = this.ice > 0 && (this.ice > 1 || Math.sin(clock * 24) > 0) ? 1 : 0
-    if (this.sea < this.cam + H + 120)
+    const ice = this.ice > 0 && (this.ice > 1 || Math.sin(clock * 24) > 0) ? 1 : 0,
+      threat = Math.max(this.hunt, clamp(1 - (this.sea - p.y - 90) / 430, 0, 1))
+    if (this.sea < this.cam + H + 140 && !ice)
+      peril(
+        this.sea,
+        -60,
+        W + 120,
+        this.cam + H * 2.2,
+        clock,
+        this.turn < 0.5 ? worlds[this.from] : this.w,
+        threat,
+        p.x,
+      )
+    else if (this.sea < this.cam + H + 120)
       sea(
         x,
         this.sea,

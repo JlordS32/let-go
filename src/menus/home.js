@@ -54,13 +54,28 @@ const buildSide = () => {
     const f = make('div', null, 'prize')
     f.innerHTML = CHEST
     f.append(
-      make('span', n === 3 ? 'Chest won' : w === 'day' ? 'All 3 done: 1 chest' : 'All 3 done: 3 chests'),
+      make(
+        'span',
+        n === 3 ? 'Chest won' : w === 'day' ? 'All 3: a chest, then 3 more' : 'All 3 done: 3 chests',
+      ),
     )
     L.append(f)
     b.append(h, L)
     b.classList.toggle('full', n === 3)
     b.setAttribute('aria-label', name + ' challenges, ' + n + ' of 3 done')
   }
+  const d = $('b-deal'),
+    q = weekly()
+  d.hidden = !MONEY
+  if (d.look !== q.id) {
+    d.look = q.id
+    d.textContent = ''
+    const f = make('div', null, 'cap')
+    f.append(thumb('wing', q.ball), make('strong', q.name), make('em', 'New'))
+    d.append(f)
+  }
+  d.setAttribute('aria-label', q.name + ' set')
+  d.querySelector('em').textContent = owns(q.id) ? 'Yours' : timeLeft('week').replace(' left', '')
   const c = $('b-chest')
   c.hidden = !mem.chests
   c.innerHTML = '<div class="cap"><i>' + CHEST + '</i><strong>Open</strong><em>' + mem.chests + '</em></div>'
@@ -75,9 +90,30 @@ const dress = () => {
     n = mem.chests,
     g = $('gift')
   g.hidden = !ready && !n
+  g.classList.toggle('calm', !!trying)
   g.innerHTML = n ? CHEST + (n > 1 ? 'Open ' + n + ' chests' : 'Open your chest') : 'Pull for a new look'
+  if (state === 'dead') {
+    const live = !G.second && G.score - G.begin >= 100 && canAd('gift'),
+      two = !haul.twice && haul.gain > 0 && canAd('gift')
+    $('more').hidden = !live || !!trying
+    $('twice').hidden = !!trying || (!two && !haul.twice)
+    $('twice').disabled = !!haul.twice
+    $('twice').innerHTML = haul.twice ? 'Stars doubled' : AD + 'Double stars'
+    if (live || two || haul.twice) g.hidden = true
+    if (trying) {
+      g.hidden = false
+      g.textContent = 'Keep the ' + trying.q.name + ' set'
+    }
+  }
+  const k = starts()
+  $('from').hidden = !mem.far
+  $('where').textContent = 'Start: ' + worlds[k].name
+  $('from').style.background = flat(k)
+  $('b-less').disabled = !k
+  $('b-more').disabled = k === mem.far
   $('b-shop').classList.toggle('ripe', ready)
   $('pic').hidden = !canShare
-  $('fresh').hidden = !unseen()
+  $('fresh').hidden = true
   $('dot').hidden = !owing()
+  $('b-isle').classList.toggle('new', Math.min(mem.far || 0, keepsakes.length - 1) > isle().seen)
 }

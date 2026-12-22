@@ -6,6 +6,24 @@ Newest first. The design document has the full rules. Versions 0.10 to 0.12 were
 
 - Google Play files in `store/`, a guide in `docs/publishing.md`, and `npm run bundle` for a signed store build. The game itself is unchanged
 
+## 0.17
+
+- Momentum: stay on a star past 0.65 seconds and the swing winds up. A full wind-up takes about 2.3 seconds and throws the ball about three times as far, while the water rises faster
+- The water comes for the player after 3 seconds on one star, at every height
+- Water with red teeth and eyes that watch the ball. Dangers are dark red spikes, power-ups are glowing white bubbles, and bouncy things smile. A small label names each kind the first two times
+- Solid colours only, with glow. The gacha hall, machine, prize cards, skies, water and buttons are redrawn
+- Home without the island, with a darker lower half and a choice of background from the biomes reached
+- Game over: a dark page, a big Go again button, no reason for the loss, and the distance to the next prize
+- 13 new perk cards: Quick swing, and 12 that change the rules, 6 of them unlocked by reaching biomes. New cards costs 10 stars once a pick
+- Six special stretches: gold road, tiny, giant, sliding, blinking and lift stars. Each new biome brings one in
+- A chest halfway through each biome the first time, 10 stars after that
+- Start from any biome already reached, with two early cards. The score is now the height climbed from the start, and all runs share one list
+- The star count in a run is what the run will pay. The combo has its own counter
+- Daily gifts for 7 days, endless rounds of daily challenges, better chests and higher challenge pay
+- Six sets with their own ball, trail, rope, sparks, sounds and comet. Try one free for a run. Starter pack. Purchases are pretend for now
+- Ads in the app only, with Google's test ads: double stars, a daily free pull, one more chance, and a rare one between runs
+- A store version with no purchases and no ads: `npm run android -- --store`
+
 ## 0.16.2
 
 - The 0.15 swing sounds are back for grabbing a star and letting go. Everything else keeps the older sounds

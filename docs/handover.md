@@ -4,18 +4,16 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.16.2**. It has 21 biomes, a shop, challenges, builds and an Android app.
-- Jaylou has 0.14 running on their Android phone, with a best of 8,874. They reported that settings and pause sat too low, which 0.14.1 fixes. They have not given a verdict on the rest yet.
-- The source was one long file until now. It is split into the files in `src/`, and was checked against the old one: the same bot runs, menus and pictures came out identical.
-- Automatic checks pass, and the bots reach about 8,000 (sharp), 3,600 (good) and 700 (new). Tapping without timing gets 33 to 152.
+- The game is at **0.17**. 21 biomes, momentum, 22 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
+- Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5 and 7 out of 10. All said "almost" addictive. Rounds go on until one says yes.
+- Jaylou wants to publish as soon as possible. The Google Play side is handled in its own thread.
 
 ## Open
 
-1. **Freezing.** On 0.16.1 Jaylou reported freezes in the menu and in runs, menus and the shop pull in slow motion, and once a home screen stuck so that Play did nothing. 0.16.2 cuts the drawing work a lot, but the stuck home screen could not be reproduced. Ask whether it still happens, and on which device.
-2. **Feedback on 0.14:** the new shop, challenges, builds and how hard the water feels.
-3. **Smoothness.** Jaylou wrote "doesn't feel really smooth on my phone" about 0.14.1. 0.14.3 fixes uneven movement. Ask how it feels now. Agents can only measure sounds, not hear them.
-5. **Agreed next, in order:** 0.17 a full set with a free try, a starter pack and ads. Details in `docs/decisions.md`.
-4. **Real phone test.** Agents have only checked speed, sound and vibration in a desktop browser. Ask Jaylou how they are on the phone.
+1. **Hardening**, agreed: unit tests at 95% coverage, typed event logs with a copy button in settings, a speed benchmark that fails a slow build, a second copy of the save with repair, recovery from errors, a random tapping test and a long session test.
+2. **Real phone test.** Agents have only checked speed, sound and vibration in a desktop browser. Jaylou tests on their own phone.
+3. **Freezing.** Reported on 0.16.1 and much reduced in 0.16.2. Ask whether it still happens.
+4. **Before release:** a real signing key, real ad and purchase accounts or the store version without them, and a privacy page.
 
 ## Links
 
@@ -35,7 +33,7 @@ Both Claude pages are private to Jaylou and were made in the Sabivoid project. U
 - Scores and progress live only on the device. An online leaderboard would need a server.
 - The app is signed with a test key. Every build must use it, or the phone will refuse to update and Jaylou would have to uninstall and lose progress. The Play Store needs a proper key.
 - A new personal Play Store account must run a test with 12 people for 14 days before release.
-- The music was made with ElevenLabs. Whether it may be used commercially has not been checked. That key is not in this project.
+- The music was made with ElevenLabs on Jaylou's subscription. That key is not in this project.
 - The Android build has only been run in Claude's cloud. It needs Java 17 and the Android SDK on the PC.
 - This folder is in OneDrive. If git ever complains about a locked file, wait for OneDrive to finish and try again.
 

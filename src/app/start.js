@@ -4,6 +4,8 @@ fit()
 
 reset()
 
+greetDay()
+
 addEventListener('resize', () => {
   fit()
   if (state === 'ready') reset()
@@ -24,6 +26,15 @@ document.fonts?.load('600 40px Fredoka')
 document.fonts?.load('700 40px Fredoka')
 
 window.lab = {
+  takeGift,
+  giftReady,
+  starts,
+  STRETCHES,
+  offer,
+  swapCards,
+  take,
+  earned,
+  leapTo,
   BUILD,
   pickOne,
   choose,
@@ -46,9 +57,24 @@ window.lab = {
   },
   worlds,
   isle,
+  sets,
+  owns,
+  paidFor,
+  tryOn,
+  pickOf,
+  stage7,
+  weekly,
+  get trying() {
+    return trying
+  },
+  get haul() {
+    return haul
+  },
   decor,
   keepsakes,
-  isleHome,
+  climbed,
+  middle,
+  showMenu,
   spot,
   get field() {
     return field

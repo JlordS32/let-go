@@ -42,6 +42,7 @@ const wings = [
   },
   ...balls,
   ...premium,
+  ...(MONEY ? sets.map((q) => q.ball) : []),
   ...trophies,
 ]
 
@@ -66,6 +67,7 @@ const trails = [
   { id: 'prism', name: 'Rainbow', a: '#ff6b6b', b: '#5cc4ff', style: 'rainbow', rare: 3 },
   { id: 'cosmos', name: 'Galaxy', a: '#5a22b8', b: '#ff7ad1', style: 'spark', rare: 3 },
   { id: 'phoenix', name: 'Phoenix', a: '#ff4a1f', b: '#ffd23d', style: 'star', rare: 3 },
+  ...(MONEY ? sets.map((q) => q.trail) : []),
 ]
 
 for (const q of trails) q.need ??= ['pull', 1]
@@ -481,7 +483,7 @@ const sash = (P, tr, wide, hot, strong, n0 = 0) => {
           v = ((b.x - a.x) / m) * wide * g
         ln(4 * g, '#ffffff', P[i].x + u, P[i].y + v, a.x - u, a.y - v)
       }
-  const f = bits[tr.style]
+  const f = tr.bit || bits[tr.style]
   if (f)
     for (let i = 0; i < N; i++) {
       const n = i + n0

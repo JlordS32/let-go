@@ -60,33 +60,13 @@ const tile = (i) => sketchOn(i, 99)
 
 let dusk = 0
 
-const paintSky = (c, i, h, k = 0) => {
-  const g = c.createLinearGradient(0, 0, 0, h)
-  worlds[i].sky.forEach((q, j) =>
-    g.addColorStop(
-      j,
-      k ? tint(q, tint(shade(q, -0.62), '#120a48', 0.3), k * 1.1 * clamp(1 - 0.2 / light(q), 0.12, 0.8)) : q,
-    ),
-  )
-  return g
-}
+const flat = (i) => tint(worlds[i].sky[0], worlds[i].sky[1], 0.35)
 
-const barb = (r) => {
-  x.save()
-  x.rotate(clock * 0.8)
-  x.fillStyle = x.strokeStyle = '#ff3348'
-  x.lineWidth = 4
-  x.lineJoin = 'round'
-  x.beginPath()
-  for (let i = 0; i < 24; i++) {
-    const a = (i * TAU) / 24,
-      m = r + (i % 2 ? 6 : 14)
-    x.lineTo(Math.cos(a) * m, Math.sin(a) * m)
-  }
-  x.closePath()
-  x.fill()
-  x.stroke()
-  x.restore()
+const paintSky = (c, i, h, k = 0) => {
+  const q = flat(i)
+  return k
+    ? tint(q, tint(shade(q, -0.62), '#120a48', 0.3), k * 1.1 * clamp(1 - 0.2 / light(q), 0.12, 0.8))
+    : q
 }
 
 const WATER = worlds[0]
@@ -120,10 +100,7 @@ const sea = (c, y, left, wide, low, ice, t, k = 1, w = WATER) => {
   }
   if (ice) {
     line(() => 0, 1)
-    const g = c.createLinearGradient(0, y, 0, y + 520 * k)
-    g.addColorStop(0, '#f2fcff')
-    g.addColorStop(1, '#a9dcff')
-    c.fillStyle = g
+    c.fillStyle = '#d3eeff'
     c.fill()
     c.strokeStyle = '#ffffff'
     c.lineWidth = 16 * k
@@ -149,18 +126,17 @@ const sea = (c, y, left, wide, low, ice, t, k = 1, w = WATER) => {
     c.restore()
   }
   line(wave, 1)
-  const g = c.createLinearGradient(0, y, 0, y + 520 * k)
-  if (st === 'rainbow')
-    band7.forEach((q, i) => {
-      g.addColorStop((i / 6) * 0.6, q)
-      g.addColorStop(((i + 1) / 6) * 0.6, q)
-    })
-  else {
-    g.addColorStop(0, pal[1])
-    g.addColorStop(1, pal[2])
-  }
-  c.fillStyle = g
+  c.fillStyle = tint(pal[1], pal[2], 0.45)
   c.fill()
+  if (st === 'rainbow') {
+    c.save()
+    c.clip()
+    band7.forEach((q, i) => {
+      c.fillStyle = q
+      c.fillRect(left, y + i * 46 * k - (i ? 0 : 30 * k), end - left, low)
+    })
+    c.restore()
+  }
   if (st === 'balls') {
     const n = Math.ceil(wide / (44 * k)) + 1
     for (let r = 0; r < 4; r++)

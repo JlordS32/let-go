@@ -15,6 +15,7 @@ const asks = {
   days: (n) => 'Finish a daily challenge on ' + n + ' days',
   s: () => 'Earn an S for timing',
   streak: (n) => 'Finish a daily challenge ' + n + ' days in a row',
+  set: (id) => 'Part of the ' + setOf(id).name + ' set',
   egg: () => 'Win it in the shop',
   pull: () => 'Win it in the shop',
   world: (n) => 'Reach ' + worlds[n].name + ' at ' + worlds[n].at,
@@ -31,6 +32,11 @@ const prizes = () =>
   eggs = () => prizes().filter((o) => !open(o.q)),
   price = () => PULL
 
+const nearly = () =>
+  [...mem.day.list, ...mem.week.list]
+    .filter((q) => !q.done && q.p / q.n >= 0.2)
+    .sort((a, b) => b.p / b.n - a.p / a.n)[0]
+
 const have = (k) =>
   k === 'world'
     ? mem.far || 0
@@ -44,9 +50,13 @@ const shopKey = (q) =>
   (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : rims.includes(q) ? 'r:' : 'h:') + q.id
 
 const open = (q) => {
+  if (q.need[0] === 'set') return owns(q.need[1])
   if (q.need[0] === 'pull') return mem.own.includes(shopKey(q))
   if (q.need[0] === 'egg') return mem.own.includes(q.id)
   return !q.need.length || !!mem.kept?.includes(q.name) || have(q.need[0]) >= q.need[1]
 }
 
-const pickOf = (k) => closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]
+const pickOf = (k) =>
+  (trying && { wing: trying.q.ball, trail: trying.q.trail }[k]) ||
+  closet[k][1].find((q) => q.id === mem.look[k] && open(q)) ||
+  closet[k][1][0]

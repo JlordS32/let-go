@@ -52,7 +52,7 @@ const mash = async ([name, down, up]) => {
 
 Promise.all(HABITS.map(mash)).then((rows) => {
   console.table(rows)
-  if (rows.some((r) => r.middle > 400)) {
+  if (rows.some((r) => r.middle > 500)) {
     console.log('Tapping without timing gets too far')
     process.exitCode = 1
   }

@@ -1,0 +1,5 @@
+<resources>
+    <string name="ad_app" translatable="false">ca-app-pub-3940256099942544~3347511713</string>
+    <string name="ad_gift" translatable="false">ca-app-pub-3940256099942544/5224354917</string>
+    <string name="ad_pause" translatable="false">ca-app-pub-3940256099942544/1033173712</string>
+</resources>

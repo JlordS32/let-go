@@ -1,7 +1,7 @@
 const GIFTS = {
   magnet: {
     name: 'Magnet',
-    color: '#ff5d7a',
+    color: '#2f8bff',
     t: 9,
     icon() {
       x.beginPath()
@@ -36,7 +36,7 @@ const GIFTS = {
   },
   shield: {
     name: 'Extra heart',
-    color: '#ff4f7d',
+    color: '#16b36b',
     icon() {
       heart('#ffffff', 9.5)
     },
@@ -58,14 +58,14 @@ const GIFTS = {
   },
   treasure: {
     name: '+10 stars',
-    color: '#ff9f1a',
+    color: '#e0a100',
     icon() {
       say(x, '10', 0, 1, 20, '#ffffff')
     },
   },
   focus: {
     name: 'Bigger gold',
-    color: '#ff62b0',
+    color: '#b04dff',
     t: 9,
     icon() {
       x.lineWidth = 4
@@ -91,16 +91,16 @@ const GIFTS = {
   },
   giant: {
     name: 'Giant!',
-    color: '#e2483d',
+    color: '#8a5bff',
     t: 8,
     icon() {
       disc(0, 1, 12, '#ffffff')
-      for (const e of [-1, 1]) el(e * 4, 0, 1.8, 3.2, '#e2483d')
+      for (const e of [-1, 1]) el(e * 4, 0, 1.8, 3.2, '#8a5bff')
     },
   },
   turbo: {
     name: 'Turbo',
-    color: '#ff8a1f',
+    color: '#00a3c4',
     t: 8,
     icon() {
       x.lineWidth = 5
@@ -139,7 +139,7 @@ const GIFTS = {
   },
   jackpot: {
     name: 'Jackpot',
-    color: '#c2367e',
+    color: '#a23fe0',
     icon() {
       say(x, '?', 0, 1, 25, '#ffffff')
     },
@@ -168,7 +168,7 @@ const GIFTS = {
   },
   rocket: {
     name: 'Rocket!',
-    color: '#ff5a3c',
+    color: '#1fa7ff',
     icon() {
       x.beginPath()
       x.moveTo(0, -15)

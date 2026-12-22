@@ -3,12 +3,13 @@ const reset = () => {
   pops = []
   shake = stop = 0
   slow = 1
+  if (trying?.used) trying = null
+  freshSky()
   G.init()
+  showMenu()
   air(0, 300, 0)
   state = 'ready'
   dress()
-  folk = []
-  isleHome.y = 0
 }
 
 const sameDay = (q) => new Date(q.t).toDateString() === new Date().toDateString()
@@ -18,36 +19,40 @@ const die = () => {
   air(0, 300, 0)
   state = 'dead'
   deadAt = clock
-  fresh = G.score > best()
-  const top = best()
+  const more = G.second,
+    top = best()
+  fresh = !more && climbed() > top
   const was = Object.values(closet).flatMap(([, l]) => l.filter(open)),
     t = mem.stat,
     gr = graded()
-  t.runs++
+  if (!more) t.runs++
   t.combo = Math.max(t.combo || 0, G.comboTop)
   t.row = Math.max(t.row || 0, G.runTop)
-  t.lanterns += G.lit.length
-  t.perfects += G.marks[0]
-  t.blazes += G.blazes
-  if (gr === 'S') t.s++
-  mine = { s: G.score, g: gr, t: Date.now(), d: 0 }
-  mem.runs.push(mine)
+  t.lanterns += G.lit.length - (more?.lit || 0)
+  t.perfects += G.marks[0] - (more?.marks || 0)
+  t.blazes += G.blazes - (more?.blazes || 0)
+  if (!more) {
+    if (gr === 'S') t.s++
+    mine = { s: climbed(), w: G.first, g: gr, t: Date.now(), d: 0 }
+    mem.runs.push(mine)
+  }
   mem.runs.sort((a, b) => b.s - a.s)
   mem.runs = mem.runs.filter((q, i) => i < 10 || sameDay(q)).slice(0, 60)
   const from = mem.bank
-  haul = settle()
+  haul = more ? { won: 0, did: [], chests: 0 } : settle()
   haul.best = top
-  const usual = mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
-  haul.up = usual && G.score > usual ? Math.min(60, 10 + Math.round((G.score / usual - 1) * 50)) : 0
-  mem.recent = [...mem.recent, G.score].slice(-5)
+  const usual = !more && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
+  haul.up = usual && climbed() > usual ? Math.min(25, 5 + Math.round((climbed() / usual - 1) * 20)) : 0
+  if (!more) mem.recent = [...mem.recent, climbed()].slice(-5)
   haul.won += haul.up
-  mem.bank += G.lit.length + G.paid + haul.won
+  haul.gain = earned() + haul.won - (more?.gain || 0)
+  mem.bank += haul.gain
   haul.from = from
   haul.to = mem.bank
   haul.need = price()
   if (fresh) keep(G)
   save()
-  mem.chests += G.chests
+  mem.chests += G.chests - (more?.chests || 0)
   save()
   news = [
     ...G.prizes,
@@ -68,7 +73,8 @@ const press = (p, touch) => {
     return
   }
   if (state === 'dead') {
-    if (clock - deadAt < 0.4) return
+    if (clock - deadAt < 0.9 || watching) return
+    if (breather() && watch('pause', reset)) return
     reset()
   }
   if (state === 'ready') start()
@@ -82,22 +88,54 @@ const start = () => {
   document.body.classList.remove('boot')
   const p = G.p,
     g = G.hook
+  leapTo(starts())
+  vary()
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
+  if (trying) trying.used = true
   G.tide = Math.min(G.tide, H * 0.4 + 60)
   dress()
 }
 
+let shown = []
+
 const offer = () => {
-  const l = Object.keys(BUILD).filter((k) => G.lv(k) < 3),
-    o = []
+  const free = (w) =>
+      Object.keys(BUILD).filter(
+        (k) => !BUILD[k].wild === !w && G.lv(k) < (w ? 1 : 3) && (BUILD[k].from || 0) <= (mem.far || 0),
+      ),
+    l = free(),
+    wild = wilds(G) < 3 ? free(1) : [],
+    rested = wild.filter((k) => !shown.includes(k)),
+    from = rested.length ? rested : wild,
+    o = from.length ? [from[Math.floor(Math.random() * from.length)]] : []
+  if (o[0]) shown = [o[0], ...shown.filter((k) => k !== o[0])].slice(0, 4)
   while (o.length < 3 && l.length) o.push(l.splice(Math.floor(Math.random() * l.length), 1)[0])
   return o
 }
 
+const take = (k) => {
+  G.build[k] = G.lv(k) + 1
+  if (k === 'glass') G.safe = 1
+}
+
+const earned = () => (G.lit.length + G.paid) * (1 + G.lv('glass'))
+
+const SWAP = 10
+
+const swapCards = () => {
+  if (G.lit.length + G.paid < SWAP || G.swapped) return
+  G.paid -= SWAP
+  G.swapped = true
+  G.hand = offer()
+  G.shown = performance.now()
+  climb5(3, 3, 0.16)
+  show('pick')
+}
+
 const choose = (k) => {
   if (panel !== 'pick') return
-  G.build[k] = G.lv(k) + 1
+  take(k)
   G.hand = []
   const p = G.p,
     c = BUILD[k].c
@@ -116,10 +154,11 @@ const pickOne = () => {
   const o = offer()
   if (!o.length) return
   if (window.bot) {
-    G.build[o[0]] = G.lv(o[0]) + 1
+    take(o[0])
     return
   }
   G.hand = o
+  G.swapped = false
   G.shown = performance.now()
   paused = true
   air(0, 300, 0)
@@ -154,11 +193,14 @@ const resume = () => {
   G.held = !!G.hook
 }
 
-const home = () => {
+const home = () => leave(homeward)
+
+const homeward = () => {
   paused = false
   count = 0
   hide()
   reset()
+  greetDay()
 }
 
 const hide = () => {

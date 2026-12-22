@@ -57,11 +57,11 @@ Object.assign(swing, {
     if (this.chests) {
       const k = 1 + this.chestPop * 0.9 * Math.abs(Math.cos(this.chestPop * 9))
       x.save()
-      x.translate(548, 176)
+      x.translate(548, 200)
       x.scale(k * 0.33, k * 0.33)
       coffer(0, 0)
       x.restore()
-      if (this.chests > 1) left(this.chests, 520, 177, 27, '#ffffff', 'right')
+      if (this.chests > 1) left(this.chests, 520, 201, 27, '#ffffff', 'right')
     }
     if (this.spill) {
       const { n, t } = this.spill
@@ -75,10 +75,11 @@ Object.assign(swing, {
       }
       x.globalAlpha = 1
     }
-    if (this.combo > 1) {
-      const k = 1 + this.comboPop * 0.22
-      left(this.combo, 570, 122, 42 * k, '#ffffff', 'right')
-      const w = x.measureText(this.combo).width
+    {
+      const n = earned(),
+        k = 1 + this.comboPop * 0.16
+      left(n, 570, 122, 40 * k, '#ffffff', 'right')
+      const w = x.measureText(n).width
       x.save()
       x.translate(570 - w - 22, 121)
       x.rotate(this.comboPop * 0.7)
@@ -86,13 +87,14 @@ Object.assign(swing, {
       paper(x, 13, 'plain', true, looks.plain, false)
       x.restore()
     }
+    if (this.combo > 1) left('Combo ' + this.combo, 570, 158, 22 + this.comboPop * 4, '#8fe6ff', 'right')
     if (this.fell) {
       const { n, t } = this.fell
       x.globalAlpha = 1 - t
       x.save()
-      x.translate(570, 122 - 30 * t + 170 * t * t)
+      x.translate(570, 158 - 30 * t + 170 * t * t)
       x.rotate(t * 0.5)
-      left(n, 0, 0, 42, '#ff8f7a', 'right')
+      left('Combo ' + n, 0, 0, 24, '#ff8f7a', 'right')
       x.restore()
       x.globalAlpha = 1
     }
@@ -123,6 +125,16 @@ Object.assign(swing, {
       Y = Math.max(44, notch + 26)
     box('#1c206048', X, Y - 9, wide, 18, 9)
     if (f > 0) box('#ffffff', X + 3, Y - 6, Math.max(12, (wide - 6) * f), 12, 6)
+    if (n && this.half !== this.stage && this.score < middle(this.stage)) {
+      const u = X + (wide * (middle(this.stage) - a)) / (n.at - a)
+      if (chestAhead(this.stage)) {
+        x.save()
+        x.translate(u, Y + 5)
+        x.scale(0.26, 0.26)
+        coffer(0, 0)
+        x.restore()
+      } else disc(u, Y, 4, '#ffdf3d')
+    }
     if (n) {
       disc(X + wide + 2, Y, 17, '#ffffff')
       disc(X + wide + 2, Y, 13.5, n.sky[1])
@@ -136,7 +148,7 @@ Object.assign(swing, {
       const v = q.k === 'row' ? Math.max(q.v, Math.min(q.n, this.run)) : q.v,
         k = 1 + q.pop * 0.2 + (q.done ? 0.35 * Math.sin(Math.min(1, q.t * 3) * Math.PI) : 0)
       x.save()
-      x.translate(X + wide / 2, Y + 44)
+      x.translate(X + wide / 2, Y + 52)
       x.scale(k, k)
       x.globalAlpha = q.done ? clamp((1.2 - q.t) * 4, 0, 1) : 1
       disc(0, 0, 25, '#1c206066')

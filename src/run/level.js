@@ -22,7 +22,7 @@ Object.assign(swing, {
       if (!known.length) return 'plain'
       return this.rand() < 0.55 && w.buff ? w.buff : known[Math.floor(this.rand() * known.length)]
     }
-    if (u < (w.ob.crack || 0)) return 'crumble'
+    if (u < (obOf(h).crack || 0)) return 'crumble'
     return 'plain'
   },
   grow() {
@@ -30,12 +30,20 @@ Object.assign(swing, {
     while (this.pegs.at(-1).y > this.cam - 300) {
       const l = this.pegs.at(-1),
         h = -l.by / 10,
-        y = l.by - rnd(120, 165) - Math.min(20, h * 0.005)
+        leg = this.stretch(h),
+        q = leg && STRETCHES[leg.k],
+        y =
+          l.by -
+          rnd(120, 165) -
+          Math.min(20, h * 0.005) -
+          (q?.gap || 0) -
+          (l.way === 'giant' && !q ? 40 : 0) -
+          (l.way === 'lift' ? RIDE : 0)
       let nx
-      do nx = rnd(135, 465)
-      while (Math.abs(nx - l.bx) < 70)
-      const kind = this.kind(h),
-        ob = worlds[worldAt(h)].ob,
+      do nx = rnd(q?.lo || 148, q?.hi || 452)
+      while (Math.abs(nx - l.bx) < (leg?.k === 'giant' || leg?.k === 'glide' ? 45 : 70))
+      const kind = leg ? 'plain' : this.kind(h),
+        ob = leg ? {} : obOf(h),
         g = {
           x: nx,
           bx: nx,
@@ -48,6 +56,14 @@ Object.assign(swing, {
           slide: ob.slide && this.rand() < 0.6 ? ob.slide * 46 : 0,
           lift: ob.lift && this.rand() < 0.5 ? 34 : 0,
         }
+      if (leg) {
+        g.way = leg.k
+        g.open = leg.left === q.n
+        g.shut = leg.left === 1
+        if (leg.k === 'lift') g.ride = RIDE
+        if (leg.k === 'glide') g.slide = 105
+        leg.left--
+      }
       this.pegs.push(g)
       this.furnish(g, l, h, ob)
     }
@@ -145,6 +161,8 @@ Object.assign(swing, {
       this.prizes.push(...trophies.filter((q) => q.need[1] === st))
     }
     soon()
+    const card = first && Object.values(BUILD).find((q) => q.from === st)
+    if (card) this.say('New card: ' + card.name, true, '#ffdf3d')
     if (first) this.banner = { ball: trophies[st - 1], t: 0 }
     slow = calm ? 0.75 : 0.45
     shake = calm ? 0 : 16

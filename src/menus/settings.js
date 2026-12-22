@@ -78,7 +78,7 @@ Object.assign(views, {
       make(
         'p',
         'Raise this if you are rated Late when you felt on time.' +
-          (mem.stat.perfects > 9
+          (mem.stat.perfects > 9 && Math.abs(o) > 14
             ? ' You usually let go ' + Math.abs(o) + ' ms ' + (o < 0 ? 'early.' : 'late.')
             : ''),
       ),
@@ -93,10 +93,14 @@ Object.assign(views, {
           return
         }
         const set = mem.set,
-          mute = mem.mute
+          mute = mem.mute,
+          { buys, tried, ads } = mem
         mem = {
           set,
           mute,
+          buys,
+          tried,
+          ads,
           kept: [],
           look: { wing: 'silk', trail: 'silk', aura: 'none', hat: 'none' },
           stat: { runs: 0, lanterns: 0, perfects: 0, blazes: 0, s: 0, days: 0, off: 0 },

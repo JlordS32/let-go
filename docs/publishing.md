@@ -19,8 +19,8 @@ Jaylou wanted to publish by 23 December 2026. They have no developer account yet
 ## Build
 
 1. Set the version in `package.json`. Google Play refuses a version it has already seen.
-2. Run `npm run bundle`. It writes `releases/LetGo-<version>.aab`.
-3. The build must have money features off until real ads and purchases exist. Test ads and pretend purchases must never reach Google Play.
+2. Run `npm run bundle`. It builds the store version, with no ads, purchases or internet permission, and writes `releases/LetGo-<version>.aab`. Check that `keytool -printcert -jarfile` shows a SHA-256 starting `60:DE:E7:39`.
+3. Google Play builds must have money features off until real ads and purchases exist. Test ads and pretend purchases must never reach Google Play.
 
 ## The key
 
