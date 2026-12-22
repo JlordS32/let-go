@@ -2,6 +2,11 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.23.2
+
+- Falling icicles in Snow Peaks are drawn as icicles with a red outline, not as a spike ball with a wedge inside
+- The mountains there sit in drifts of snow, so they no longer float with a flat cut-off base
+
 ## 0.23.1
 
 - Drawing a frame takes about half the time. The backdrop is painted once instead of blended every frame, stars are stored at the size they are shown, glows are trimmed, and the full-screen colour glows are left to the phone's compositor

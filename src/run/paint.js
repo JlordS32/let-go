@@ -577,6 +577,22 @@ Object.assign(swing, {
         x.restore()
         continue
       }
+      if (q.s === 'icicle') {
+        x.lineCap = 'round'
+        for (const [u, v, l] of [
+          [-12, 34, 34],
+          [2, 40, 62],
+          [14, 32, 26],
+        ])
+          ln(5, '#d9f3ffa0', q.x + u, q.y - v, q.x + u, q.y - v - l)
+        glow(x, q.x, q.y, q.r * 2.6, DANGER, 0.7)
+        x.save()
+        x.translate(q.x, q.y)
+        x.rotate(clamp(-q.vx / 900, -0.2, 0.2))
+        skins.icicle(q)
+        x.restore()
+        continue
+      }
       x.fillStyle = '#ff334870'
       x.beginPath()
       x.moveTo(q.x - q.r * 0.9, q.y)
