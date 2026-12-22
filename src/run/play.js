@@ -119,7 +119,7 @@ Object.assign(swing, {
   },
   up() {
     this.held = false
-    if (!this.hook) return
+    if (!this.hook || state === 'ready') return
     const p = this.p,
       echo = this.lv('echo') && this.plan && ++this.beats % 5 === 0,
       rated = echo ? 0 : this.rate(),

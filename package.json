@@ -7,6 +7,7 @@
     "dev": "node scripts/dev.js",
     "build": "node scripts/build.js",
     "test": "node tests/rules.js && node tests/check.js && node tests/store.js && node tests/return.js && node tests/cards.js && node tests/twist.js && node tests/safety.js && node tests/sets.js && node tests/rivals.js && node tests/speed.js",
+    "wild": "node scripts/build.js && node tests/monkey.js && node tests/long.js",
     "bots": "node scripts/build.js && node tests/bots.js",
     "spam": "node scripts/build.js && node tests/spam.js && node tests/idle.js",
     "climb": "node scripts/build.js && node tests/climb.js",
