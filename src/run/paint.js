@@ -371,6 +371,7 @@ Object.assign(swing, {
       x.setLineDash([])
       text('Best', 46, y - 20, 20, '#ffffff')
     }
+    this.rival()
     const p = this.p,
       n = this.hook || this.near(),
       suit = setOn(),
@@ -499,7 +500,7 @@ Object.assign(swing, {
       this.band(this.gone, false)
       x.globalAlpha = 1
     }
-    this.labels()
+    if (panel !== 'pick') this.labels()
     this.verdict()
     if (this.charge) {
       const at = this.hook || p,

@@ -28,6 +28,17 @@ const spot2 = (q, t) => {
   return [q.mx + u, q.by + v]
 }
 
+const ELBOW = 52
+
+const crowds = (s, mx, by, g) => {
+  for (let i = 0; i < SPIKES[s].n; i++)
+    for (let t = 0; t < 12; t += 0.1) {
+      const [u, v] = spot2({ s, i, mx, by, n: 0 }, t)
+      if (Math.hypot(u - g.bx, v - g.by) < SPIKES[s].r + ELBOW) return true
+    }
+  return false
+}
+
 Object.assign(swing, {
   plant(g, l, h) {
     const at = worldAt(h),
@@ -41,10 +52,14 @@ Object.assign(swing, {
           : own && this.rand() < 0.5
             ? own
             : known[Math.floor(this.rand() * known.length)]
-    this.planted = at
-    this.toSpike = Math.round((wild ? 2 : lerp(6, 4, rushOf(h))) + this.rand() * 3)
     const y = (g.by + l.by) / 2,
       mx = s === 'lunge' || s === 'wheel' ? (g.bx + l.bx) / 2 : 300
+    if (crowds(s, mx, y, g) || crowds(s, mx, y, l)) {
+      this.toSpike = 1
+      return
+    }
+    this.planted = at
+    this.toSpike = Math.round((wild ? 2 : lerp(6, 4, rushOf(h))) + this.rand() * 3)
     for (let i = 0; i < SPIKES[s].n; i++) {
       const q = { k: 'spike', s, i, mx, by: y, r: SPIKES[s].r, n: g.n, t: 0, hitAt: -9 }
       ;[q.x, q.y] = spot2(q, 0)

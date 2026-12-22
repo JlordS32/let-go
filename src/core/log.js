@@ -9,6 +9,7 @@ const EVENTS = [
   'run.end',
   'run.revive',
   'place.arrive',
+  'rival.beaten',
   'heart.lost',
   'card.pick',
   'card.swap',

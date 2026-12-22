@@ -2,7 +2,7 @@ const SAVE = 'let-go',
   SPARE = 'let-go-2'
 
 const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'tried', 'half', 'ghost', 'seen'],
-  COUNTS = ['bank', 'far', 'swing', 'done', 'chests', 'from', 'menu', 'wound'],
+  COUNTS = ['bank', 'far', 'swing', 'done', 'chests', 'from', 'menu', 'wound', 'rival'],
   BAGS = [
     'set',
     'look',
@@ -124,6 +124,7 @@ const prep = () => {
     .filter((q) => have('best') >= q[1])
     .map((q) => q[0])
   mem.far ??= 0
+  mem.rival ??= RIVALS.filter((q) => q.at <= have('best')).length
   mem.pity ??= { e: 0, l: 0 }
   mem.met ??= []
   mem.claimed ??= []

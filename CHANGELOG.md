@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.23
+
+- Rivals: 24 ball characters wait on the climb, from Biscuit at 150 to The Legend at 80,000. Each one sits on a line at its height. Pass it and it tumbles off, and it pays stars once. The next one steps up. Players with a good best score start with the rivals below it already beaten
+- The next rival shows on the progress bar, on the menu, on the game over page and in a new Rivals tab under Scores
+- Lift-off: from the fourth run, a Perfect first release throws the ball about 200 points up. A Great one gives a smaller push
+- Spikes no longer reach the stars they stand between
+- "Saved!" no longer shows after a lost heart
+- Power-up and danger labels no longer show behind the card choice
+
 ## 0.22
 
 - The Mythic card is a moving rainbow of solid colours

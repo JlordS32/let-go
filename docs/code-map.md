@@ -27,6 +27,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Daily twist | `game/twist.js` |
 | Danger look and the water in a run | `draw/danger.js` |
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
+| Rivals to pass, their names, scores and rewards | `game/rivals.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
 | Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces, prices and rarity of all sets), `game/store.js`, `menus/sets.js` |

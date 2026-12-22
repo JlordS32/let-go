@@ -2071,3 +2071,24 @@ button:disabled {
 .cards .wild {
   background: #343a9c;
 }
+.race {
+  max-height: 58vh;
+  overflow-y: auto;
+}
+.race li {
+  grid-template-columns: 44px 1fr auto 58px;
+  padding: 4px 10px;
+}
+.race canvas {
+  position: static;
+  width: 44px;
+  height: 44px;
+}
+.race .past {
+  opacity: 0.6;
+}
+.race svg {
+  width: 20px;
+  height: 20px;
+  vertical-align: -3px;
+}

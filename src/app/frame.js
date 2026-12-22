@@ -224,7 +224,14 @@ const scene = () => {
     x.font = face(30, 700)
     x.fillStyle = '#ffffff'
     x.fillText(mem.bank, 80, 58)
-    if (best()) text('Best ' + best(), 300, y + (H < 1180 ? 152 : 166), 30, '#ffffff')
+    if (best())
+      text(
+        'Best ' + best() + (rivalNow() ? ', beat ' + rivalNow().name + ' at ' + rivalNow().at : ''),
+        300,
+        y + (H < 1180 ? 152 : 166),
+        30,
+        '#ffffff',
+      )
     x.globalAlpha = 1
   }
   if (state === 'play' && mem.stat.runs < 3 && G.lit.length < 5 && G.comet <= 0) {
@@ -313,15 +320,21 @@ const scene = () => {
           ? news.length > 1
             ? news.length + ' new looks unlocked'
             : 'New look unlocked: ' + news[0].name
-          : G.second
-            ? 'Extra chance runs stay off your best list'
-            : nearly()
-              ? kinds[nearly().k].say(nearly().n) + ': ' + nearly().p
-              : mem.stat.runs > 2 && eggs().length
-                ? mem.bank < price()
-                  ? price() - mem.bank + ' stars to your next pull'
-                  : 'You have enough stars for a pull'
-                : ''
+          : G.wins.length
+            ? 'You passed ' +
+              (G.wins.length > 2 ? G.wins.length + ' rivals' : G.wins.map((q) => q.name).join(' and ')) +
+              ', +' +
+              G.wins.reduce((n, q) => n + q.pay, 0) +
+              ' stars'
+            : G.second
+              ? 'Extra chance runs stay off your best list'
+              : nearly()
+                ? kinds[nearly().k].say(nearly().n) + ': ' + nearly().p
+                : mem.stat.runs > 2 && eggs().length
+                  ? mem.bank < price()
+                    ? price() - mem.bank + ' stars to your next pull'
+                    : 'You have enough stars for a pull'
+                  : ''
       x.font = face(25)
       text(low, 300, y + 52, 24 * Math.min(1, 560 / x.measureText(low).width), '#ffdf3d')
       const S = G.stage,
@@ -337,7 +350,10 @@ const scene = () => {
         gate = nb ? B - G.score : 1e9,
         was = haul.best && haul.best + G.begin,
         beat = was - G.score,
-        hot = Math.min(gate, beat > 0 ? beat : 1e9) < (B - A) * 0.2
+        foe = faced(),
+        chase = foe ? foe.at - climbed() : 1e9,
+        hot = Math.min(gate, beat > 0 ? beat : 1e9) < (B - A) * 0.2,
+        duel = foe && chase < gate && (chase < 250 || chase < foe.at * 0.4)
       box('#ffffff30', 92, py - 7, 416, 14, 7)
       x.strokeStyle = '#ffffff80'
       x.lineWidth = 4
@@ -380,22 +396,30 @@ const scene = () => {
         poly('#ff5f8f', 0, -36, 24, -27, 0, -18)
         x.restore()
       }
+      if (foe && G.begin + foe.at > A && G.begin + foe.at < B) {
+        x.save()
+        x.translate(X(G.begin + foe.at), py - 4)
+        mug(foe, false, -1)
+        x.restore()
+      }
       x.save()
       x.translate(at, py - 4)
       x.scale(1.05, 1.05)
       hero({ ...pose(0, 0), lx: 1, ly: 0, dead: false, rim: 1 }, { wing: pickOf('wing'), hat: pickOf('hat') })
       x.restore()
-      const near = prizeAt
-        ? (fresh && was ? 'New best! ' : '') + prizeAt + ' more to a chest'
-        : fresh
-          ? gate < 1e9
-            ? (was ? 'New best! ' : '') + gate + ' more to ' + nb.name
-            : 'New best!'
-          : beat > 0 && beat < gate
-            ? (hot ? 'Only ' : '') + beat + ' from your best'
-            : gate < 1e9
-              ? (hot ? 'Only ' : '') + gate + ' from ' + nb.name
-              : ''
+      const near = duel
+        ? (fresh && was ? 'New best! ' : '') + (chase < 120 ? 'Only ' : '') + chase + ' from ' + foe.name
+        : prizeAt
+          ? (fresh && was ? 'New best! ' : '') + prizeAt + ' more to a chest'
+          : fresh
+            ? gate < 1e9
+              ? (was ? 'New best! ' : '') + gate + ' more to ' + nb.name
+              : 'New best!'
+            : beat > 0 && beat < gate
+              ? (hot ? 'Only ' : '') + beat + ' from your best'
+              : gate < 1e9
+                ? (hot ? 'Only ' : '') + gate + ' from ' + nb.name
+                : ''
       x.font = face(26, 700)
       text(near, 300, py + 54, 27 * Math.min(1, 540 / x.measureText(near).width), '#ffffff')
       x.globalAlpha = 1

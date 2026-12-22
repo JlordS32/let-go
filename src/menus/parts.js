@@ -32,6 +32,9 @@ const tabs = (list, now, f) => {
   return d
 }
 
+const TICK =
+  '<svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7" fill="none" stroke="#1c2060" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
 const COIN =
     '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.100 1.200-6.200L3 9.600l6.200-.8z" fill="#ffb400" stroke="#ffb400" stroke-width="3" stroke-linejoin="round"/></svg>',
   stand = { hop: 9, poke: 9, cheer: 9, x: 0, y: 0, seen: -9 },

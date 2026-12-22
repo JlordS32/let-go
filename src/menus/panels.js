@@ -39,7 +39,7 @@ const show = (k) => {
     index: 'Index',
     isle: 'Your island',
     sets: 'Sets',
-    runs: 'Best runs',
+    runs: 'Scores',
     set: 'Settings',
     look: 'Menu background',
     pause: 'Paused',

@@ -21,9 +21,7 @@ const task = (q, r) => {
     b = make('b')
   i.style.width = (v / q.n) * 100 + '%'
   m.append(i)
-  b.innerHTML = q.done
-    ? '<svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7" fill="none" stroke="#1c2060" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
-    : r + COIN
+  b.innerHTML = q.done ? TICK : r + COIN
   t.append(make('span', kinds[q.k].say(q.n)), b)
   d.append(t)
   if (!q.done) {

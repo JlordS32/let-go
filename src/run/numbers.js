@@ -27,7 +27,8 @@ const HASTE = 0.24,
   GRACE = 3,
   DRY = 12,
   GRIP = 40,
-  EASE = 2
+  EASE = 2,
+  LIFT = 1.5
 
 const slack = (n) => Math.max(0.45, 1 - 0.12 * Math.max(0, n - EASE))
 

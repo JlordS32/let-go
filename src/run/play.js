@@ -260,6 +260,7 @@ Object.assign(swing, {
     }
     this.glide = Math.max(this.glide, l.glide)
     this.charge = 0
+    if (!this.shot++ && mem.stat.runs > 2 && !twist) this.liftoff(mark)
     if (hit) {
       this.streakUp()
       if (this.lv('fast') && this.comet <= 0) this.streakUp()
@@ -274,6 +275,15 @@ Object.assign(swing, {
             burst(q.x, q.y, 8, '#ffdf3d', 300, 8)
             this.snaps.push({ g: q, x: p.x, y: p.y, t: 0 })
           })
+    }
+  },
+  liftoff(mark) {
+    if (mark === 0) {
+      this.fly('', LIFT)
+      this.say('Lift-off!', true, '#ffdf3d')
+    } else if (mark === 1) {
+      this.p.vy *= 1.3
+      this.glide = Math.max(this.glide, 0.6)
     }
   },
   chase(d) {
@@ -580,6 +590,7 @@ Object.assign(swing, {
       this.due = 0.4
     }
     this.halfway()
+    this.duel(d)
     this.explain()
     if (p.y < this.top && !this.thrown) this.top = p.y
     this.airT -= d
@@ -680,6 +691,7 @@ Object.assign(swing, {
       this.held = false
       this.charge = 0
       p.y = this.sea - 6
+      this.close = 0
       p.vy = -this.speed() * 1.75
       p.vx = (300 - p.x) * 0.6
       this.glide = 0.5

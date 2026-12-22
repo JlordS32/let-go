@@ -109,6 +109,10 @@ window.lab = {
   decor,
   keepsakes,
   climbed,
+  RIVALS,
+  faced,
+  crowds,
+  SPIKES,
   get twist() {
     return twist
   },
