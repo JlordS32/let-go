@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.15.0, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.0, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.15 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -253,6 +253,16 @@ The phone vibrates on grabs, Perfects, hits and big moments. Mute turns off soun
 
   **Mystery chests:** one for each new biome in a run. Each holds a look 8% of the time, otherwise 15 to 350 stars, about 54 on average.
 
+## The island
+
+The player's own island sits on the home screen and grows as they play. Everything on it is for looks only.
+
+- **Balls:** up to 9 owned balls hop about and nap at home, and 16 on the island page. Tap one and it jumps, plays a chime and shows hearts.
+- **Keepsakes:** each biome reached adds one for good, from the Beach sandcastle to the star portal of The Never Ending Zone. New ones drop in when the player comes home.
+- **Decorations:** 15 things to buy, from a flower bed (40 stars) to a hot air balloon (3,000). Drag them anywhere. Putting one away is free and it stays owned. At most 24 stand at once.
+- **After every run:** one new wildflower grows, up to 70, and the balls cheer.
+- The island is a little bigger with each biome reached.
+
 ## Menus
 
 - **Home:** Play, then Balls, Shop, Index and Scores, the star balance and a settings button. Daily, Weekly and Open chest sit at the left side. A red dot marks something new. Every menu page has one big thing to look at.
@@ -373,6 +383,8 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.16:** an island on the home screen, with living balls, a keepsake per biome, decorations to buy and place, and a flower for every run.
 
 **0.15:** a new shop and pull animation, outlines as a new kind of look (with an off option), five glowing premium balls, and musical sound effects.
 

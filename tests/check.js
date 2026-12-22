@@ -130,6 +130,57 @@ const main = async () => {
   expect('balls earned in an old save stay open', earned)
   expect('no errors on the page' + (errors.length ? ': ' + errors.join(' | ') : ''), !errors.length)
 
+  await tab.evaluate(() => {
+    lab.mem.bank = 100
+    lab.mem.far = 3
+    lab.mem.stat.runs = 5
+    Object.assign(lab.isle(), { seen: 0, own: {}, put: [] })
+    lab.reset()
+    lab.show('isle')
+  })
+  await tab.waitForTimeout(300)
+  await tab.click('.plot >> nth=0')
+  const placed = await tab.evaluate(() => ({ bank: lab.mem.bank, put: lab.isle().put.length }))
+  expect('a decoration is bought and placed', placed.bank === 60 && placed.put === 1)
+  await tab.click('.plot >> nth=7')
+  expect(
+    'a decoration needs enough stars',
+    await tab.evaluate(() => lab.mem.bank === 60 && lab.isle().put.length === 1),
+  )
+  const where = await tab.evaluate(() => {
+    const r = document.querySelector('#show').getBoundingClientRect()
+    Object.assign(lab.isle().put[0], { u: 0, v: 0.3 })
+    for (const b of lab.folk) Object.assign(b, { u: 0.8, v: -0.3, go: null, wait: 99 })
+    const f = lab.field
+    const [x, y] = lab.spot(0, 0.3)
+    return { x: r.left + f.x + x * f.k, y: r.top + f.y + y * f.k - 12 }
+  })
+  await tab.mouse.move(where.x, where.y)
+  await tab.mouse.down()
+  await tab.mouse.move(where.x - 70, where.y - 10, { steps: 4 })
+  await tab.mouse.up()
+  expect(
+    'a decoration can be dragged and is remembered',
+    await tab.evaluate(
+      () => lab.isle().put[0].u < -0.2 && JSON.parse(localStorage.getItem('let-go')).isle.put[0].u < -0.2,
+    ),
+  )
+  await tab.click('#inner .wide')
+  await tab.click('.plot >> nth=0')
+  expect(
+    'a stored decoration goes back for free',
+    await tab.evaluate(() => lab.mem.bank === 60 && lab.isle().put.length === 1),
+  )
+  await tab.click('#shut')
+  await tab.waitForTimeout(700)
+  expect(
+    'new keepsakes arrive on the home screen',
+    await tab.evaluate(() => lab.isle().seen === 3 && lab.state === 'ready'),
+  )
+  await tab.click('#play')
+  expect('Play still starts a run', await tab.evaluate(() => lab.state === 'play'))
+  await tab.evaluate(() => lab.reset())
+
   await browser.close()
   console.log(failed ? failed + ' failed' : 'All passed')
   process.exit(failed ? 1 : 0)

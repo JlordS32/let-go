@@ -103,6 +103,7 @@ const render = () => {
   x.rotate(state === 'play' ? G.lean : 0)
   x.translate(-lx, -ly)
   G.draw()
+  isleShore(beat / 60)
   const cy = -G.cam
   for (const q of parts) {
     x.globalAlpha = Math.min(1, q.life * 2)
@@ -382,7 +383,7 @@ const render = () => {
     }
   }
   x.restore()
-  const c = (panel === 'moth' || panel === 'shop' || panel === 'index') && $('show')
+  const c = (panel === 'moth' || panel === 'shop' || panel === 'index' || panel === 'isle') && $('show')
   if (c) {
     const late = beat / 60
     if (panel === 'shop') rolling(late)
@@ -413,6 +414,12 @@ const render = () => {
       if (panel === 'shop') {
         lobby(cw, vh, ch)
         gacha(cw, vh, ch)
+        clock = k
+        return
+      }
+      if (panel === 'isle') {
+        roamers(late)
+        plant(cw, vh, ch)
         clock = k
         return
       }

@@ -2,6 +2,13 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.16
+
+- Your island, on the home screen: the balls you own hop about, sleep and cheer when tapped
+- A keepsake for each of the 21 biomes, dropped onto the island when you first come home after reaching it
+- 15 decorations for 40 to 3,000 stars, dragged wherever the player likes and put away for free
+- One new wildflower for every run, and the balls cheer when you come home
+
 ## 0.15
 
 - New shop hall and capsule machines, with the real prizes inside and Legendary ones on show

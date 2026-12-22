@@ -25,6 +25,11 @@ $('b-shop').addEventListener('click', () => {
   show('shop')
 })
 
+$('b-isle').addEventListener('click', () => {
+  wake()
+  show('isle')
+})
+
 $('b-index').addEventListener('click', () => {
   wake()
   show('index')
@@ -96,6 +101,10 @@ cv.addEventListener('pointerdown', (e) => {
   try {
     cv.setPointerCapture(pid)
   } catch {}
+  if (!panel && onIsle(at(e))) {
+    wake()
+    return greet(at(e))
+  }
   press(at(e), e.pointerType !== 'mouse')
 })
 

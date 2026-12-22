@@ -1447,3 +1447,31 @@ button:disabled {
   fill: #fff;
   stroke: #fff;
 }
+.tray .grid .plot {
+  aspect-ratio: auto;
+  display: block;
+  padding: 2px 2px 7px;
+}
+.tray .plot canvas {
+  position: static;
+  height: auto;
+  aspect-ratio: 1;
+  cursor: inherit;
+}
+.tray .plot small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #fff;
+  min-height: 18px;
+  font-size: 15px;
+  line-height: 1;
+}
+.tray .plot small svg {
+  width: 15px;
+  height: 15px;
+}
+.tray .plot.poor small {
+  opacity: 0.55;
+}

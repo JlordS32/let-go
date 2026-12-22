@@ -7,6 +7,8 @@ const reset = () => {
   air(0, 300, 0)
   state = 'ready'
   dress()
+  folk = []
+  isleHome.y = 0
 }
 
 const sameDay = (q) => new Date(q.t).toDateString() === new Date().toDateString()

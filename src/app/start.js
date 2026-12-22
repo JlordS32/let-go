@@ -42,6 +42,18 @@ window.lab = {
     return roll
   },
   worlds,
+  isle,
+  decor,
+  keepsakes,
+  isleHome,
+  spot,
+  get field() {
+    return field
+  },
+  land,
+  get folk() {
+    return folk
+  },
   trophies,
   GIFTS,
   tile,

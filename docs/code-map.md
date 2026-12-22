@@ -31,6 +31,9 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Mallet, bell, choir and boom sounds, and notes that fit the music | `core/synth.js` |
 | Outlines | `content/outlines.js` |
 | Glowing premium balls | `content/premium.js` |
+| Keepsakes and decorations | `content/island.js` |
+| The island itself and the balls on it | `game/island.js` |
+| Island page: buying, placing, dragging | `menus/island.js` |
 | Shop hall, machine and pull animation | `menus/gacha.js` |
 | Saved progress and upgrading old saves | `core/save.js` |
 | Touch, keys and buttons | `app/input.js` |

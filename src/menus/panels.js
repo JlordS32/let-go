@@ -12,7 +12,7 @@ const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 
 const show = (k) => {
   const same = panel === k,
-    full = k === 'moth' || k === 'shop' || k === 'index'
+    full = k === 'moth' || k === 'shop' || k === 'index' || k === 'isle'
   if (full && !same) stand.hop = 0
   if (k !== 'shop') roll = null
   if (k === 'shop' && !same && !roll) roll = null
@@ -33,6 +33,7 @@ const show = (k) => {
     moth: 'Your ball',
     shop: roll?.chest ? (roll.got.length > 1 ? 'Chests' : 'Chest') : 'Shop',
     index: 'Index',
+    isle: 'Your island',
     runs: 'Best runs',
     set: 'Settings',
     pause: 'Paused',
