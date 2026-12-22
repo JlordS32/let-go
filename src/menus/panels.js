@@ -24,7 +24,9 @@ const show = (k) => {
       ? 'dark'
       : k === 'pick'
         ? 'dark pick'
-        : ''
+        : k === 'pause' || k === 'set'
+          ? 'dark desk'
+          : ''
   if (full) {
     $('purse').innerHTML = COIN + (mem.bank - pending())
     $('purse').disabled = k === 'shop'

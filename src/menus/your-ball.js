@@ -32,7 +32,8 @@ Object.assign(views, {
         '',
         () => {
           if (open(now)) {
-            dressIn(setOf(now.set))
+            for (const o of piecesOf(setOf(now.set))) if (open(o.q)) mem.look[o.k] = o.q.id
+            save()
             stand.hop = 0
             climb5(5, 5, 0.18)
             tell()
@@ -54,20 +55,29 @@ Object.assign(views, {
         w = k === 'world' && worlds[now.need[1]],
         r = RARE[now.rare],
         group = now.set && setOf(now.set),
-        both2 = group && pair(now.set).every(open),
-        full = both2 && setOn() === group
+        of = group && pair(now.set),
+        got = group && of.filter(open).length,
+        both2 = group && got > 1,
+        full = both2 && worn(group) === got
       name.textContent = now.name
-      pill.textContent = r.name
+      pill.textContent = now.rare === 4 ? '' : r.name
+      if (now.rare === 4)
+        [...r.name].forEach((t, i) => {
+          const u = make('u', t)
+          u.style.color = RAINBOW[i + (i > 4)]
+          pill.append(u)
+        })
       badge.hidden = !group
-      if (group) badge.textContent = group.name + ' set, ' + pair(now.set).filter(open).length + ' of 2'
+      if (group) badge.textContent = group.name + ' set, ' + got + ' of ' + of.length
       pill.style.background = r.d
+      pill.className = now.rare === 4 ? 'rainbow' : ''
       sub.textContent =
         has && group
-          ? full
-            ? 'Its rope, sparks and comet are on'
-            : both2
-              ? 'Wear both for its rope, sparks and comet'
-              : 'Find its ' + (tab === 'wing' ? 'trail' : 'ball') + ' to complete the set'
+          ? got < 2
+            ? 'Two pieces switch on its rope'
+            : got < of.length
+              ? 'One more piece switches on its comet'
+              : 'Rope, sparks and comet'
           : has
             ? l0.filter(open).length + ' of ' + l0.length + ' collected'
             : won(now)
@@ -80,9 +90,11 @@ Object.assign(views, {
       go.className = 'wide' + (go.disabled ? '' : ' hot')
       go.textContent = has
         ? both2 && !full
-          ? 'Wear the full set'
+          ? got === of.length
+            ? 'Wear the full set'
+            : 'Wear ' + got + ' pieces'
           : full
-            ? 'Wearing the full set'
+            ? 'Wearing the set'
             : tab === 'voice'
               ? 'Playing this'
               : 'Wearing this'
@@ -122,8 +134,9 @@ Object.assign(views, {
         const b = make('button', null, open(q) ? '' : won(q) || tab === 'voice' ? 'sale lock' : 'shut lock')
         b.style.setProperty('--r', RARE[q.rare].c)
         b.setAttribute('aria-label', q.name + ', ' + RARE[q.rare].name + (open(q) ? '' : ', locked'))
-        if (q.rare === 4) b.classList.add('myth')
+        b.dataset.rare = q.rare
         b.append(thumb(tab, q))
+        if (q.rare === 4) b.append(hem())
         if (q.set) b.append(make('em', 'Set'))
         return b
       },

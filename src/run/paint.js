@@ -137,6 +137,7 @@ Object.assign(swing, {
       x.save()
       x.translate(p.x, p.y)
       x.globalAlpha *= 0.92
+      if (pickOf('aura').rare === 4) x.scale(0.8, 0.8)
       pickOf('aura').draw(clock)
       x.restore()
     }
@@ -373,6 +374,7 @@ Object.assign(swing, {
     const p = this.p,
       n = this.hook || this.near(),
       suit = setOn(),
+      full = setFull(),
       strain = this.hook ? clamp((this.idle - 1.6) / 2.4, 0, 1) : 0,
       ropeC = strain
         ? hexMix(this.hook.kind === 'boost' ? '#ff9a4d' : '#ffdf3d', '#ff3348', strain)
@@ -546,7 +548,7 @@ Object.assign(swing, {
       0.2 + this.shine * 0.5,
     )
     if (this.comet > 0 && (!this.cine || this.cine.boom)) {
-      blaze(p.x, p.y, Math.atan2(p.vy, p.vx), suit, this.big)
+      blaze(p.x, p.y, Math.atan2(p.vy, p.vx), full, this.big)
     }
     const close = this.ice <= 0 && this.sea - p.y < 130 && state === 'play'
     this.me(p, close)

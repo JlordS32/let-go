@@ -26,12 +26,31 @@ const main = async () => {
       r['a ball alone is not a set'] = lab.pickOf('wing') === won[0].ball && !lab.setOn()
       m.own.push('t:' + won[0].id)
       m.look.trail = won[0].id
-      r['ball and trail together are a set'] = lab.setOn() === won[0]
+      r['two pieces switch the set on'] = lab.setOn() === won[0] && !lab.setFull()
+      const rest = lab.piecesOf(won[0]).filter((q) => q.k !== 'wing' && q.k !== 'trail')
+      r['a set has a third piece'] = rest.length === 1
+      r['pieces mix auras, outlines and extras'] = ['aura', 'rim', 'hat'].every((k) =>
+        lab.sets.some((q) => q[k]),
+      )
+      r['Mythic sets have four pieces'] = lab.sets.every((q) => lab.piecesOf(q).length === (q.mythic ? 4 : 3))
       lab.show('moth')
       const words = document.getElementById('inner').textContent
-      r['the page names the set and counts its pieces'] = words.includes(won[0].name + ' set, 2 of 2')
+      r['the page names the set and counts its pieces'] = words.includes(won[0].name + ' set, 2 of 3')
       r['set balls carry a label'] = document.querySelectorAll('.grid em').length > 0
       lab.hide()
+      m.own.push({ aura: 'a:', rim: 'r:', hat: 'h:' }[rest[0].k] + won[0].id)
+      m.look[rest[0].k] = won[0].id
+      r['all pieces switch on the comet'] = lab.setFull() === won[0]
+      r['every card has a moving scene'] = Object.keys(lab.BUILD).every((k) => {
+        const c = lab.reel(k)
+        document.body.append(c)
+        lab.playReels(0.7)
+        const d = c.getContext('2d').getImageData(0, 0, 360, 240).data
+        c.remove()
+        const seen = new Set()
+        for (let i = 0; i < d.length; i += 400) seen.add(d[i] + ',' + d[i + 1] + ',' + d[i + 2])
+        return seen.size > 5
+      })
       const base = new Set(['mallet', 'bell'])
       r['every sound has a recipe'] = lab.voices.every((q) =>
         [q.lead, q.shine].every((k) => base.has(k) || lab.VOICES[k]),
@@ -98,7 +117,8 @@ const main = async () => {
       m.own = []
       const o = lab.draw1('style', 4)
       const god = lab.sets.find((q) => q.id === o.q.set)
-      r['a Mythic pull gives the ball and the trail'] = lab.open(god.ball) && lab.open(god.trail)
+      r['a Mythic pull gives all four pieces'] =
+        lab.pair(god.id).length === 4 && lab.pair(god.id).every(lab.open)
       m.boxes = []
       m.chests = 6
       r['old chests get a rarity'] = lab.boxes().length === 6 && m.boxes.every((q) => q >= 0 && q < 5)
@@ -108,6 +128,45 @@ const main = async () => {
       const got = lab.roll.got
       r['a Mythic chest always holds a Mythic set'] = got.some((q) => q.tier === 4 && q.q.rare === 4)
       r['the best chest opens last'] = got.at(-1).tier === 4 && m.chests === 0
+      return r
+    }),
+  )
+  say(
+    await tab.evaluate(() => {
+      const r = {}
+      const m = lab.mem
+      lab.hide()
+      lab.reset()
+      lab.press(lab.G.p)
+      m.runs = []
+      const runs = m.stat.runs
+      const g = lab.G
+      g.score = g.begin + 640
+      g.quest = { k: 'perf', n: 7, v: 3, done: 0, pop: 0 }
+      window.bot = 0
+      document.getElementById('hold').click()
+      const box = document.getElementById('inner')
+      r['pause shows the challenge of this run'] =
+        box.textContent.includes('3/7') && /7/.test(box.querySelector('.dare span').textContent)
+      const by = (t) => [...box.querySelectorAll('button')].find((e) => e.textContent.includes(t))
+      by('End run').click()
+      r['ending a run keeps its score'] =
+        lab.state === 'dead' && m.runs[0]?.s === 640 && m.stat.runs === runs + 1
+      lab.reset()
+      lab.show('set')
+      const sound = by('Sound')
+      const was = m.mute
+      sound.click()
+      r['a tile turns sound on and off'] =
+        m.mute === !was && sound.getAttribute('aria-checked') === String(!m.mute)
+      m.mute = true
+      by('Erase my game').click()
+      r['erasing asks first'] = m.runs.length === 1 && !!by('Keep them')
+      by('Keep them').click()
+      r['keeping goes back'] = !!by('Erase my game') && lab.mem.runs.length === 1
+      by('Erase my game').click()
+      by('Erase').click()
+      r['erasing clears the scores'] = !JSON.parse(localStorage.getItem('let-go')).runs?.length
       return r
     }),
   )

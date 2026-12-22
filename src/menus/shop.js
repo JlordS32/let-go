@@ -18,7 +18,7 @@ const draw1 = (b = booth, min = 0) => {
   else {
     mem.own.push(o.q.need[0] === 'egg' ? o.q.id : shopKey(o.q))
     mem.seen = [...(mem.seen || []), keyOf(closet[o.k][1], o.q)]
-    if (r === 4) mem.seen.push(keyOf(trails, setOf(o.q.set).trail))
+    if (r === 4) mem.seen.push(...piecesOf(setOf(o.q.set)).map((e) => keyOf(closet[e.k][1], e.q)))
   }
   return { ...o, rep, back: RARE[r].back }
 }
@@ -224,7 +224,9 @@ Object.assign(views, {
           d.style.setProperty('--r', RARE[o.q.rare].c)
           d.setAttribute('aria-pressed', i === roll.i)
           d.setAttribute('aria-label', o.q.name + ', ' + RARE[o.q.rare].name)
+          d.dataset.rare = o.q.rare
           d.append(thumb(o.k, o.q))
+          if (o.q.rare === 4) d.append(hem())
           d.append(
             make(
               'small',
@@ -269,7 +271,8 @@ Object.assign(views, {
         o = make('div', null, 'odds')
       RARE.forEach((r, i) => {
         const d = make('div')
-        d.style.setProperty('--r', r.c)
+        if (i < 4) d.style.setProperty('--r', r.c)
+        else d.className = 'every'
         d.append(make('b', r.odds + '%'), make('span', r.name))
         o.append(d)
       })

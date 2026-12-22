@@ -115,6 +115,21 @@ const capsule = (r, q, o = null) => {
 
 const PAINT = { ball: ['#ff5f8f', '#d63d70'], style: ['#3a8bff', '#1f66d6'] }
 
+const rainbow = (px, py, w, h, r, wide = 46, speed = 60) => {
+  x.save()
+  x.beginPath()
+  x.roundRect(px, py, w, h, r)
+  x.clip()
+  const n = RAINBOW.length,
+    lean = h * 0.45,
+    off = (clock * speed) % (wide * n)
+  for (let i = -n; i * wide < w + lean + wide * n; i++) {
+    const u = px + i * wide + off - lean
+    poly(RAINBOW[((i % n) + n) % n], u, py + h, u + wide + 1, py + h, u + wide + 1 + lean, py, u + lean, py)
+  }
+  x.restore()
+}
+
 const slab = (px, py, w, h, r, c) => {
   const lip = Math.min(8, h * 0.16)
   box(c[1], px, py, w, h, r)
@@ -469,6 +484,16 @@ const ascend = (q, u, cw, ch, f) => {
   }
 }
 
+const KIND = {
+  wing: 'Ball',
+  trail: 'Trail',
+  aura: 'Aura',
+  rim: 'Outline',
+  hat: 'Extra',
+  voice: 'Sound',
+  stars: 'Stars',
+}
+
 const party = (o, u, cw, ch, f) => {
   const r = o.q.rare,
     c = RARE[r],
@@ -531,23 +556,21 @@ const party = (o, u, cw, ch, f) => {
 const prize = (o, u) => {
   const r = RARE[o.q.rare],
     isNew = o.k !== 'stars' && !o.rep,
-    kind = {
-      wing: 'Ball',
-      trail: 'Trail',
-      aura: 'Aura',
-      rim: 'Outline',
-      hat: 'Extra',
-      voice: 'Sound',
-      stars: 'Stars',
-    }[o.k],
+    kind = KIND[o.k],
     wide = 320,
     fancy = o.q.rare > 1
   if (fancy) {
     glow(x, 0, 0, 330, r.c, 1)
-    if (o.q.rare === 4) box('#ffffff', -174, -214, 348, 428, 50)
-    box(o.q.rare === 4 ? r.c : o.q.rare > 2 ? '#ffdf3d' : '#ffffff', -169, -209, 338, 418, 46)
+    if (o.q.rare === 4) box('#ffffff', -172, -212, 344, 424, 50)
+    else box(o.q.rare > 2 ? '#ffdf3d' : '#ffffff', -169, -209, 338, 418, 46)
   }
-  slab(-160, -200, wide, 400, 38, [r.d, shade(r.d, -0.25)])
+  const myth = o.q.rare === 4
+  if (myth) {
+    box('#0c0b34', -164, -204, 328, 408, 42)
+    rainbow(-160, -200, wide, 400, 38)
+    box('#171052', -80, -193, 160, 42, 21)
+    box('#171052', -148, 68, 296, 120, 24)
+  } else slab(-160, -200, wide, 400, 38, [r.d, shade(r.d, -0.25)])
   text(r.name, 0, -171, 30, '#ffffff')
   x.save()
   x.beginPath()
@@ -560,7 +583,12 @@ const prize = (o, u) => {
   glow(x, 0, 0, 170, r.c, 1)
   const pop = 1 + 0.5 * Math.exp(-7 * u) * Math.cos(15 * u)
   x.scale(pop, pop)
-  if (o.k === 'stars') {
+  if (myth) {
+    const s = setOf(o.q.set)
+    x.translate(0, 2 + Math.sin(clock * 2.4) * 4)
+    x.scale(1.5, 1.5)
+    doll({ wing: s.ball, aura: s.aura, rim: s.rim, hat: hats[0] }, { lx: 0, ly: 0 })
+  } else if (o.k === 'stars') {
     x.translate(0, -6)
     pile(o.q.rare, 2.1)
   } else if (o.k === 'trail') {
@@ -600,13 +628,13 @@ const prize = (o, u) => {
   const w = x.measureText(o.q.name).width
   if (w > 280) size *= 280 / w
   text(o.q.name, 0, o.q.rare === 4 ? 92 : 100, size, '#ffffff')
-  if (o.q.rare === 4 && !o.rep) text(setOf(o.q.set).title, 0, 124, 20, '#ffd0f0')
+  if (o.q.rare === 4 && !o.rep) text(setOf(o.q.set).title, 0, 124, 20, '#ffe9a0')
   if (o.k === 'stars') text('Added to your stars', 0, 150, 23, '#ffffff')
   else if (o.rep) text(kind + ' you own, +' + o.back + ' stars', 0, 150, 22, '#ffffff')
   else
     text(
       o.q.rare === 4
-        ? 'Whole set: ball and trail'
+        ? 'All ' + piecesOf(setOf(o.q.set)).length + ' pieces'
         : o.q.set
           ? kind + ' of the ' + setOf(o.q.set).name + ' set'
           : kind,

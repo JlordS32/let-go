@@ -99,9 +99,10 @@ const runway = (cw, vh, ch, d) => {
     x.translate(...b.p)
     const z = b.hot ? 1.5 : 1.35
     x.scale(z, z)
+    q.aura?.draw(clock)
     hero(
       { ...pose(0, 0), lx: vx, ly: vy, rim: 1, t: clamp(vx / 2200, -0.4, 0.4) },
-      { wing: q.ball, hat: hats[0] },
+      { wing: q.ball, hat: q.hat || hats[0], rim: q.rim, aura: q.aura },
     )
     x.restore()
   }
@@ -248,11 +249,11 @@ Object.assign(views, {
           0,
           window.Phone ? 3 : 2,
         )
-      : ['Ball', 'Trail', 'Rope', 'Sparks', 'Sounds', 'Comet mode'])
+      : [...piecesOf(q).map((o) => KIND[o.k]), 'Rope', 'Sparks', 'Comet'])
       list.append(make('span', t))
     tray.append(list)
     if (has) {
-      const on = mem.look.wing === q.ball.id
+      const on = setFull() === q
       const b = act(on ? 'Wearing this' : 'Wear it', () => {
         dressIn(q)
         stand.cheer = 0

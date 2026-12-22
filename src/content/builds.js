@@ -1,7 +1,7 @@
 const BUILD = {
   rope: {
     name: 'Long rope',
-    tip: 'Wider swings that throw you further',
+    tip: 'Bigger swings',
     c: '#ff9a3d',
     draw() {
       ln(6, '#ffffff', 12, -22, -9, 12)
@@ -17,7 +17,7 @@ const BUILD = {
   },
   quick: {
     name: 'Quick swing',
-    tip: 'You spin round faster, so you launch sooner',
+    tip: 'Spin and launch faster',
     c: '#00a3c4',
     draw() {
       arcs(7, '#ffffff', [0, 0, 22, -0.6, 3.6])
@@ -27,7 +27,7 @@ const BUILD = {
   },
   hands: {
     name: 'Magic hands',
-    tip: 'Longer reach and a wider gold mark',
+    tip: 'Grab from further away',
     c: '#ff5d7a',
     draw() {
       x.scale(1.7, 1.7)
@@ -38,7 +38,7 @@ const BUILD = {
   },
   gold: {
     name: 'Gold digger',
-    tip: 'Twice the water coins, but faster water',
+    tip: 'Double coins, faster water',
     c: '#e0a100',
     draw() {
       disc(0, 0, 25, '#ffffff')
@@ -53,7 +53,7 @@ const BUILD = {
   },
   light: {
     name: 'Light body',
-    tip: 'You and the water both move slower',
+    tip: 'Slower fall, slower water',
     c: '#2fc9a2',
     draw() {
       x.save()
@@ -66,7 +66,7 @@ const BUILD = {
   },
   charm: {
     name: 'Lucky charm',
-    tip: 'More power-ups, and boosts last longer',
+    tip: 'More power-ups',
     c: '#35b45c',
     draw() {
       for (let i = 0; i < 4; i++) {
@@ -81,7 +81,7 @@ const BUILD = {
   },
   rich: {
     name: 'Rich swings',
-    tip: 'Every Perfect pays an extra star',
+    tip: 'Perfect gives +1 star',
     c: '#ff62b0',
     draw() {
       x.save()

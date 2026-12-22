@@ -166,6 +166,34 @@ const pile = (rare, z) => {
   }
 }
 
+const hem = () => {
+  const c = make('canvas', null, 'hem')
+  c.width = c.height = 180
+  onto(c.getContext('2d'), () => {
+    x.save()
+    x.beginPath()
+    x.roundRect(0, 0, 180, 180, 40)
+    x.roundRect(9, 9, 162, 162, 32)
+    x.clip('evenodd')
+    const n = RAINBOW.length * 2
+    for (let i = 0; i < n; i++) {
+      const a = (i * TAU) / n,
+        b = a + TAU / n + 0.01
+      poly(
+        RAINBOW[i % 7],
+        90,
+        90,
+        90 + Math.cos(a) * 200,
+        90 + Math.sin(a) * 200,
+        90 + Math.cos(b) * 200,
+        90 + Math.sin(b) * 200,
+      )
+    }
+    x.restore()
+  })
+  return c
+}
+
 const thumb = (k, q) => {
   const c = document.createElement('canvas')
   c.width = c.height = 180

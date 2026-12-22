@@ -4,7 +4,7 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.21**. 21 biomes, momentum, 19 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
+- The game is at **0.22**. 21 biomes, momentum, 19 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
 - Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5, 7, 7.5 and 7 out of 10. All said "almost" addictive. Rounds go on until one gives at least 8.5 (Jaylou, 22 December).
 - Jaylou wants to publish as soon as possible. The Google Play side is handled in its own thread.
 

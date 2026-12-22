@@ -94,6 +94,12 @@ const picture = (c, h, upto, pulse) => {
     x.restore()
   })
   sea(c, wy + 10, 0, W, h + 20, 0, clock, 1, worlds[G.stage])
+  if (G.drowned)
+    onto(c, () => {
+      x.translate(W / 2, h - 34)
+      box('#0c0b34', -150, -25, 300, 50, 25)
+      say(x, 'Caught by the wave', 0, 2, 27, '#ffffff')
+    })
 }
 
 const print = (c, h, upto, pulse, stamp, thud) => {

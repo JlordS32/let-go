@@ -1,6 +1,6 @@
 {
   "name": "let-go",
-  "version": "0.21.0",
+  "version": "0.22.0",
   "private": true,
   "description": "One-thumb climbing game. Hold to swing round a star, let go on the gold, stay above the water.",
   "scripts": {

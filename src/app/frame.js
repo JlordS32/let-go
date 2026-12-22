@@ -526,6 +526,7 @@ const render = () => {
         x.scale(sq, 2 - sq)
         x.translate(0, -22)
         x.rotate(spin)
+        if (w.aura?.rare === 4) x.scale(0.7, 0.7)
         const near = idle - s.seen < 2
         doll(w, near ? { lx: s.x, ly: s.y } : {})
         x.restore()
@@ -653,6 +654,7 @@ const loop = (t) => {
     }
     beat = Math.max(0.2, d * 60)
     between(left / STEP, render)
+    if (reels.length) playReels(d)
     tidy(state === 'play' ? 1.5 : 4)
     steady(d)
   } catch (e) {

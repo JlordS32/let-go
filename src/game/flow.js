@@ -231,7 +231,11 @@ const goBack = () => {
     if (paused) show('pause')
     return true
   }
-  if (panel === 'pause' || state === 'dead') {
+  if (panel === 'pause') {
+    bank()
+    return true
+  }
+  if (state === 'dead') {
     home()
     return true
   }

@@ -770,6 +770,7 @@ Object.assign(swing, {
         this.safe = 0
         this.popped = 1
       }
+      this.drowned = swept
       this.cause = swept ? 'The wave caught you' : 'Out of hearts'
       burst(p.x, this.sea, 26, '#9fe8ff', 520, 11)
       whoosh(1600, 200, 0.6, 0.4)

@@ -2,6 +2,17 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.22
+
+- The Mythic card is a moving rainbow of solid colours
+- Outlines show rarity everywhere looks are listed: none for Common, blue for Rare, purple for Epic, orange for Legendary and rainbow for Mythic. Legendary is now orange in the whole shop
+- Sets have three pieces and mix balls, trails, auras, outlines and extras. Mythic sets have four. That adds 7 auras, 8 outlines and 3 little friends. Two pieces switch on the set's rope, sparks and sounds, and the full set adds its comet
+- Cards show what they do in a small moving scene, with only a few words beside it
+- New settings page with big picture switches, a timing slider and a safer way to erase the game
+- New pause page with a large Resume button, the challenge's progress and the cards you hold. Ending or restarting a run from there keeps its score and stars
+- The pause page showed the wrong challenge from the fourth run on. Fixed
+- The game over page says when the wave caught you
+
 ## 0.21
 
 - Mythic, a new rarity above Legendary: 0.1% in either machine, with no guarantee. Three sets, inspired by gods and the cosmos: Helios, Nyx and the World serpent. One pull gives the ball and the trail together, after a scene where stars draw its sign in the sky

@@ -6,6 +6,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | --- | --- |
 | Biomes: heights, colours, dangers, challenges | `content/biomes.js` |
 | Balls, biome balls | `content/balls.js` |
+| Moving scenes on the cards | `menus/demos.js` |
 | Chest designs, odds and contents | `menus/chests.js` |
 | Swing sounds to choose from | `content/voices.js` |
 | Event log and problem report | `core/log.js` |
@@ -28,7 +29,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
-| Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/all-sets.js` (prices and rarity of all sets), `game/store.js`, `menus/sets.js` |
+| Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces, prices and rarity of all sets), `game/store.js`, `menus/sets.js` |
 | Ads | `game/ads.js`, `android/app/src/full` |
 | Menu background | `menus/look.js` |
 | Biome challenge progress | `run/quests.js` |

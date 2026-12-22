@@ -146,6 +146,7 @@ const rims = [
       edge(r + 6.5, goo, 1.4, '#ffffffcc')
     },
   },
+  ...fromSets('rim'),
 ]
 
 for (const q of rims) {

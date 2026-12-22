@@ -1,7 +1,7 @@
 Object.assign(BUILD, {
   feast: {
     name: 'Wild sky',
-    tip: 'More gold roads, lifts and giant stars, paying double',
+    tip: 'More special roads, x2',
     c: '#1f9e6b',
     wild: 1,
     from: 1,
@@ -23,7 +23,7 @@ Object.assign(BUILD, {
   },
   slow: {
     name: 'Slow hands',
-    tip: 'Time slows down as you cross the gold',
+    tip: 'Slow time on the gold',
     c: '#4a7bff',
     wild: 1,
     from: 2,
@@ -35,7 +35,7 @@ Object.assign(BUILD, {
   },
   sweep: {
     name: 'Star sweeper',
-    tip: 'Stars light up as you fly past them',
+    tip: 'Fly past to light stars',
     c: '#c23cff',
     wild: 1,
     from: 3,
@@ -52,7 +52,7 @@ Object.assign(BUILD, {
   },
   echo: {
     name: 'Echo',
-    tip: 'Every fifth swing is Perfect, whatever you do',
+    tip: 'Every 5th is Perfect',
     c: '#e0752f',
     wild: 1,
     from: 4,
@@ -68,7 +68,7 @@ Object.assign(BUILD, {
   },
   surf: {
     name: 'Surfer',
-    tip: 'The first wave in each biome costs no heart',
+    tip: 'First wave is free',
     c: '#1590c9',
     wild: 1,
     from: 5,
@@ -82,7 +82,7 @@ Object.assign(BUILD, {
   },
   snow: {
     name: 'Snowball',
-    tip: 'Every 20 stars without a hit sets off nitro',
+    tip: '20 stars sets off nitro',
     c: '#5aa9d6',
     wild: 1,
     from: 6,

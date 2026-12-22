@@ -42,6 +42,7 @@ const swing = {
     this.pain = 0
     this.torn = null
     this.cause = ''
+    this.drowned = false
     this.w = worlds[0]
     this.from = 0
     this.turn = 1

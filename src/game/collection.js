@@ -59,10 +59,7 @@ const shopKey = (q) =>
           ? 's:'
           : 'h:') + q.id
 
-const pair = (id) => {
-  const q = setOf(id)
-  return [q.ball, q.trail]
-}
+const pair = (id) => piecesOf(setOf(id)).map((o) => o.q)
 
 const open = (q) => {
   if (q.need[0] === 'set') return owns(q.need[1])
@@ -73,6 +70,4 @@ const open = (q) => {
 }
 
 const pickOf = (k) =>
-  (trying && { wing: trying.q.ball, trail: trying.q.trail }[k]) ||
-  closet[k][1].find((q) => q.id === mem.look[k] && open(q)) ||
-  closet[k][1][0]
+  trying?.q[PIECES[k]] || closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]

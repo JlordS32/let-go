@@ -77,6 +77,11 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 - **Mythic.** "an extremely rare tier this one needs to be mega ultra look good", "3 new sets for this rarity", "take inspiration from the gods and cosmic", "0.1% to pull them"
 - **More sets.** "5 more sets"
 - **Chests.** "make chest look different based on the rarity"
+- **Mythic card.** "for the mythic card make it rainbow". It uses bands of solid colour, because gradients are out
+- **Rarity outlines.** "start adding outlines based on the rarity", "orange for legendary", "purple epic", "Common no outline"
+- **Bigger sets.** "why is set only set of two, mix them, mythic should be a set of 3 or 4"
+- **Settings and pause.** "settings page UI, let's upgrade that", "pause too"
+- **Cards.** "Gamers hate it when they have to read. the rng abilities should be clear on what abilities it gives without reading the description."
 - **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
 
 ## Tried and dropped

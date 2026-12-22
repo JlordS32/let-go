@@ -1,7 +1,7 @@
 Object.assign(BUILD, {
   wall: {
     name: 'Bouncy walls',
-    tip: 'The sides of the screen throw you up',
+    tip: 'Walls throw you up',
     c: '#12b7c9',
     wild: 1,
     draw() {
@@ -12,7 +12,7 @@ Object.assign(BUILD, {
   },
   hop: {
     name: 'Second jump',
-    tip: 'Press with no star near to hop, once a flight',
+    tip: 'Jump again in the air',
     c: '#ff7a3c',
     wild: 1,
     draw() {
@@ -23,7 +23,7 @@ Object.assign(BUILD, {
   },
   glass: {
     name: 'Glass heart',
-    tip: 'One heart left, but this run pays double stars',
+    tip: '1 heart, double stars',
     c: '#ff4f7d',
     wild: 1,
     draw() {
@@ -33,7 +33,7 @@ Object.assign(BUILD, {
   },
   fast: {
     name: 'Speed demon',
-    tip: 'Everything is faster, and a Perfect counts twice',
+    tip: 'All faster, Perfects x2',
     c: '#e02f5a',
     wild: 1,
     draw() {
@@ -42,7 +42,7 @@ Object.assign(BUILD, {
   },
   spite: {
     name: 'Revenge',
-    tip: 'Getting hit sets off your nitro',
+    tip: 'A hit sets off nitro',
     c: '#7a3cff',
     wild: 1,
     draw() {
@@ -61,7 +61,7 @@ Object.assign(BUILD, {
   },
   spark: {
     name: 'Chain spark',
-    tip: 'A Perfect also lights the next two stars',
+    tip: 'Perfect lights 2 more',
     c: '#d99a00',
     wild: 1,
     draw() {
