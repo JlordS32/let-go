@@ -16,7 +16,6 @@ const asks = {
   days: (n) => 'Finish a daily challenge on ' + n + ' days',
   s: () => 'Earn an S for timing',
   streak: (n) => 'Finish a daily challenge ' + n + ' days in a row',
-  set: (id) => 'Part of the ' + setOf(id).name + ' set',
   egg: () => 'Win it in the shop',
   pull: () => 'Win it in the shop',
   with: (id) => 'Comes with the ' + setOf(id).name + ' ball',
@@ -62,12 +61,10 @@ const shopKey = (q) =>
 const pair = (id) => piecesOf(setOf(id)).map((o) => o.q)
 
 const open = (q) => {
-  if (q.need[0] === 'set') return owns(q.need[1])
   if (q.need[0] === 'pull') return mem.own.includes(shopKey(q))
   if (q.need[0] === 'with') return mem.own.includes(q.need[1])
   if (q.need[0] === 'egg') return mem.own.includes(q.id)
   return !q.need.length || !!mem.kept?.includes(q.name) || have(q.need[0]) >= q.need[1]
 }
 
-const pickOf = (k) =>
-  trying?.q[PIECES[k]] || closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]
+const pickOf = (k) => closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]

@@ -50,7 +50,6 @@ sets.push(
   {
     id: 'frost',
     name: 'Frost',
-    price: 'A$4.99',
     sky: ['#0c2a5e', '#1f6fc4', '#a9ecff'],
     glow: '#8fe9ff',
     accent(f) {
@@ -136,7 +135,6 @@ sets.push(
   {
     id: 'spirit',
     name: 'Spirit fox',
-    price: 'A$4.99',
     sky: ['#24104a', '#7a2f9c', '#ff9cc8'],
     glow: '#6ff0ff',
     accent(f) {
@@ -215,7 +213,6 @@ sets.push(
   {
     id: 'cabinet',
     name: 'Arcade',
-    won: true,
     sky: ['#0b0a2a', '#2a1a6e', '#ff4fd0'],
     glow: '#5ff4ff',
     accent(f) {
@@ -303,7 +300,6 @@ sets.push(
   {
     id: 'angler',
     name: 'Deep sea',
-    won: true,
     sky: ['#04142e', '#0b4a6e', '#2fd0c0'],
     glow: '#7dffd8',
     accent(f) {
@@ -376,7 +372,6 @@ sets.push(
   {
     id: 'phantom',
     name: 'Phantom',
-    won: true,
     sky: ['#0e0a22', '#3a2470', '#7dff9c'],
     glow: '#7dff9c',
     accent(f) {

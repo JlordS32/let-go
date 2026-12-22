@@ -29,7 +29,7 @@ const beaten = () => clamp(mem.rival || 0, 0, RIVALS.length)
 
 const rivalNow = () => RIVALS[beaten()]
 
-const faced = () => (twist || G.second ? null : rivalNow())
+const faced = () => (twist ? null : rivalNow())
 
 const mug = (q, sad, look = 0) =>
   hero({ ...pose(0, 0), rim: 1, lx: look, ly: sad ? 1 : 0, scared: sad }, { wing: q.q, hat: hats[0] })

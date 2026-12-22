@@ -47,7 +47,7 @@ const main = async () => {
       lab.pool('style').some((o) => o.k === 'rim') && !lab.pool('style').some((o) => o.q.id === 'off')
     m.own = []
     const kinds = []
-    for (let i = 0; i < 900; i++) {
+    for (let i = 0; i < 3000; i++) {
       const o = lab.draw1('style')
       if (o.q.rare < 4) kinds.push(o.k)
     }

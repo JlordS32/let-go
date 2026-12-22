@@ -295,11 +295,6 @@ Object.assign(views, {
       ten.classList.add('best')
       ten.append(make('em', 'Epic or better'))
       two.append(pay(1, PULL, 'Pull 1'), ten)
-      if (freePull()) {
-        const f = act(null, takeFree, 'free')
-        f.innerHTML = AD + 'Free pull today'
-        two.append(f)
-      }
     }
     tray.append(two)
     box.append(tray)

@@ -127,16 +127,14 @@ const print = (c, h, upto, pulse, stamp, thud) => {
   c.restore()
   left(climbed(), 36, f + 68, 124, INK, 700)
   const n = G.lit.length
-  const note = G.second
-      ? 'Extra chance'
-      : fresh
-        ? twist
-          ? twist.name + ' best!'
-          : 'New best!'
-        : climbed() > b * 0.7
-          ? b - climbed() + ' below your best'
-          : (twist ? 'Best today ' : 'Best ') + b,
-    gain = coins(earned() * (haul.twice ? 2 : 1))
+  const note = fresh
+      ? twist
+        ? twist.name + ' best!'
+        : 'New best!'
+      : climbed() > b * 0.7
+        ? b - climbed() + ' below your best'
+        : (twist ? 'Best today ' : 'Best ') + b,
+    gain = coins(earned())
   c.font = face(27)
   const spare = 500 - c.measureText(gain).width
   left(note, 40, f + 140, 27 * Math.min(1, spare / c.measureText(note).width), fresh ? '#3353f0' : '#5a5f96')

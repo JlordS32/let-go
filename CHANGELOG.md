@@ -2,6 +2,13 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.25
+
+- The game is free, and everything in it is earned by playing
+- Every set can be won in the shop with stars, including Dragon, Storm, Royal and the others that could not be won before
+- Sets page, set card on the home screen and two extra buttons on the game over page are gone, so both screens are calmer
+- One Android build instead of two. It needs no internet permission
+
 ## 0.24
 
 - The better your combo, the faster the water: from 40 up to 60% faster at 136 and above. Losing the combo slows it again. Players who miss often feel no change
@@ -122,9 +129,7 @@ Newest first. The design document has the full rules. Versions 0.10 to 0.12 were
 - Start from any biome already reached, with two early cards. The score is now the height climbed from the start, and all runs share one list
 - The star count in a run is what the run will pay. The combo has its own counter
 - Daily gifts for 7 days, endless rounds of daily challenges, better chests and higher challenge pay
-- Six sets with their own ball, trail, rope, sparks, sounds and comet. Try one free for a run. Starter pack. Purchases are pretend for now
-- Ads in the app only, with Google's test ads: double stars, a daily free pull, one more chance, and a rare one between runs
-- A store version with no purchases and no ads: `npm run android -- --store`
+- Six sets with their own ball, trail, rope, sparks, sounds and comet.
 
 ## 0.16.2
 

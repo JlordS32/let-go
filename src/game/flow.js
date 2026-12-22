@@ -3,7 +3,6 @@ const reset = () => {
   pops = []
   shake = stop = 0
   slow = 1
-  if (trying?.used) trying = null
   freshSky()
   G.init()
   showMenu()
@@ -21,41 +20,38 @@ const die = () => {
   air(0, 300, 0)
   state = 'dead'
   deadAt = clock
-  const more = G.second,
-    top = twist ? twistBest() : best()
-  fresh = twist ? twistOver(climbed()) && !more : !more && climbed() > top
+  const top = twist ? twistBest() : best()
+  fresh = twist ? twistOver(climbed()) : climbed() > top
   const was = Object.values(closet).flatMap(([, l]) => l.filter(open)),
     t = mem.stat,
     gr = graded()
-  if (!more) t.runs++
+  t.runs++
   t.combo = Math.max(t.combo || 0, G.comboTop)
   t.row = Math.max(t.row || 0, G.runTop)
-  t.lanterns += G.lit.length - (more?.lit || 0)
-  t.perfects += G.marks[0] - (more?.marks || 0)
-  t.blazes += G.blazes - (more?.blazes || 0)
-  if (!more) {
-    if (gr === 'S') t.s++
-    mine = { s: climbed(), w: G.first, g: gr, t: Date.now(), d: 0 }
-    if (!twist) mem.runs.push(mine)
-  }
+  t.lanterns += G.lit.length
+  t.perfects += G.marks[0]
+  t.blazes += G.blazes
+  if (gr === 'S') t.s++
+  mine = { s: climbed(), w: G.first, g: gr, t: Date.now(), d: 0 }
+  if (!twist) mem.runs.push(mine)
   mem.runs.sort((a, b) => b.s - a.s)
   mem.runs = mem.runs.filter((q, i) => i < 10 || sameDay(q)).slice(0, 60)
   const from = mem.bank
-  haul = more ? { won: 0, did: [], chests: 0 } : settle()
+  haul = settle()
   haul.best = top
   const usual =
-    !more && !twist && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
+    !twist && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
   haul.up = usual && climbed() > usual ? Math.min(25, 5 + Math.round((climbed() / usual - 1) * 20)) : 0
-  if (!more && !twist) mem.recent = [...mem.recent, climbed()].slice(-5)
+  if (!twist) mem.recent = [...mem.recent, climbed()].slice(-5)
   haul.won += haul.up
-  haul.gain = earned() + haul.won - (more?.gain || 0)
+  haul.gain = earned() + haul.won
   mem.bank += haul.gain
   haul.from = from
   haul.to = mem.bank
   haul.need = price()
   if (fresh && !twist) keep(G)
   save()
-  boxes().push(...G.boxes.slice(more?.chests || 0))
+  boxes().push(...G.boxes)
   mem.chests = mem.boxes.length
   save()
   news = [
@@ -77,8 +73,7 @@ const press = (p, touch) => {
     return
   }
   if (state === 'dead') {
-    if (clock - deadAt < 0.9 || watching) return
-    if (breather() && watch('pause', reset)) return
+    if (clock - deadAt < 0.9) return
     reset()
   }
   if (state === 'ready') start()
@@ -98,7 +93,6 @@ const start = () => {
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
   track('run.start', { from: G.stage, twist: twist?.id || 'none' })
-  if (trying) trying.used = true
   G.tide = Math.min(G.tide, H * 0.4 + 60)
   dress()
 }
@@ -209,9 +203,7 @@ const resume = () => {
   G.held = !!G.hook
 }
 
-const home = () => leave(homeward)
-
-const homeward = () => {
+const home = () => {
   paused = false
   count = 0
   twist = null

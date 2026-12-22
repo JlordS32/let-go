@@ -24,7 +24,6 @@ const swing = {
     this.blazes = 0
     this.safe = 3
     this.thrown = false
-    this.second = null
     this.popped = 0
     this.steps = 0
     this.combo = 0

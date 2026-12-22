@@ -1,5 +1,3 @@
-const TEST_STORE = true
-
 const zigzag = (c, k) =>
   poly(
     c,
@@ -51,7 +49,6 @@ const sets = [
   {
     id: 'dragon',
     name: 'Dragon',
-    price: 'A$4.99',
     sky: ['#2b0a1e', '#8c1c1c', '#ff7a2e'],
     glow: '#ff7a1f',
     accent(f) {
@@ -140,7 +137,6 @@ const sets = [
   {
     id: 'storm',
     name: 'Storm',
-    price: 'A$4.99',
     sky: ['#070b2e', '#1b2f9c', '#4fb8ff'],
     glow: '#5fc8ff',
     accent(f) {
@@ -234,8 +230,6 @@ const sets = [
   {
     id: 'royal',
     name: 'Royal',
-    starter: true,
-    price: 'A$2.99',
     sky: ['#1e0a4d', '#6a2bd0', '#ffb84d'],
     glow: '#ffc83d',
     accent(f) {

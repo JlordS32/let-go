@@ -288,7 +288,7 @@ const scene = () => {
       x.roundRect(0, 14, W, ch, 44)
       x.fill()
       const th = song.done ? Math.max(0, 1 - (clock - song.end) * 7) : 0,
-        key = [deadAt, ch, song.i, pulse > 0.03 ? clock : 0, th ? clock : 0, song.done, haul.twice].join()
+        key = [deadAt, ch, song.i, pulse > 0.03 ? clock : 0, th ? clock : 0, song.done].join()
       if (proof.key !== key) {
         proof.key = key
         const q = (proof.e ??= document.createElement('canvas')),
@@ -322,15 +322,13 @@ const scene = () => {
               ', +' +
               G.wins.reduce((n, q) => n + q.pay, 0) +
               ' stars'
-            : G.second
-              ? 'Extra chance runs stay off your best list'
-              : nearly()
-                ? kinds[nearly().k].say(nearly().n) + ': ' + nearly().p
-                : mem.stat.runs > 2 && eggs().length
-                  ? mem.bank < price()
-                    ? price() - mem.bank + ' stars to your next pull'
-                    : 'You have enough stars for a pull'
-                  : ''
+            : nearly()
+              ? kinds[nearly().k].say(nearly().n) + ': ' + nearly().p
+              : mem.stat.runs > 2 && eggs().length
+                ? mem.bank < price()
+                  ? price() - mem.bank + ' stars to your next pull'
+                  : 'You have enough stars for a pull'
+                : ''
       x.font = face(25)
       text(low, 300, y + 52, 24 * Math.min(1, 560 / x.measureText(low).width), '#ffdf3d')
       const S = G.stage,
@@ -424,7 +422,7 @@ const scene = () => {
   x.restore()
 }
 
-const FULL = ['moth', 'shop', 'index', 'isle', 'sets']
+const FULL = ['moth', 'shop', 'index', 'isle']
 
 const render = () => {
   mixer()
@@ -461,11 +459,6 @@ const render = () => {
       if (panel === 'shop') {
         lobby(cw, vh, ch)
         gacha(cw, vh, ch)
-        clock = k
-        return
-      }
-      if (panel === 'sets') {
-        runway(cw, vh, ch, late)
         clock = k
         return
       }
@@ -637,7 +630,7 @@ const rescueGame = () => {
   } catch (e) {
     trouble(e, 'rescue')
   }
-  trying = twist = null
+  twist = null
   paused = false
   count = 0
   chores.length = 0

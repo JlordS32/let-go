@@ -524,4 +524,4 @@ const flareAt = (u, v, k, c) => {
   x.restore()
 }
 
-for (const q of mythics) sets.push({ ...q, won: true, mythic: true })
+for (const q of mythics) sets.push({ ...q, mythic: true })

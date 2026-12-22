@@ -9,7 +9,6 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | The brief | Quick, one mechanic, a few days of fun | "No RPG, one mechanic, no story. The core premise is gameplay, everything else is a noise" |
 | Which game | Let Go, over Kickback and Past You | "i take back let go is much more fun" |
 | Platform | Android first | "android is a good place it's hard for iphone" |
-| Money | Not now | "Let's focus on the gameplay first before the money" |
 | Source of truth | The design document, updated with every change | "it will be the source of truth of this game, we'll keep updating it as we go" |
 | Version 1.0 | Only when Jaylou is happy and it is published | "1.0 is when i'm happy" "and we publish" |
 | Look | Simple, general, satisfying. No Japanese style | "The style needs to apply to the broader audience" |
@@ -26,7 +25,6 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Length | About 30 minutes to the last biome | "Bring gameplay back to 30 mins to reach the end, i think 40 mins is too long" |
 | Hearts | Three a run, the wave kills at once | "if the wave touches them kill" "3 HP i say" |
 | No refills | Nothing gives a heart back in a run | "Remove the refill heart, remember we can't allow that" |
-| Paid heart | An extra heart may be sold later, so it stays out of the game for now | "The heart can be monetised though so keep it off as a boost" |
 | Biomes | 21, each a milestone of 20 seconds or more, with its own dangers and power-up | "The biome should feel like a milestone that a player reaches not a background change" |
 | Nitro | Five Perfects in a row | "a type of boost, like a nitro for every consecutive perfect swings" |
 | Comet mode | Hidden: three nitros in a row, or a 1% item | "make that spawn as an item with a 1% chance" |
@@ -43,14 +41,14 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Stakes | The water chases a player who stops climbing | "bring make the waves chasing the player i can literally swing around the stars forever" "we need to put more stakes into the game" |
 | Top scores | The far end is for strong players on a leaderboard | "the end is for power players reaching leaderboard" |
 | Damage | It must feel painful | "when player takes damage can you actually animate it so that it hurts" |
+| Free | The game is free and everything in it is earned by playing. All the sets are won in the shop with stars | "start removing all the monetisation" "and any traces of it" |
+| First release | A post on X with the browser link, before any bigger investment | "i'll just share it to x.com instead" "I need them to be able to play it" |
 | Island home | Agreed: owned balls live there, biomes add keepsakes, stars buy decorations. Ball friendship later | "Let's also do this" |
 | Shop | Dramatic machine and a huge pull animation | "go mega ultra zerg and cooking on the pull animation" |
 | Outlines | A cosmetic type of its own, thick white as the first one, and players can turn it off | "what if we make this into another cosmetic?" "allow players to disable it too" |
 | Premium looks | More glow, and one skin that feels really premium | "we need more glowing shit on the cosmetics for the more premium ones" |
 | Sound effects | Satisfying, rewarding and musical with each swing. ElevenLabs may be used | "i wanna feel good when hearing the sfx" "i like the direction where the music sound musical for each swing" |
 | Sound effects, later | Swinging (grab and release) keeps the 0.15 mallets and bells. Everything else uses the 0.14 sounds. Do not replace either without asking | "The sfx doesn't sound good i prefer tge previous, bring it back actually" "ibdo like the swinging sfx tho" |
-| Ads | Tap to watch only: double stars, a daily free pull, try a set, one more chance (once a run, off the leaderboard). Between runs: at most one every 5 minutes, none on the first day or after a best | "i approve of all the ad suggestions you made so add that" |
-| Money | Starter pack (exclusive set, stars, no between-run ads), weekly sets at a fixed price, a monthly pass later. No paid random pulls, nothing paid helps a leaderboard score | "also the monetisation" "add that too" |
 | Colours | Solid only, glow allowed | "Avoid gradients" "we're meant to only use solid colours" "U can use glow though" |
 | Menu | No island on it, darker behind the buttons, background from reached biomes | "i don't wanna see the island in the menu" "Allow players to change the menu based on the biome they unlocked" |
 | Game over | Restart must be obvious, no reason for the loss | "It took me a while to notice i just have to click to restart" "The \"out of hearts\" is unecessasry" |

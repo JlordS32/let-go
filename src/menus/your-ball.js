@@ -37,9 +37,6 @@ Object.assign(views, {
             stand.hop = 0
             climb5(5, 5, 0.18)
             tell()
-          } else if (now.need[0] === 'set') {
-            rack = setOf(now.need[1]).starter ? 'starter' : 'week'
-            show('sets')
           } else show('shop')
         },
         'wide',
@@ -51,7 +48,6 @@ Object.assign(views, {
     const tell = () => {
       const has = open(now),
         k = now.need[0],
-        suit = k === 'set' && setOf(now.need[1]),
         w = k === 'world' && worlds[now.need[1]],
         r = RARE[now.rare],
         group = now.set && setOf(now.set),
@@ -85,8 +81,7 @@ Object.assign(views, {
               : w
                 ? 'Lives in ' + w.name
                 : asks[k](now.need[1])
-      const there = suit && (suit.starter || suit === weekly())
-      go.disabled = has ? !both2 || full : !(won(now) || there)
+      go.disabled = has ? !both2 || full : !won(now)
       go.className = 'wide' + (go.disabled ? '' : ' hot')
       go.textContent = has
         ? both2 && !full
@@ -100,13 +95,9 @@ Object.assign(views, {
               : 'Wearing this'
         : won(now)
           ? 'Go to the shop'
-          : suit
-            ? there
-              ? 'See the ' + suit.name + ' set'
-              : 'Back another week'
-            : w
-              ? 'Reach ' + w.name + ' at ' + w.at
-              : Math.min(have(k), now.need[1]) + ' of ' + now.need[1]
+          : w
+            ? 'Reach ' + w.name + ' at ' + w.at
+            : Math.min(have(k), now.need[1]) + ' of ' + now.need[1]
       for (const e of pg.grid.children) e.setAttribute('aria-pressed', e.item === now)
     }
     const pick = (q) => {

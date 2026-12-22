@@ -19,7 +19,7 @@ const show = (k) => {
   panel = k
   if (!same) track('menu.open', { menu: k })
   $('veil').className = full
-    ? 'full' + (k === 'shop' ? ' vault' : k === 'sets' ? ' rack' : '')
+    ? 'full' + (k === 'shop' ? ' vault' : '')
     : k === 'goal' || k === 'gift'
       ? 'dark'
       : k === 'pick'
@@ -38,7 +38,6 @@ const show = (k) => {
     shop: roll?.chest ? (roll.got.length > 1 ? 'Chests' : 'Chest') : 'Shop',
     index: 'Index',
     isle: 'Your island',
-    sets: 'Sets',
     runs: 'Scores',
     set: 'Settings',
     look: 'Menu background',

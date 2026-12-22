@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.21, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.25, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.21 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.22 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -97,7 +97,7 @@ Nearly touching the water slows time a little. Escaping shows “Close one!” a
 
 **The wave:** if the player waits too long and the hunting wave catches the ball, the run ends at once, however many hearts are left. Any other touch, big waves included, costs one heart. Arrows blink upwards along the bottom of the screen just before a big wave. The water should be in view about two thirds of the time, so the player always feels it.
 
-**No refills:** nothing gives a heart back during a run. An extra heart is kept out of the game as a possible paid item later.
+**No refills:** nothing gives a heart back during a run.
 
 ## Stars
 
@@ -140,7 +140,7 @@ From height 150, a coin sometimes floats just above the water. Dipping down for 
 
 ### Builds
 
-Shortly after each new biome the game pauses with three cards, and the player picks one. A perk lasts for the run and stacks up to three times.
+Shortly after each new biome the game pauses with three cards, and the player picks one. A perk lasts for the run and stacks up to three times. Each card plays a small moving scene that shows what it does, so nobody has to read. The words beside it are a name and at most five more.
 
 | Perk | Each level |
 | --- | --- |
@@ -183,6 +183,14 @@ Halfway through each biome there is a chest the first time, and 10 stars after t
 
 A run can start at any biome already reached. Its first card comes after 500 points, like any other run. All runs share one best score, because the score counts the climb and not the starting height.
 
+### Rivals
+
+24 ball characters wait on the climb, each on a line at its own height, from Biscuit at 150 to The Legend at 80,000. Passing one makes it tumble off and pays stars once: 10 for the first, 5 more for each one after. Then the next steps up. The next rival shows on the progress bar, the menu, the game over page and in the Rivals tab under Scores. They are characters in the game, not other players.
+
+### Lift-off
+
+From the fourth run, a Perfect first release throws the ball about 200 points up. A Great one gives a smaller push. Other timings give nothing extra.
+
 ### Moving spikes
 
 From Jungle on, dark red spikes move between the stars. They only hit a ball in flight, and a hit breaks the combo but costs no heart. The gold mark never points into a spike, so waiting for the gold is always safe.
@@ -198,7 +206,7 @@ Later places mix all four, and they come a little more often with height.
 
 ### Getting back up
 
-After a lost heart, the next plain star above becomes a boost star. Escaping the water at the last second shows “Saved!” and pays 3 stars.
+After a lost heart, the next plain star above becomes a boost star. Escaping the water at the last second shows “Saved!” and pays 3 stars, once for each new star grabbed, so waiting on the water pays nothing.
 
 ### Daily twist
 
@@ -314,10 +322,10 @@ The phone vibrates on grabs, Perfects, hits and big moments. Mute turns off soun
 
 - **Your run as a picture and a song:** the game over card joins up the stars grabbed in that run, with the score, and plays their notes back in order. It can be shared or saved.
 - **Timing row and grade:** one dot per rated swing, then a round S, A, B or C badge. It needs at least five rated swings.
-- **Looks to collect:** 60 balls, 20 trails, 14 auras and 13 extras, from goals, biomes, chests and the shop.
+- **Looks to collect:** 81 balls, 36 trails, 22 auras, 18 outlines, 15 extras and 10 swing sounds, from goals, biomes, chests and the shop.
 
   **Index:** a collection book for 21 biomes, every danger and every boost. Each one reached or met can be collected for stars: 50 for the first biome and 10 more for each one after, 15 for a danger or boost, 30 for nitro and 150 for comet mode. Anything not found yet shows a question mark and a hint.
-- **Scores:** the top 10 of all time and of today.
+- **Scores:** the ladder of rivals, and the top 10 of all time and of today.
 - **Best line and ghost:** a dotted line marks the best height, and the best run flies alongside.
 - **Daily and weekly challenges:** always on, three of each, and everyone gets the same types. Daily ones pay 40, 60 and 90 stars, and all three give a chest and three more challenges. Weekly ones pay 150, 220 and 350, and all three give three chests. Weeks start on Monday, and rewards are paid at the end of a run. Finishing one a day builds a streak, and streaks of 3, 7 and 30 days unlock the Sun, Galaxy and Rainbow balls for good.
 
@@ -339,8 +347,8 @@ The player’s own island has its own page and grows as they play. Everything on
 
 - **Home:** Play, then Balls, Shop, Index and Scores, the star balance and a settings button. Daily, Weekly and Open chest sit at the left side. A red dot marks something new. Every menu page has one big thing to look at.
 - **Your ball:** a full-screen character page. The ball stands on a podium in a biome, wearing everything picked. Tabs for Balls, Trails, Auras, Outlines, Extras and Sounds, with pages to swipe and no scroll bar. The dice button picks a random outfit. Looks never change how the game plays.
-- **Settings:** sound, music, vibration, less shake and flash, ghost, timing offset from −100 to +200 ms, and erase progress. The game also says how early or late the player usually is.
-- **Pause:** a button at the top right or the back button. Leaving the app pauses too. Play resumes after a 3-2-1 count.
+- **Settings:** big picture switches for sound, music, vibration, flashes and the ghost, a problem report, a timing slider from −100 to +200 ms, and erasing the game, which asks first. The game also says how early or late the player usually is.
+- **Pause:** a button at the top right or the back button. It shows the score, a large Resume button, the challenge’s progress and the cards held. Restarting or ending a run from here keeps its score and stars. Leaving the app pauses too. Play resumes after a 3-2-1 count.
 
 ### Unlocks
 
@@ -366,9 +374,9 @@ The player’s own island has its own page and grows as they play. Everything on
 
 ## Technology
 
-The game is plain JavaScript with no engine. The source is split into small files, and one command joins them into a single web page with a font and a music file. A small Android app shows that page full screen and works offline. The game lowers its drawing resolution by itself on slow phones. The app is about 560 KB, mostly music, and needs Android 8 or newer. Sharing a picture needs Android 10 or newer.
+The game is plain JavaScript with no engine. The source is split into small files, and one command joins them into a single web page with a font and a music file. A small Android app shows that page full screen and works offline. On a slow phone the game lowers its sharpness one step at a time, never below 1.5 pixels per point, and undoes a step that did not make it faster. The app is about 560 KB, mostly music, and needs Android 8 or newer. Sharing a picture needs Android 10 or newer.
 
-Scores stay on the device. There are no accounts. The test app shows Google’s test ads, and the store version for Google Play testing has no ads, no purchases and no internet permission. The current app is signed with a test key, so a Play Store release needs a proper release key.
+Scores stay on the device. There are no accounts. The current app is signed with a test key, so a Play Store release needs a proper release key.
 
 ## Standing out
 
@@ -404,7 +412,6 @@ These notes come from store pages. The games haven’t been played for this comp
 
 ## Parked
 
-- **Making money:** gameplay comes first. The idea on file is an optional “one more chance” ad, a few ads between runs and a one-time purchase to remove them.
 - **Play Store release:** new personal developer accounts need [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) first.
 - **iPhone version**
 - **Online leaderboards**
@@ -412,7 +419,7 @@ These notes come from store pages. The games haven’t been played for this comp
 
 ## Stars, the currency
 
-Nearly every run pays out, even a bad one. Stars are earned by playing. The only paid ones are the 3,000 in the one-time starter pack.
+Nearly every run pays out, even a bad one. Stars are only earned by playing.
 
 | Earn | Stars |
 | --- | --- |
@@ -427,7 +434,7 @@ Nearly every run pays out, even a bad one. Stars are earned by playing. The only
 
 ### The shop
 
-There are two capsule machines: one gives balls (43), the other gives trails, auras, outlines, extras, sounds and the Mythic sets (60). The machine is gold-trimmed with blinking bulbs and the real prizes inside, and Legendary prizes float beside it. During a pull the capsules whirl for 2.7 seconds while the light climbs through the rarity colours, then the capsule cracks open and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a held chord. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
+There are two capsule machines: one gives balls (43), the other gives trails, auras, outlines, extras, sounds and the Mythic sets (66). The machine is gold-trimmed with blinking bulbs and the real prizes inside, and Legendary prizes float beside it. During a pull the capsules whirl for 2.7 seconds while the light climbs through the rarity colours, then the capsule cracks open and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a held chord. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
 
 | Rarity | Chance | Repeat pays back |
 | --- | --- | --- |
@@ -439,20 +446,19 @@ There are two capsule machines: one gives balls (43), the other gives trails, au
 
 An Epic or better comes within 10 pulls, and a Legendary within 50. A repeat only happens once the player owns everything in that rarity.
 
-**Mythic:** three sets inspired by gods and the cosmos: Helios, Nyx and the World serpent. Either machine can give one, there is no guarantee, and one pull gives the ball and the trail together. Stars draw the set’s sign in the sky before it appears.
+**Mythic:** three sets inspired by gods and the cosmos: Helios, Nyx and the World serpent. Either machine can give one, there is no guarantee, and one pull gives all four pieces: ball, trail, aura and outline. The card is a moving rainbow made of solid bands. Stars draw the set’s sign in the sky before it appears.
+
+**Rarity outlines:** every look in a list has an outline in its rarity’s colour. Common has none, Rare is blue, Epic purple, Legendary orange and Mythic rainbow.
 
 Beating the average of your last five runs also pays 10 to 60 stars, so improving is rewarded at any level.
 
-## Money
+## Sets
 
-Purchases are pretend for now, and ads are Google’s test ads. Nothing paid raises a score, and there are no paid random pulls. One switch in the build leaves all of this out for the store version.
+The game is free, and everything in it is earned by playing.
 
 | What | Rule |
 | --- | --- |
-| Sets | A ball and trail that switch on their own rope, sparks, sounds and comet when worn together. Set pieces carry a yellow Set label. Dragon, Storm, Frost, Spirit fox, Candy and Rocketeer take turns as the weekly set, A$4.99 (proposed). Arcade, Deep sea, Phantom, Knight, Pirate and Dino are won in the shop with stars, ball and trail separately. Free to try for one run |
-| Starter pack | The Royal set, 3,000 stars and no ads between runs, once, A$2.99 (proposed) |
-| Ads the player taps | Double stars, one free pull a day, another try of a set, and one more chance once a run |
-| Ads between runs | At most one every 5 minutes, never on the first day and never after a new best |
+| Sets | Three pieces that mix a ball, a trail and an aura, outline or extra. Mythic sets have four. Two pieces worn together switch on the set’s rope, sparks and sounds, and all of them add its comet. Set pieces carry a yellow Set label. Every set is won in the shop with stars, each piece separately |
 
 A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars, 3 chests, then an Epic look.
 
@@ -470,6 +476,18 @@ A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars,
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
 
+**0.25:** the game is free, and every set can be won in the shop with stars. The home screen and the game over page have fewer buttons.
+
+**0.24:** the water speeds up with the combo (from a combo of 40, up to 60% faster at 136), more spikes higher up, looks in most good chests (35% in Common, 60% in Rare, 90% in Epic, always in Legendary and Mythic) with smaller star piles, and less clutter during a run.
+
+**0.23.2:** real icicles and mountains in snow drifts in Snow Peaks.
+
+**0.23.1:** half the drawing work per frame, a picture that starts sharp and stays sharp, and a game over page whose progress bar is never covered.
+
+**0.23:** 24 rivals to pass, lift-off after a Perfect first release, and spikes that keep clear of the stars.
+
+**0.22:** a rainbow Mythic card, outlines by rarity, sets of three and four mixed pieces, cards that show what they do, new settings and pause pages, and runs that keep their score when ended from pause.
+
 **0.21:** the Mythic rarity with three sets, five more sets, chests that differ by rarity, a safer throw after losing a heart, and a slower first lesson.
 
 **0.20:** five new sets, a Set label and a Sets page in the Index, ten swing sounds to choose from, free splashes at the start of the first two runs, chests that give looks less often, and harder weekly challenges.
@@ -484,7 +502,7 @@ A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars,
 
 **0.17.2:** blue water, and the first card at 500 points.
 
-**0.17:** momentum, water that comes after 3 seconds on one star, a danger look for the water and obstacles, glowing power-ups, solid colours only, a new menu with a choice of background, a clear game over page, 13 new cards, six stretches, halfway chests, starting from reached biomes, daily gifts, sets, a starter pack and ads.
+**0.17:** momentum, water that comes after 3 seconds on one star, a danger look for the water and obstacles, glowing power-ups, solid colours only, a new menu with a choice of background, a clear game over page, 13 new cards, six stretches, halfway chests, starting from reached biomes, daily gifts and sets.
 
 **0.16.2:** the 0.15 swing sounds are back, only for grabbing and letting go. Menus, the home island and runs draw far less per frame, sounds and biomes are prepared in small pieces, and slow motion is much lighter so it never feels like a freeze.
 

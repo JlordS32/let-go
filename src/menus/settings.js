@@ -24,13 +24,10 @@ const glyph = (k) => {
 }
 
 const eraseAll = () => {
-  const { set, mute, buys, tried, ads } = mem
+  const { set, mute } = mem
   mem = {
     set,
     mute,
-    buys,
-    tried,
-    ads,
     kept: [],
     look: { wing: 'silk', trail: 'silk', aura: 'none', hat: 'none' },
     stat: { runs: 0, lanterns: 0, perfects: 0, blazes: 0, s: 0, days: 0, off: 0 },

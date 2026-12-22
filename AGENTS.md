@@ -24,8 +24,8 @@ Jaylou's newest message wins, then this file, then `docs/`. When Jaylou says som
 7. Three hearts a run and no refills. If the wave touches the player, the run ends.
 8. Big moments are dramatic, above all nitro and comet mode. The calm setting must tone them down.
 9. Every menu page has one big thing to look at, and no scroll bar.
-10. Looks never change how the game plays. Stars cannot be bought.
-11. Nothing paid may help a leaderboard score, and there are no paid random pulls. All money code sits behind the `MONEY` switch, so the store version can leave it out.
+10. Looks never change how the game plays.
+11. The game is free. Everything in it is earned by playing.
 
 ## Coding preferences
 

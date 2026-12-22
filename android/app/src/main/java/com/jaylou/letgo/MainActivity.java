@@ -11,7 +11,6 @@ import android.webkit.WebView;
 
 public class MainActivity extends Activity {
     private WebView web;
-    private Ads ads;
 
     @Override
     protected void onCreate(Bundle state) {
@@ -24,11 +23,9 @@ public class MainActivity extends Activity {
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
         web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
-        ads = new Ads(this, web);
-        if (Build.VERSION.SDK_INT >= 29) web.addJavascriptInterface(new Phone(this, ads), "Phone");
+        if (Build.VERSION.SDK_INT >= 29) web.addJavascriptInterface(new Phone(this), "Phone");
         setContentView(web);
         web.loadUrl("file:///android_asset/index.html");
-        ads.start();
     }
 
     private void fast() {
@@ -59,5 +56,5 @@ public class MainActivity extends Activity {
     protected void onResume() { super.onResume(); web.onResume(); }
 
     @Override
-    protected void onDestroy() { ads.close(); web.destroy(); super.onDestroy(); }
+    protected void onDestroy() { web.destroy(); super.onDestroy(); }
 }

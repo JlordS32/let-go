@@ -59,13 +59,6 @@ for (const k of ['b-day', 'b-week'])
     show('goal')
   })
 
-$('b-deal').addEventListener('click', () => {
-  wake()
-  rack = 'week'
-  stand.cheer = 9
-  show('sets')
-})
-
 $('b-twist').addEventListener('click', () => {
   if (state !== 'ready') return
   twist = todays()
@@ -81,19 +74,9 @@ $('again').addEventListener('click', () => {
   cv.focus({ preventScroll: true })
 })
 
-$('more').addEventListener('click', again)
-
-$('twice').addEventListener('click', doubled)
-
 $('b-chest').addEventListener('click', () => unbox())
 
 $('gift').addEventListener('click', () => {
-  if (trying) {
-    rack = trying.q.starter ? 'starter' : 'week'
-    stand.cheer = 9
-    show('sets')
-    return
-  }
   if (mem.chests) unbox()
   else {
     if (!pool(booth).some((o) => !open(o.q))) booth = booth === 'ball' ? 'style' : 'ball'

@@ -31,8 +31,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Rivals to pass, their names, scores and rewards | `game/rivals.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
-| Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces, prices and rarity of all sets), `game/store.js`, `menus/sets.js` |
-| Ads | `game/ads.js`, `android/app/src/full` |
+| Sets | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces and rarity of all sets), `game/wardrobe.js` (what is worn), `draw/comet.js` (nitro and comet flames) |
 | Menu background | `menus/look.js` |
 | Biome challenge progress | `run/quests.js` |
 | Grabbing, letting go, and everything that moves each step | `run/play.js` |

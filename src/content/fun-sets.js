@@ -51,7 +51,6 @@ sets.push(
   {
     id: 'knight',
     name: 'Knight',
-    won: true,
     sky: ['#14224a', '#38589c', '#ffc83d'],
     glow: '#c9dcff',
     accent(f) {
@@ -137,7 +136,6 @@ sets.push(
   {
     id: 'pirate',
     name: 'Pirate',
-    won: true,
     sky: ['#06283a', '#0f6a7a', '#ffd23d'],
     glow: '#ffd23d',
     accent(f) {
@@ -216,7 +214,6 @@ sets.push(
   {
     id: 'dino',
     name: 'Dino',
-    won: true,
     sky: ['#12381f', '#2f8a3f', '#ff9a3d'],
     glow: '#9dff5c',
     accent(f) {
@@ -304,7 +301,6 @@ sets.push(
   {
     id: 'sugar',
     name: 'Candy',
-    price: 'A$4.99',
     sky: ['#5a1450', '#ff6fb0', '#ffe9f4'],
     glow: '#ff9cd0',
     accent(f) {
@@ -396,7 +392,6 @@ sets.push(
   {
     id: 'rocketeer',
     name: 'Rocketeer',
-    price: 'A$4.99',
     sky: ['#080a2a', '#24307a', '#ff8a3d'],
     glow: '#8fb8ff',
     accent(f) {

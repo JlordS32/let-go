@@ -18,8 +18,11 @@ const main = async () => {
       const twice = (l) => new Set(l).size < l.length
       r['no two balls share an id'] = !twice(lab.wings.map((q) => q.id))
       r['no two trails share an id'] = !twice(lab.trails.map((q) => q.id))
-      const won = lab.sets.filter((q) => q.won)
-      r['some sets are won in the shop'] = won.length >= 3 && won.every((q) => lab.wings.includes(q.ball))
+      const won = lab.sets.filter((q) => !q.mythic)
+      const prizes = lab.prizes().map((o) => o.q)
+      r['every set can be won in the shop'] = lab.sets.every((q) =>
+        lab.piecesOf(q).every((o) => prizes.includes(o.q) || (q.mythic && o.q.need[0] === 'with')),
+      )
       m.own = [won[0].id]
       m.look.wing = won[0].id
       m.look.trail = 'silk'
@@ -90,7 +93,15 @@ const main = async () => {
       g.hook = null
       g.p.y = g.sea + 80
       lab.tick(lab.STEP)
-      return { 'the first splashes cost nothing': kept, 'later ones cost a heart': g.safe === 2 }
+      const hurt = g.safe === 2
+      lab.reset()
+      lab.press(g.p)
+      while (lab.state === 'play') lab.tick(lab.STEP)
+      return {
+        'the first splashes cost nothing': kept,
+        'later ones cost a heart': hurt,
+        'doing nothing scores next to nothing': g.score < 20,
+      }
     }),
   )
   say(

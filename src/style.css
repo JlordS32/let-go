@@ -1526,106 +1526,25 @@ button:disabled {
 .tray .plot.poor small {
   opacity: 0.55;
 }
-#b-deal {
-  position: fixed;
-  display: none;
-  right: calc((100vw - var(--w)) / 2 / var(--z) + 12px);
-  top: calc(43vh / var(--z));
-  width: 72px;
-  transform: translateY(-50%);
-  zoom: var(--z);
-}
-[data-state='ready'] #b-deal {
-  display: block;
-}
-#b-deal canvas {
-  position: static;
-  width: 58px;
-  height: 58px;
-}
-.roomy #b-deal {
-  right: calc((100vw - var(--w)) / 4 / var(--z) - 72px);
-  top: calc(50vh / var(--z));
-  width: 144px;
-}
-.roomy #b-deal .cap {
-  flex-direction: column;
-}
-.roomy #b-deal canvas {
-  width: 104px;
-  height: 104px;
-}
 #b-twist {
   position: fixed;
   display: none;
   right: calc((100vw - var(--w)) / 2 / var(--z) + 12px);
-  top: calc(43vh / var(--z) + 118px);
+  top: calc(43vh / var(--z));
   width: 72px;
   transform: translateY(-50%);
   zoom: var(--z);
-}
-#b-deal[hidden] + #b-twist {
-  top: calc(43vh / var(--z));
 }
 [data-state='ready'] #b-twist {
   display: block;
 }
 .roomy #b-twist {
   right: calc((100vw - var(--w)) / 4 / var(--z) - 72px);
-  top: calc(50vh / var(--z) + 170px);
-  width: 144px;
-}
-.roomy #b-deal[hidden] + #b-twist {
   top: calc(50vh / var(--z));
+  width: 144px;
 }
 .roomy #b-twist .cap {
   flex-direction: column;
-}
-.ad {
-  display: inline-block;
-  font-style: normal;
-  font-size: 12px;
-  line-height: 1;
-  padding: 4px 6px;
-  margin-right: 7px;
-  border-radius: 7px;
-  background: #ffdf3d;
-  color: #1c2060;
-  vertical-align: 2px;
-}
-.pulls .free {
-  grid-column: 1/-1;
-  min-height: 54px;
-}
-#over #more,
-#over #twice {
-  flex: 1 1 45%;
-  min-height: 58px;
-}
-.perks {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-  margin-bottom: 14px;
-}
-.perks span {
-  padding: 8px 13px;
-  border-radius: 14px;
-  background: #ffffff1c;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1;
-  color: #fff;
-}
-.rack .luck {
-  margin: 10px 0 0;
-}
-.pulls .ad {
-  margin: 0;
-}
-.pulls .free .ad {
-  margin-right: 10px;
 }
 #from {
   flex: 1 0 100%;
@@ -1809,10 +1728,6 @@ button:disabled {
 }
 .skies button:disabled canvas {
   filter: grayscale(0.7) brightness(0.55);
-}
-#over #gift.calm {
-  color: #fff;
-  background: #3f49b8;
 }
 #b-isle.new::after {
   content: '';

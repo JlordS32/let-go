@@ -94,15 +94,7 @@ window.lab = {
   },
   worlds,
   isle,
-  owns,
-  paidFor,
-  tryOn,
   pickOf,
-  stage7,
-  weekly,
-  get trying() {
-    return trying
-  },
   get haul() {
     return haul
   },

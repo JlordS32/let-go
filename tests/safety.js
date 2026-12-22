@@ -55,12 +55,10 @@ const main = async () => {
         look: 7,
         stat: { runs: 3, perfects: null },
         runs: [{ s: 5, t: 1, g: 'A' }, null, { s: 'x' }],
-        buys: { sets: 'all' },
       })
       r['damaged parts are dropped'] =
         !('bank' in fixed) && !('own' in fixed) && !('look' in fixed) && !('perfects' in fixed.stat)
       r['healthy parts stay'] = fixed.far === 4 && fixed.stat.runs === 3 && fixed.runs.length === 1
-      r['bought sets become a list'] = Array.isArray(fixed.buys.sets)
       return r
     }),
   )

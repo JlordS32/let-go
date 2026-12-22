@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..')
 const from = (...p) => path.join(root, ...p)
 const read = (...p) => fs.readFileSync(from(...p), 'utf8').replace(/\r\n/g, '\n')
 
-const build = (store = process.argv.includes('--store')) => {
+const build = () => {
   const order = JSON.parse(read('src', 'order.json'))
   const found = fs
     .readdirSync(from('src'), { recursive: true })
@@ -16,9 +16,7 @@ const build = (store = process.argv.includes('--store')) => {
   if (forgotten.length) throw new Error('Not listed in src/order.json: ' + forgotten.join(', '))
   if (missing.length) throw new Error('Listed in src/order.json but not found: ' + missing.join(', '))
   const script =
-    '{\nconst MONEY = ' +
-    !store +
-    '\nconst VERSION = ' +
+    '{\nconst VERSION = ' +
     JSON.stringify(JSON.parse(read('package.json')).version) +
     '\n' +
     order.map((f) => read('src', f).trim()).join('\n;\n') +

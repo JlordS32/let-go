@@ -1,23 +1,9 @@
 const SAVE = 'let-go',
   SPARE = 'let-go-2'
 
-const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'tried', 'half', 'ghost', 'seen'],
+const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'half', 'ghost', 'seen'],
   COUNTS = ['bank', 'far', 'swing', 'done', 'chests', 'from', 'menu', 'wound', 'rival'],
-  BAGS = [
-    'set',
-    'look',
-    'stat',
-    'pity',
-    'pity2',
-    'streak',
-    'buys',
-    'told',
-    'gift',
-    'ads',
-    'day',
-    'week',
-    'twist',
-  ]
+  BAGS = ['set', 'look', 'stat', 'pity', 'pity2', 'streak', 'told', 'gift', 'day', 'week', 'twist']
 
 const isBag = (q) => !!q && typeof q === 'object' && !Array.isArray(q)
 
@@ -40,10 +26,6 @@ const repair = (q) => {
     const good = q.runs.filter((r) => isBag(r) && Number.isFinite(r.s) && Number.isFinite(r.t))
     if (good.length < q.runs.length) bad.push('runs.' + (q.runs.length - good.length))
     q.runs = good
-  }
-  if (q.buys && !Array.isArray(q.buys.sets)) {
-    bad.push('buys.sets')
-    q.buys.sets = []
   }
   if (bad.length) track('save.repair', { parts: bad.join() })
   return q
@@ -136,13 +118,10 @@ const prep = () => {
   mem.streak ??= { last: 0, n: 0, best: 0 }
   mem.pity2 ??= { e: 0, l: 0 }
   mem.chests ??= 0
-  mem.buys ??= { sets: [], calm: 0 }
-  mem.tried ??= []
   mem.from ??= 0
   mem.menu ??= 0
   mem.half ??= []
   mem.told ??= {}
   mem.gift ??= { last: 0, n: 0 }
-  mem.ads ??= { born: mem.stat.runs ? span() - 1 : span(), last: 0, free: 0 }
   deal()
 }

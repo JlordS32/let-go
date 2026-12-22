@@ -59,18 +59,6 @@ const buildSide = () => {
     b.classList.toggle('full', n === 3)
     b.setAttribute('aria-label', name + ' challenges, ' + n + ' of 3 done')
   }
-  const d = $('b-deal'),
-    q = weekly()
-  d.hidden = !MONEY
-  if (d.look !== q.id) {
-    d.look = q.id
-    d.textContent = ''
-    const f = make('div', null, 'cap')
-    f.append(thumb('wing', q.ball), make('strong', q.name), make('em', 'New'))
-    d.append(f)
-  }
-  d.setAttribute('aria-label', q.name + ' set')
-  d.querySelector('em').textContent = owns(q.id) ? 'Yours' : timeLeft('week').replace(' left', '')
   twistCard()
   const c = $('b-chest')
   c.hidden = !mem.chests
@@ -92,23 +80,9 @@ const dress = () => {
     n = mem.chests,
     g = $('gift')
   g.hidden = !ready && !n
-  g.classList.toggle('calm', !!trying)
   g.innerHTML = n
     ? chestPic(topBox()) + (n > 1 ? 'Open ' + n + ' chests' : 'Open your chest')
     : 'Pull for a new look'
-  if (state === 'dead') {
-    const live = !G.second && G.score - G.begin >= 100 && canAd('gift'),
-      two = !haul.twice && haul.gain > 0 && canAd('gift')
-    $('more').hidden = !live || !!trying
-    $('twice').hidden = !!trying || (!two && !haul.twice)
-    $('twice').disabled = !!haul.twice
-    $('twice').innerHTML = haul.twice ? 'Stars doubled' : AD + 'Double stars'
-    if (live || two || haul.twice) g.hidden = true
-    if (trying) {
-      g.hidden = false
-      g.textContent = 'Keep the ' + trying.q.name + ' set'
-    }
-  }
   const k = starts()
   $('from').hidden = !mem.far
   $('where').innerHTML = '<i>' + COIN + '</i>' + worlds[k].name

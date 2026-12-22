@@ -232,19 +232,15 @@ const INDEX = {
 INDEX.suit = {
   name: 'Sets',
   list: () =>
-    (pages.suit ??= inPlay.map((q) => ({
+    (pages.suit ??= sets.map((q) => ({
       key: 's:' + q.id,
       i: 0,
       name: q.name + ' set',
       tip: 'Own rope, sparks and comet',
       hint: q.mythic
         ? 'A Mythic set. One pull in 1,000 finds one'
-        : q.won
-          ? q.name + ' set: win its ' + piecesOf(q).length + ' pieces in the shop'
-          : q.starter
-            ? q.name + ' set: in the starter pack'
-            : q.name + ' set: some weeks in the shop',
-      pay: q.mythic ? 1000 : q.won ? 150 : 50,
+        : q.name + ' set: win its ' + piecesOf(q).length + ' pieces in the shop',
+      pay: q.mythic ? 1000 : 150,
       sky: q.sky[1],
       draw: () => doll({ wing: q.ball, aura: q.aura, rim: q.rim, hat: q.hat || hats[0] }, { lx: 0 }),
     }))),
