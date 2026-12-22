@@ -442,7 +442,7 @@ const bits={
   note(q,i){x.rotate(Math.sin(i)*.3);const c=i%2?q.a:q.b;ln(2,c,3,3,3,-8,8,-5);el(0,3,3.6,2.7,c,-.3)}}
 const sash=(P,tr,wide,hot,strong,n0=0)=>{
   const N=P.length;if(N<7)return
-  const side=(w0,off=0)=>{const l=[],r=[];for(let i=0;i<N;i+=2){const a=P[Math.max(0,i-2)],b=P[Math.min(N-1,i+2)],vx=b.x-a.x,vy=b.y-a.y,m=Math.hypot(vx,vy)||1,g=(i/N)**1.3,u=-vy/m,v=vx/m,o=off*wide*g,w=wide*g*w0;l.push(P[i].x+u*(o+w),P[i].y+v*(o+w));r.unshift(P[i].x+u*(o-w),P[i].y+v*(o-w))}return[...l,...r]}
+  const side=(w0,off=0)=>{const l=[],r=[];for(let i=0;i<N;i+=2){const a=P[Math.max(0,i-2)],b=P[Math.min(N-1,i+2)],vx=b.x-a.x,vy=b.y-a.y,m=Math.hypot(vx,vy)||1,g=(i/N)**1.3,u=-vy/m,v=vx/m,o=off*wide*g,w=wide*g*w0;l.push(P[i].x+u*(o+w),P[i].y+v*(o+w));r.unshift(P[i].x+u*(o-w),P[i].y+v*(o-w));if(i+2>=N)for(let j=1;j<8;j++){const f=j*Math.PI/8,c=w*Math.cos(f),t=w*Math.sin(f);l.push(P[i].x+u*(o+c)+v*t,P[i].y+v*(o+c)-u*t)}}return[...l,...r]}
   const fillIt=(c,p)=>{x.fillStyle=c;x.beginPath();for(let i=0;i<p.length;i+=2)x.lineTo(p[i],p[i+1]);x.fill()}
   if(hot){fillIt('#ff7a3c88',side(1));fillIt('#ffdf3dcc',side(.42));return}
   if(tr.style==='rainbow')band7.forEach((c,i)=>fillIt(c+'d8',side(.19,(i-2.5)*.36)))
@@ -612,7 +612,7 @@ const swing={
     return false
   },
   fly(why,t,big){
-    this.cine={t:0,wind:calm?.12:big?1:.34,big:big?1:0,boom:0};
+    this.cine={t:0,wind:calm?.12:big?.85:.24,big:big?1:0,boom:0};
     this.hook=null;this.plan=null;this.comet=t;this.big=big?1:0;this.charge=0;this.glide=0;const w=this.cine.wind;whoosh(120,big?4200:2600,w,.3);tone(big?70:140,big?560:420,w,'sawtooth',.06);if(big)for(let i=0;i<10;i++)tone(262*2**(i*2/12),262*2**(i*2/12),.16,'triangle',.05+i*.008,w*(1-.86**i)*1.25)
   },
   blast(){
@@ -1107,7 +1107,7 @@ const act=(text,f,cls)=>{const b=make('button',text,cls);b.addEventListener('cli
 const tabs=(list,now,f)=>{const d=make('div',null,'tabs');for(const[k,n]of list){const b=act(n,()=>f(k));b.setAttribute('aria-pressed',k===now);d.append(b)}return d}
 const pose=(px,py)=>({x:px,y:py,vx:0,vy:0,squash:0,t:0,drag:0,lx:0,ly:0,dead:false})
 const ribbon=(q,px,py,k)=>{for(const[c,w]of[[q.a+'aa',17],[q.b,8]]){x.strokeStyle=c;x.lineCap='round';x.lineWidth=w*k;x.beginPath();x.moveTo(px-40*k,py+22*k);x.bezierCurveTo(px-12*k,py-46*k,px+10*k,py+44*k,px+38*k,py-20*k);x.stroke()}}
-const thumb=(k,q)=>{const c=document.createElement('canvas');c.width=c.height=180;onto(c.getContext('2d'),()=>{x.scale(1.5,1.5);if(k==='trail'){x.translate(98,42);curl(q,-6,20,1.75,8)}else{x.translate(60,k==='hat'?74:62);const z=k==='aura'?1.12:1.5;x.scale(z,z);doll({wing:k==='wing'?q:wings[0],aura:k==='aura'?q:null,hat:k==='hat'?q:hats[0]},{lx:0,ly:0})}});return c}
+const thumb=(k,q)=>{const c=document.createElement('canvas');c.width=c.height=180;onto(c.getContext('2d'),()=>{x.scale(1.5,1.5);if(k==='trail'){x.translate(88,38);curl(q,-2,8,1.6,9);x.translate(1,8);x.scale(.72,.72);hero({...pose(0,0),lx:.8,ly:-.3},{wing:wings[0],hat:hats[0]})}else{x.translate(60,k==='hat'?74:62);const z=k==='aura'?1.12:1.5;x.scale(z,z);doll({wing:k==='wing'?q:wings[0],aura:k==='aura'?q:null,hat:k==='hat'?q:hats[0]},{lx:0,ly:0})}});return c}
 let look=null
 const views={
   moth(box){
@@ -1245,7 +1245,7 @@ const OBS=[
   ['laser','Lasers','Get off the glowing line',()=>{box('#ff5fd0',-13,-40,26,80,6);box('#ffffff',-5,-40,10,80,4)}],['cloud','Cloud pads','They throw you up, so aim for them',()=>skins.cloud()],
   ['comet','Shooting stars','Move away from the arrow',()=>skins.comet({r:24,spin:.4})],['planet','Planets','They bend your path as you fly',()=>{x.scale(.8,.8);skins.planet({n:1})}]]
 const obsOf=o=>[o.crack&&'crack',o.bump,o.slide&&'slide',o.wind&&'wind',o.drift,o.rock,o.dark&&'dark',o.wave&&'wave',o.fade&&'fade',o.lift&&'lift',o.bolt,o.planet&&'planet'].filter(Boolean)
-const PERKS=[['boost','Boost star','Hold until it is full, then let go'],['freeze','Freeze star','Freezes the water, so you can bounce on it'],['gold','Golden star','Shoots you up and gives a heart'],
+const PERKS=[['boost','Boost star','Hold until it is full, then let go'],['freeze','Freeze star','Freezes the water, so you can bounce on it'],['gold','Golden star','Shoots you up through everything'],
   ['magnet','Magnet','Grabs stars from further away'],['double','Double stars','Every new star pays 2'],['feather','Feather','You fall more slowly'],['drain','Drain','Pushes the water down'],['treasure','Treasure','10 stars at once'],['focus','Bigger gold','A wider gold mark'],['clock','Slow time','Everything slows down'],['giant','Giant','Get big and smash through dangers'],['turbo','Turbo','You swing and fly much faster'],['spring','Trampoline','The water bounces you back up'],['touch','Golden touch','Every release is a Perfect'],['jackpot','Jackpot','5 to 30 stars, you never know'],['wish','Wish','Adds 3 to your Perfect streak'],['rocket','Rocket','Shoots you upwards'],['portal','Portal','Jumps you up the screen'],
   ['nitro','Nitro','Five Perfects in a row'],['comet','Comet mode','Three nitros without breaking the streak']]
 const flame=(big)=>{x.save();x.rotate(-TAU/4+.5);for(const[c,l,w]of big?[['#5f7bff',78,24],['#5fe3ff',58,19],['#ffffff',36,13]]:[['#ff5a3c',62,23],['#ffdf3d',46,18],['#fff6d0',28,13]]){x.fillStyle=c;x.beginPath();x.moveTo(12,-w);x.quadraticCurveTo(-l*.4,-w*.8,-l,0);x.quadraticCurveTo(-l*.4,w*.8,12,w);x.arc(12,0,w,TAU/4,-TAU/4,true);x.fill()}x.restore();x.save();x.translate(6,-10);x.scale(.62,.62);hero(pose(0,0),{wing:pickOf('wing'),hat:hats[0]});x.restore()}
@@ -1309,7 +1309,7 @@ const tick=d=>{
   if(count>0){count-=d;return}
   if(state==='ready'){const g=G.hook,a=TAU/4+.85*Math.sin(clock*2.2),v=-.85*2.2*Math.cos(clock*2.2)*110,p=G.p;p.x=g.x+Math.cos(a)*110;p.y=g.y+Math.sin(a)*110;p.vx=Math.sin(a)*v;p.vy=-Math.cos(a)*v;G.jelly(d)}
   if(stop>0){stop-=d;return}
-  {const c=G.cine;if(c&&state==='play'){c.t+=d;if(c.t<c.wind)slow=.03;else{if(!c.boom)G.blast();if(G.comet<=0&&c.t-(c.out||0)>.6)G.cine=null}}else if(c&&state!=='play')G.cine=null}
+  {const c=G.cine;if(c&&state==='play'){c.t+=d;if(c.t<c.wind)slow=c.big?.08:.3;else{if(!c.boom)G.blast();if(G.comet<=0&&c.t-(c.out||0)>.6)G.cine=null}}else if(c&&state!=='play')G.cine=null}
   slow=Math.min(1,slow+d*3)
   if(state==='play')G.step(d*slow*(G.on.clock>0?.68:1))
   if(state==='dead')playSong(d)
@@ -1325,7 +1325,7 @@ const mixer=()=>{if(!loop1)return;const t=ac.currentTime,live=state==='play'&&!p
 let lens=0
 const render=()=>{
   mixer()
-  const v=view(),r=Math.min(res,devicePixelRatio||1),bw=Math.round(v.w*r),bh=Math.round(v.h*r)
+  const v=view(),r=Math.min(res,devicePixelRatio||1,Math.max(.75,Math.sqrt(2.1e6/(v.w*v.h||1)))),bw=Math.round(v.w*r),bh=Math.round(v.h*r)
   if(cv.width!==bw||cv.height!==bh){cv.width=bw;cv.height=bh}
   x.setTransform(r,0,0,r,0,0);dusk+=((state==='ready'?0:1)-dusk)*.06;x.fillStyle=paintSky(x,G.turn<1?G.from:G.stage,v.h,dusk);x.fillRect(0,0,v.w,v.h)
   const s=calm?0:shake
@@ -1373,7 +1373,7 @@ const render=()=>{
 }
 let idle=0,Z=1,dockH=-1
 let then=0,left=0
-const loop=t=>{const d=Math.min(.05,(t-then)/1000);then=t;slowFor=d>.021&&!paused?slowFor+1:Math.max(0,slowFor-2);if(slowFor>80&&res>1){res-=.5;slowFor=0}if(!window.bot){left+=d;while(left>=STEP){tick(STEP);left-=STEP}}render();requestAnimationFrame(loop)}
+const loop=t=>{const d=Math.min(.05,(t-then)/1000);then=t;slowFor=d>.021&&!paused?slowFor+1:Math.max(0,slowFor-2);if(slowFor>30&&res>.75){res=res>1?res-.5:.75;slowFor=0}requestAnimationFrame(loop);try{if(!window.bot){left+=d;while(left>=STEP){tick(STEP);left-=STEP}}render()}catch(e){console.error(e);left=0;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1}}
 prep();fit();reset()
 addEventListener('resize',()=>{fit();if(state==='ready')reset()})
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();ac?.suspend()}else ac?.resume()})
