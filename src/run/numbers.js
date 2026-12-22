@@ -15,6 +15,7 @@ const WET = (g) =>
         (1 - g.lv('light') * 0.12) *
         (1 + g.lv('gold') * 0.12) *
         (1 + wilds(g) * 0.1) *
+        (1 + clamp((g.combo - 40) / 160, 0, 0.6)) *
         (1 + clamp(g.charge - 0.5, 0, 0.5) * (g.hook?.kind === 'boost' ? 0 : 0.4)) *
         Math.max(
           g.hunt * 0.8,

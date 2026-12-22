@@ -88,11 +88,13 @@ const onward = () => {
   } else finish()
 }
 
+const worth = (o) => (o.k === 'stars' ? -1 : o.q.rare - (o.rep ? 0.5 : 0))
+
 const finish = () => {
   if (roll.done) return
   roll.done = true
   if (roll.got.length > 1) {
-    roll.i = roll.got.reduce((b, o, i) => (o.q.rare > roll.got[b].q.rare ? i : b), 0)
+    roll.i = roll.got.reduce((b, o, i) => (worth(o) > worth(roll.got[b]) ? i : b), 0)
     roll.t = cue() + 0.6
     roll.boom = true
   }

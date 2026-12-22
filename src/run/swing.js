@@ -44,6 +44,7 @@ const swing = {
     this.cause = ''
     this.drowned = false
     this.loser = null
+    this.savedAt = 0
     this.wins = []
     this.shot = 0
     this.w = worlds[0]

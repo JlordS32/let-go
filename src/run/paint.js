@@ -371,7 +371,9 @@ Object.assign(swing, {
       x.lineTo(W - 10, y)
       x.stroke()
       x.setLineDash([])
+      x.globalAlpha = clamp((y - this.cam - 175) / 60, 0, 1)
       text('Best', 46, y - 20, 20, '#ffffff')
+      x.globalAlpha = 1
     }
     this.rival()
     const p = this.p,
@@ -680,7 +682,12 @@ Object.assign(swing, {
           x.scale(z, z)
           q.draw(q.t)
           x.restore()
-        } else text(q.s, q.x, q.y - q.t * 44, (q.big ? 32 : 22) * (k + 0.3 * Math.sin(k * Math.PI)), q.color)
+        } else {
+          const z = (q.big ? 32 : 22) * (k + 0.3 * Math.sin(k * Math.PI))
+          x.font = face(z)
+          const w = Math.min(285, x.measureText(q.s).width / 2 + 12)
+          text(q.s, clamp(q.x, w, W - w), q.y - q.t * 44, z, q.color)
+        }
       }
     x.globalAlpha = 1
     x.restore()

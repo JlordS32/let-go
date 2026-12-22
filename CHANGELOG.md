@@ -2,7 +2,14 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
-## Next
+## 0.24
+
+- The better your combo, the faster the water: from 40 up to 60% faster at 136 and above. Losing the combo slows it again. Players who miss often feel no change
+- Spikes come more often higher up
+- "Saved!" and its stars only come after grabbing a new star, so waiting on the water pays nothing
+- Chests hold looks far more often: 35% in wood, 60% in blue, 90% in purple, always in gold and Mythic. Star piles are smaller. The last page shows the best look first, not the stars
+- Rival faces and the Best label fade out before they reach the counters, long words stay on the screen, the first-run hint moves away when the ball is low, and the card choice hides what is behind it
+- The first-run hint says "Hold to grab a star" while flying
 
 - Letting go of the screen or the space bar on the menu could stop the menu until the game recovered. Found by the random-tapping test. Fixed
 - `npm run wild` taps at random for 40 seconds in three games, and plays several hours in one sitting while watching memory
