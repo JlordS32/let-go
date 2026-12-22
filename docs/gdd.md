@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.0, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.16.1, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.16.1 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -221,7 +221,7 @@ Bots only show that timing pays off. They can’t show that it’s fun.
 
 **Slime ball:** the ball is soft. It stretches with speed, pulls to a point towards the rope, wobbles after grabs, releases and bounces, and drips when it lets go. Its eyes lag slightly behind.
 
-**Sound:** a 31-second loop of soft plucked strings at 92 bpm plays throughout, and opens up as the flow grows. Each new star plays the next note of a melody on top, on a soft mallet. A Perfect answers with a full chord, a bell and a short run upwards that lands on the beat, and both get longer and brighter with the streak. Every note is kept in the music’s key, C major. Early and late releases have different sounds. The loop was made with ElevenLabs, and all other sounds are generated in code.
+**Sound:** a 31-second loop of soft plucked strings at 92 bpm plays throughout, and opens up as the flow grows. Each new star plays the next note of a melody on top. Early and late releases have different sounds. The loop was made with ElevenLabs, and all other sounds are generated in code.
 
 ### Payoffs
 
@@ -357,7 +357,7 @@ Nearly every run pays out, even a bad one. Stars can’t be bought with real mon
 
 There are two capsule machines: one gives balls (34), the other gives trails, auras, outlines and extras (46). The shop is a dark hall with turning light beams. The machine is gold-trimmed with blinking bulbs, a lit sign and the real prizes inside, and Legendary prizes float beside it.
 
-**The pull:** the crank spins, the capsules whirl and the machine shakes for 2.7 seconds while the light climbs through the rarity colours. The capsule then drops in, cracks open with light and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a choir. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
+**The pull:** the crank spins, the capsules whirl and the machine shakes for 2.7 seconds while the light climbs through the rarity colours. The capsule then drops in, cracks open with light and bursts into a card. Rarer means longer: 0.6 seconds for Common up to 3.1 for Legendary, which starts out looking Rare, upgrades twice, then goes black and silent before gold lightning, falling stars and a held chord. A tap skips ahead. Each keeps its own count towards a guaranteed Epic or Legendary. A pull opens on a large card in the rarity’s colour with the look, its name, its type and a New tag, and it can be worn from there. The odds are printed on both machines.
 
 | Rarity | Chance | Repeat pays back |
 | --- | --- | --- |
@@ -383,6 +383,8 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.16.1:** the sound effects from before 0.15 are back.
 
 **0.16:** an island on the home screen, with living balls, a keepsake per biome, decorations to buy and place, and a flower for every run.
 

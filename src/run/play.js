@@ -84,11 +84,10 @@ Object.assign(swing, {
       const f = this.light(g)
       this.got++
       this.orb(g.x, g.y, g.kind === 'plain' ? 3 : 7, g.color)
-      const pan = (g.x - 300) / 420
-      strike('mallet', inKey(f), 0.5, 0, 0.35, pan)
-      strike('bell', inKey(f * 2), 0.09 + this.lvl * 0.02, 0, 0.6, pan)
-      if (this.chain > 2) strike('mallet', inKey(f * 1.5), 0.17, onGrid(), 0.5, -pan)
-      if (this.chain > 5) strike('mallet', inKey(f / 2), 0.3, 0, 0.3)
+      tone(f, f, 0.55, 'triangle', 0.24)
+      tone(f * 2, f * 2, 0.35, 'sine', 0.06)
+      if (this.chain > 2) tone(f * 1.5, f * 1.5, 0.5, 'sine', 0.08, 0.05)
+      if (this.chain > 5) tone(f / 2, f / 2, 0.6, 'triangle', 0.14)
     } else tone(196, 190, 0.2, 'triangle', 0.1)
     buzz(12)
   },
@@ -178,36 +177,24 @@ Object.assign(swing, {
       buzz(25)
       tone(120, 48, 0.3, 'sine', 0.45)
       {
-        const n = Math.min(9, this.run),
-          pan = (p.x - 300) / 420
-        for (const [k, v] of [
-          [0, 0.4],
-          [2, 0.3],
-          [4, 0.24],
-        ])
-          strike('mallet', step5(n + k), v, 0, 0.4, pan)
-        strike('bell', step5(n + 5), 0.2, 0, 0.7, pan)
-        strike('boom', 1.7, 0.34, 0, 0.1)
-        run5(n + 5, 2 + this.lvl, 0.1 + this.lvl * 0.012)
-        if (this.lvl > 1) strike('choir', step5(this.lvl > 3 ? 5 : 3), 0.08 + this.lvl * 0.015, 0, 0.6)
+        const up = note(Math.min(14, this.run)) * 2
+        ;[1, 1.26, 1.5].forEach((k, i) => tone(up * k, up * k, 0.35, 'triangle', 0.08, i * 0.03))
       }
       whoosh(500, 2200, 0.32, 0.22)
     } else if (mark === 1) {
       if (fair) this.tide += 14
       this.squashV = 7
-      strike('mallet', step5(6), 0.32, 0, 0.35)
-      strike('mallet', step5(8), 0.22, onGrid(), 0.45)
+      tone(784, 784, 0.25, 'triangle', 0.1)
       tone(110, 55, 0.2, 'sine', 0.25)
       whoosh(600, 1700, 0.22, 0.14)
       buzz(12)
     } else if (mark === 2) {
-      strike('mallet', step5(5), 0.24, 0, 0.3)
+      tone(587, 587, 0.16, 'triangle', 0.07)
       whoosh(700, 1200, 0.14, 0.08)
     } else if (mark === 3) {
       const late = this.hit.off > 0
       this.chain = Math.floor(this.chain / 2)
-      strike('mallet', late ? 98 : 131, 0.3, 0, 0.15)
-      tone(late ? 230 : 330, late ? 120 : 250, 0.18, 'triangle', 0.07)
+      tone(late ? 230 : 330, late ? 120 : 250, 0.22, 'triangle', 0.14)
       buzz(late ? [30] : [12, 30, 12])
     } else whoosh(700, 1200, 0.14, 0.08)
     if (boost) {

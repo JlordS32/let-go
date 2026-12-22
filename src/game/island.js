@@ -85,7 +85,7 @@ const cheerUp = (b) => {
   b.hop = 0
   b.wait = 1.6
   const n = Math.floor(Math.random() * 5)
-  for (const k of [0, 2, 4]) strike('mallet', step5(5 + n + k), 0.26, k * 0.045, 0.4)
+  for (const k of [0, 2, 4]) chime(step5(5 + n + k), 0.26, k * 0.045)
   buzz(12)
 }
 
@@ -249,7 +249,7 @@ const isleShore = (d) => {
   if (isleHome.back < 2) {
     const was = isleHome.back
     isleHome.back += d
-    if (was < 0 && isleHome.back >= 0) run5(4, 4, 0.12, 'mallet')
+    if (was < 0 && isleHome.back >= 0) run5(4, 4, 0.12)
   }
   roamers(d)
   const e = isleHome.sink ** 2,
@@ -273,7 +273,7 @@ const isleShore = (d) => {
 }
 
 const landed = () => {
-  strike('boom', 1.3, 0.5, 0, 0.3)
+  thud(1.3, 0.5)
   run5(5, 6, 0.18)
   buzz([30, 20, 50])
 }

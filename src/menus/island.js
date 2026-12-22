@@ -139,7 +139,7 @@ Object.assign(views, {
         if (!dragging) return
         dragging = false
         save()
-        strike('mallet', step5(4), 0.3, 0, 0.3)
+        chime(step5(4), 0.3)
         buzz(8)
       })
     const list = plot === 'own' ? decor : keepsakes,
@@ -195,7 +195,7 @@ Object.assign(views, {
           I.put.push({ k: q.id, u: +rnd(-0.35, 0.35).toFixed(3), v: +rnd(0.1, 0.5).toFixed(3) })
           const n = I.put.length - 1
           save()
-          strike('boom', 1.6, 0.4, 0, 0.2)
+          thud(1.6, 0.4)
           run5(5, 5, 0.16)
           buzz([20, 20, 40])
           show('isle')

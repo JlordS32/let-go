@@ -28,7 +28,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Menu pages | `menus/`, one file for each page |
 | Ball, stars, scenery, logo, shared shapes | `draw/` |
 | Music, whooshes and simple tones | `core/sound.js` |
-| Mallet, bell, choir and boom sounds, and notes that fit the music | `core/synth.js` |
+| Chimes, chords and thuds for the shop and island | `core/synth.js` |
 | Outlines | `content/outlines.js` |
 | Glowing premium balls | `content/premium.js` |
 | Keepsakes and decorations | `content/island.js` |

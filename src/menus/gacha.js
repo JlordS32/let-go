@@ -609,24 +609,23 @@ const gacha = (cw, ch, low) => {
 
 const jump = (n) => {
   const c = RARE[n].c
-  strike('boom', 1.1 + n * 0.12, 0.6, 0, 0.3)
-  for (const k of [0, 2, 4]) strike('bell', step5(n * 2 + k + 3), 0.2, 0, 0.7)
+  thud(1.1 + n * 0.12, 0.6)
+  for (const k of [0, 2, 4]) chime(step5(n * 2 + k + 3), 0.2)
   whoosh(300, 4200, 0.4, 0.22)
   buzz([30, 20, 40 + n * 20])
   return c
 }
 
 const fanfare = (r) => {
-  strike('boom', [1.7, 1.4, 1, 0.8][r], [0.4, 0.55, 0.85, 1][r], 0, 0.35)
-  for (const k of [0, 2, 4]) strike('mallet', step5(k + r), 0.4, 0, 0.5)
-  run5(3 + r, 4 + r * 3, 0.17 + r * 0.02, 'bell', r > 2 ? 0.75 : 0.5)
+  thud([1.7, 1.4, 1, 0.8][r], [0.4, 0.55, 0.85, 1][r])
+  for (const k of [0, 2, 4]) chime(step5(k + r), 0.4)
+  run5(3 + r, 4 + r * 3, 0.17 + r * 0.02, r > 2 ? 0.75 : 0.5)
   if (r > 0) whoosh(400, 6000, 0.5 + r * 0.2, 0.2 + r * 0.05)
-  if (r > 1) for (const k of [0, 3, 5, 7]) strike('choir', step5(k), 0.13 + r * 0.03, 0.02, 0.7, (k - 3) / 6)
+  if (r > 1) for (const k of [0, 3, 5, 7]) chord(step5(k), 0.13 + r * 0.03, 0.02)
   if (r > 2) {
-    strike('boom', 0.6, 0.8, 0.12, 0.5)
-    for (const k of [0, 3, 5, 8]) strike('choir', step5(k + 2), 0.16, 0.95, 0.8, (3 - k) / 6)
-    for (let i = 0; i < 16; i++)
-      strike('bell', step5(8 + ((i * 7) % 8)), 0.07, 0.6 + i * 0.11, 0.7, Math.sin(i * 2) * 0.7)
+    thud(0.6, 0.8, 0.12)
+    for (const k of [0, 3, 5, 8]) chord(step5(k + 2), 0.16, 0.95)
+    for (let i = 0; i < 16; i++) chime(step5(8 + ((i * 7) % 8)), 0.07, 0.6 + i * 0.11)
   }
   buzz([[25], [20, 25, 50], [30, 30, 40, 30, 120], [60, 30, 60, 30, 80, 30, 260]][r])
 }
@@ -641,8 +640,8 @@ const rolling = (d) => {
       const k = clamp(s.t / LEAD, 0, 1)
       s.knock += lerp(0.26, 0.065, k)
       s.beat = (s.beat || 0) + 1
-      strike('mallet', step5(Math.floor(k * 9)) / 2, 0.16 + k * 0.22, 0, 0.25, s.beat % 2 ? 0.4 : -0.4)
-      if (s.beat % 2) strike('boom', 1.5 + k * 0.8, 0.14 + k * 0.3, 0, 0.1)
+      chime(step5(Math.floor(k * 9)) / 2, 0.16 + k * 0.22)
+      if (s.beat % 2) thud(1.5 + k * 0.8, 0.14 + k * 0.3)
       buzz(5 + k * 12)
     }
     const n = tease(s)
@@ -655,7 +654,7 @@ const rolling = (d) => {
       s.t = 0
       s.seen = 0
       s.knock = 0
-      strike('boom', 0.9, 0.8, 0, 0.4)
+      thud(0.9, 0.8)
       whoosh(5000, 200, 0.5, 0.35)
     }
     return
@@ -672,13 +671,13 @@ const rolling = (d) => {
     if (s.t > (s.knock || 0) && !quiet) {
       const j = s.t / T
       s.knock = s.t + lerp(0.2, 0.06, j)
-      strike('mallet', step5(Math.floor(j * 6) + n), 0.13 + j * 0.14, 0, 0.3)
-      if (r > 1) strike('boom', 1.8, 0.1 + j * 0.25, 0, 0.1)
+      chime(step5(Math.floor(j * 6) + n), 0.13 + j * 0.14)
+      if (r > 1) thud(1.8, 0.1 + j * 0.25)
       buzz(4 + j * 10)
     }
     if (quiet && !s.hush) {
       s.hush = 1
-      strike('bell', step5(14), 0.16, 0, 1)
+      chime(step5(14), 0.16)
     }
   }
   if (s.t >= T && !s.boom) {

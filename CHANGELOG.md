@@ -2,6 +2,10 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.16.1
+
+- The sound effects from before 0.15 are back, because Jaylou prefers them. The shop and island use the same simple notes
+
 ## 0.16
 
 - Your island, on the home screen: the balls you own hop about, sleep and cheer when tapped
