@@ -26,7 +26,7 @@ const show = (k) => {
         ? 'dark pick'
         : ''
   if (full) {
-    $('purse').innerHTML = COIN + mem.bank
+    $('purse').innerHTML = COIN + (mem.bank - pending())
     $('purse').disabled = k === 'shop'
   }
   $('head').textContent = {

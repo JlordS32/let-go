@@ -2,6 +2,16 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.21
+
+- Mythic, a new rarity above Legendary: 0.1% in either machine, with no guarantee. Three sets, inspired by gods and the cosmos: Helios, Nyx and the World serpent. One pull gives the ball and the trail together, after a scene where stars draw its sign in the sky
+- Five more sets: Knight, Pirate and Dino in the shop, Candy and Rocketeer among the weekly sets
+- Chests have a rarity too, with the same odds as pulls: wood, blue steel, purple crystal, winged gold and the Mythic chest. Better chests hold more stars and better looks, and a Mythic chest always holds a Mythic set. Weekly chests are Rare or better
+- Opening chests no longer gives away the stars before the lid opens
+- Losing a heart throws the ball higher, pushes the water further back and gives 2.2 calm seconds, so hearts are not lost in a row
+- The first three swings slow right down at the gold, so letting go is easier to learn. Bouncing off the water in the first seconds no longer adds to the score
+- Glass heart is not offered on the last heart
+
 ## 0.20
 
 - Five new sets. Arcade, Deep sea and Phantom are won in the shop, ball and trail separately. Frost and Spirit fox join the weekly sets

@@ -74,6 +74,9 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 - **Water and later places.** "it's catching up too fast in latest level and also it's annoying with wider swings", "It's hard to get past the honey hive". Only the hunting wave ends a run at once, other touches cost a heart
 - **Sets.** "give more set skins also i can't really tell if smething is a set or not"
 - **Sounds.** "a customisable sfx that too". Marimba stays the default
+- **Mythic.** "an extremely rare tier this one needs to be mega ultra look good", "3 new sets for this rarity", "take inspiration from the gods and cosmic", "0.1% to pull them"
+- **More sets.** "5 more sets"
+- **Chests.** "make chest look different based on the rarity"
 - **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
 
 ## Tried and dropped

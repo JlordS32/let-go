@@ -186,7 +186,7 @@ const thumb = (k, q) => {
       speaker(q)
     } else {
       x.translate(60, k === 'hat' ? 74 : 62)
-      const z = k === 'aura' ? 1.12 : 1.5
+      const z = q.rare === 4 ? 1.02 : k === 'aura' ? 1.12 : 1.5
       x.scale(z, z)
       doll(
         {

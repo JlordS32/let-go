@@ -33,8 +33,7 @@ Object.assign(swing, {
     this.half = this.stage
     if (chestAhead(this.stage)) {
       mem.half.push(this.stage)
-      this.chests++
-      this.chestPop = 1
+      this.crate()
       this.say('Halfway: a chest!', true, '#ffdf3d')
     } else {
       this.paid += 10

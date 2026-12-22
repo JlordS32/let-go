@@ -237,12 +237,14 @@ INDEX.suit = {
       i: 0,
       name: q.name + ' set',
       tip: 'Own rope, sparks and comet',
-      hint: q.won
-        ? q.name + ' set: win its ball and trail in the shop'
-        : q.starter
-          ? q.name + ' set: in the starter pack'
-          : q.name + ' set: some weeks in the shop',
-      pay: q.won ? 150 : 50,
+      hint: q.mythic
+        ? 'A Mythic set. One pull in 1,000 finds one'
+        : q.won
+          ? q.name + ' set: win its ball and trail in the shop'
+          : q.starter
+            ? q.name + ' set: in the starter pack'
+            : q.name + ' set: some weeks in the shop',
+      pay: q.mythic ? 1000 : q.won ? 150 : 50,
       sky: q.sky[1],
       draw: () => hero(pose(0, 0), { wing: q.ball, hat: hats[0] }),
     }))),

@@ -59,7 +59,7 @@ Object.assign(swing, {
       x.save()
       x.translate(548, 200)
       x.scale(k * 0.33, k * 0.33)
-      coffer(0, 0)
+      crate(0, 0, Math.max(...this.boxes))
       x.restore()
       if (this.chests > 1) left(this.chests, 520, 201, 27, '#ffffff', 'right')
     }
@@ -131,7 +131,7 @@ Object.assign(swing, {
         x.save()
         x.translate(u, Y + 5)
         x.scale(0.26, 0.26)
-        coffer(0, 0)
+        crate(0, 0, 0)
         x.restore()
       } else disc(u, Y, 4, '#ffdf3d')
     }

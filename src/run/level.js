@@ -153,8 +153,7 @@ Object.assign(swing, {
     this.torn = { y: -this.w.at * 10, t: 0 }
     const first = (mem.far || 0) < st
     this.paid += 10
-    this.chests++
-    this.chestPop = 1
+    this.crate()
     this.due = 1.2
     this.ask()
     for (const k of obsOf(this.w.ob)) meet('d:' + k)

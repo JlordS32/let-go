@@ -58,6 +58,7 @@ const swing = {
     this.loots = 0
     this.nextLoot = rnd(9, 14)
     this.chests = 0
+    this.boxes = []
     this.chestPop = 0
     this.build = {}
     this.due = 0
@@ -202,6 +203,11 @@ const swing = {
   show(draw, rate = 1, ride) {
     this.words = this.words.filter((q) => !q.draw)
     this.words.push({ x: clamp(this.p.x, 110, 490), y: this.p.y - 76, draw, rate, ride, t: 0 })
+  },
+  crate(least) {
+    this.chests++
+    this.boxes.push(rollBox(least))
+    this.chestPop = 1
   },
   say(s, big, color = '#ffffff') {
     const up = this.words.filter((q) => q.t < 0.2).length * 36

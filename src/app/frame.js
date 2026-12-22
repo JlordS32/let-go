@@ -369,7 +369,7 @@ const scene = () => {
         x.save()
         x.translate(X(mid), py + 6)
         x.scale(0.34, 0.34)
-        coffer(0, 0)
+        crate(0, 0, 0)
         x.restore()
       }
       if (was > A && was < B && was !== G.score) {
@@ -419,7 +419,7 @@ const render = () => {
     const cw = c.clientWidth,
       ch = c.clientHeight,
       q = Math.min(res, devicePixelRatio || 1, Math.sqrt(1.6e6 / (cw * ch || 1))),
-      dock = c.closest('#inner').querySelector('.dock'),
+      dock = c.closest('#inner')?.querySelector('.dock'),
       th = dock ? dock.offsetHeight : 0,
       vh = ch - th
     if (th !== dockH) {

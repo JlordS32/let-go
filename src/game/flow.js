@@ -54,7 +54,8 @@ const die = () => {
   haul.need = price()
   if (fresh && !twist) keep(G)
   save()
-  mem.chests += G.chests - (more?.chests || 0)
+  boxes().push(...G.boxes.slice(more?.chests || 0))
+  mem.chests = mem.boxes.length
   save()
   news = [
     ...G.prizes,
@@ -106,7 +107,11 @@ let shown = []
 const offer = () => {
   const free = (w) =>
       Object.keys(BUILD).filter(
-        (k) => !BUILD[k].wild === !w && G.lv(k) < (w ? 1 : 3) && (BUILD[k].from || 0) <= (mem.far || 0),
+        (k) =>
+          (k !== 'glass' || G.safe > 1) &&
+          !BUILD[k].wild === !w &&
+          G.lv(k) < (w ? 1 : 3) &&
+          (BUILD[k].from || 0) <= (mem.far || 0),
       ),
     l = free(),
     wild = wilds(G) < 4 ? free(1) : [],

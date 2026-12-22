@@ -17,7 +17,7 @@ const takeGift = () => {
   mem.gift.last = span()
   mem.gift.n++
   mem.bank += q.stars || 0
-  mem.chests += q.chests || 0
+  addBoxes(q.chests || 0)
   save()
   return q
 }

@@ -78,6 +78,12 @@ window.lab = {
   kinds,
   buildSide,
   hide,
+  reveal,
+  unbox,
+  crate,
+  boxes,
+  rollBox,
+  RARE,
   show,
   get roll() {
     return roll

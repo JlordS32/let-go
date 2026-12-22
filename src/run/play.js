@@ -509,7 +509,8 @@ Object.assign(swing, {
       const riding = this.ride(g, d)
       if (this.lv('slow') && this.plan && Math.abs(this.plan.t - this.time) < 0.12)
         slow = Math.min(slow, 0.55)
-      if (this.learning() && this.plan && Math.abs(this.plan.t - this.time) < 0.1) slow = Math.min(slow, 0.45)
+      if (this.learning() && this.plan && Math.abs(this.plan.t - this.time) < 0.1)
+        slow = Math.min(slow, this.lit.length < 3 ? 0.1 : 0.45)
       if (this.plan && this.time >= this.plan.t && !this.plan.rung) this.plan.rung = 1
       if (this.plan && this.time > this.plan.t + 0.16 + Math.max(0, mem.set.lag / 1000)) {
         this.lastT = this.plan.t
@@ -700,7 +701,7 @@ Object.assign(swing, {
       this.glide = 0.5
       this.tide += 60
       this.squashV = -14
-      this.say('Hold near a star', true, '#ffffff')
+      this.thrown = true
       burst(p.x, this.sea, 16, '#ffffff', 420, 8)
       tone(260, 620, 0.24, 'sine', 0.2)
       buzz(15)
@@ -723,11 +724,11 @@ Object.assign(swing, {
       this.charge = 0
       p.y = this.sea - 6
       this.thrown = true
-      this.rest = Math.max(this.rest, 1.2)
-      p.vy = -this.speed() * 1.7
+      this.rest = Math.max(this.rest, 2.2)
+      p.vy = -this.speed() * 1.95
       p.vx = (300 - p.x) * 0.7
-      this.glide = 0.55
-      this.tide += 130
+      this.glide = 0.7
+      this.tide += 260
       this.rescue()
       slow = calm ? 0.7 : 0.45
       this.hurt(1)

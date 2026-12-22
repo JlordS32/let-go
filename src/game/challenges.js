@@ -36,7 +36,9 @@ const settle = () => {
       mem.done++
     })
     if (!was && m.list.every((q) => q.done)) {
-      chests += w === 'day' ? 1 : 3
+      const n = w === 'day' ? 1 : 3
+      chests += n
+      addBoxes(n, w === 'day' ? 0 : 1)
       if (w === 'day' && !m.lap) mem.week.full++
     }
   }
@@ -48,6 +50,5 @@ const settle = () => {
     q.best = Math.max(q.best, q.n)
     mem.stat.days++
   }
-  mem.chests += chests
   return { won, did, chests }
 }

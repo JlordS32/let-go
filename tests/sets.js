@@ -74,6 +74,43 @@ const main = async () => {
       return { 'the first splashes cost nothing': kept, 'later ones cost a heart': g.safe === 2 }
     }),
   )
+  say(
+    await tab.evaluate(() => {
+      const r = {}
+      const m = lab.mem
+      const gods = lab.sets.filter((q) => q.mythic)
+      r['there are three Mythic sets'] = gods.length === 3 && gods.every((q) => q.ball.rare === 4)
+      r['the odds add up to 100'] = Math.abs(lab.RARE.reduce((a, q) => a + q.odds, 0) - 100) < 1e-9
+      const real = Math.random
+      let given = 0
+      for (let i = 0; i < 1000; i++) {
+        let first = true
+        Math.random = () => {
+          if (!first) return real()
+          first = false
+          return i / 1000
+        }
+        m.pity = { e: 0, l: 0 }
+        if (lab.draw1('ball').q.rare === 4) given++
+      }
+      Math.random = real
+      r['one pull in 1,000 is Mythic'] = given === 1
+      m.own = []
+      const o = lab.draw1('style', 4)
+      const god = lab.sets.find((q) => q.id === o.q.set)
+      r['a Mythic pull gives the ball and the trail'] = lab.open(god.ball) && lab.open(god.trail)
+      m.boxes = []
+      m.chests = 6
+      r['old chests get a rarity'] = lab.boxes().length === 6 && m.boxes.every((q) => q >= 0 && q < 5)
+      m.chests = 2
+      m.boxes = [4, 0]
+      lab.unbox()
+      const got = lab.roll.got
+      r['a Mythic chest always holds a Mythic set'] = got.some((q) => q.tier === 4 && q.q.rare === 4)
+      r['the best chest opens last'] = got.at(-1).tier === 4 && m.chests === 0
+      return r
+    }),
+  )
   if (errors.length) {
     failed++
     console.log('FAIL page errors', errors)

@@ -2,7 +2,7 @@ Object.assign(views, {
   moth(box) {
     const items = () => closet[tab][1],
       rows = innerHeight / Z > 820 ? 3 : 2,
-      won = (q) => q.need[0] === 'egg' || q.need[0] === 'pull',
+      won = (q) => q.need[0] === 'egg' || q.need[0] === 'pull' || q.need[0] === 'with',
       l0 = items(),
       by = (a, b) => a.rare - b.rare,
       list = [
@@ -122,6 +122,7 @@ Object.assign(views, {
         const b = make('button', null, open(q) ? '' : won(q) || tab === 'voice' ? 'sale lock' : 'shut lock')
         b.style.setProperty('--r', RARE[q.rare].c)
         b.setAttribute('aria-label', q.name + ', ' + RARE[q.rare].name + (open(q) ? '' : ', locked'))
+        if (q.rare === 4) b.classList.add('myth')
         b.append(thumb(tab, q))
         if (q.set) b.append(make('em', 'Set'))
         return b
