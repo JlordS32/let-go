@@ -75,6 +75,7 @@ const press = (p, touch) => {
 
 const start = () => {
   wake()
+  findNotch()
   boot = false
   document.body.classList.remove('boot')
   const p = G.p,

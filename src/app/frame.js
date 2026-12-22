@@ -201,7 +201,7 @@ const render = () => {
   if (state === 'ready') {
     const y = H * 0.13,
       o = boot ? clock : 9
-    logo(x, 290, y + 78 + (H < 1180 ? 26 : 0), 0.92, o, { wing: pickOf('wing'), hat: pickOf('hat') })
+    logo(x, 290, y + (H < 1180 ? 118 : 104), 0.92, o, { wing: pickOf('wing'), hat: pickOf('hat') })
     x.globalAlpha = clamp((o - 0.7) * 3, 0, 1)
     x.save()
     x.translate(48, 56)
@@ -212,7 +212,7 @@ const render = () => {
     x.font = face(30, 700)
     x.fillStyle = '#ffffff'
     x.fillText(mem.bank, 80, 58)
-    if (best()) text('Best ' + best(), 300, y + 140, 30, '#ffffff')
+    if (best()) text('Best ' + best(), 300, y + (H < 1180 ? 152 : 166), 30, '#ffffff')
     x.globalAlpha = 1
   }
   if (state === 'play' && mem.stat.runs < 3 && G.lit.length < 5 && G.comet <= 0) {

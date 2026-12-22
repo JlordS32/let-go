@@ -10,6 +10,9 @@
   src: url(fredoka-700.woff2) format('woff2');
   font-display: block;
 }
+:root {
+  --notch: env(safe-area-inset-top, 0px);
+}
 * {
   box-sizing: border-box;
 }
@@ -137,7 +140,7 @@ button:focus-visible {
 }
 .corner {
   position: fixed;
-  top: calc(14px + env(safe-area-inset-top));
+  top: 14px;
   right: calc((100vw - var(--w)) / 2 + 14px);
   width: 48px;
   min-height: 48px;

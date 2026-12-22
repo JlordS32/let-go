@@ -2,6 +2,11 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.14.1
+
+- Settings and pause sit in the top right corner on phones with a camera cutout, level with the score
+- The bar to the next biome moves below the cutout, and the gear no longer covers the logo
+
 ## 0.14
 
 - Two shop machines (balls, and trails, auras and extras) with a large result card

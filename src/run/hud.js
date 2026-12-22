@@ -120,7 +120,7 @@ Object.assign(swing, {
       f = n ? clamp((this.score - a) / (n.at - a), 0, 1) : 1,
       X = 258,
       wide = 214,
-      Y = 44
+      Y = Math.max(44, notch + 26)
     box('#1c206048', X, Y - 9, wide, 18, 9)
     if (f > 0) box('#ffffff', X + 3, Y - 6, Math.max(12, (wide - 6) * f), 12, 6)
     if (n) {

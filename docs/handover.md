@@ -4,8 +4,8 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.14**. It has 21 biomes, a shop, challenges, builds and an Android app.
-- Jaylou has not given a verdict on 0.14 yet.
+- The game is at **0.14.1**. It has 21 biomes, a shop, challenges, builds and an Android app.
+- Jaylou has 0.14 running on their Android phone, with a best of 8,874. They reported that settings and pause sat too low, which 0.14.1 fixes. They have not given a verdict on the rest yet.
 - The source was one long file until now. It is split into the files in `src/`, and was checked against the old one: the same bot runs, menus and pictures came out identical.
 - Automatic checks pass, and the bots reach about 11,200 (sharp), 4,300 (good) and 1,300 (new).
 
@@ -14,7 +14,7 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 1. **Freezing.** Jaylou wrote "game is freezing and acting up right now" about 0.13. It could not be reproduced. The likely causes were fixed in 0.13.1. Ask whether 0.14 still freezes, and on which device.
 2. **Feedback on 0.14:** the new shop, challenges, builds and how hard the water feels.
 3. **Something players invest in.** Jaylou asked for ideas. An island home for the balls was proposed, and Jaylou has not answered.
-4. **Real phone test.** Speed, sound and vibration have only been checked in a desktop browser.
+4. **Real phone test.** Agents have only checked speed, sound and vibration in a desktop browser. Ask Jaylou how they are on the phone.
 
 ## Links
 

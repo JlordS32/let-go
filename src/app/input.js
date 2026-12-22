@@ -69,9 +69,14 @@ const at = (e) => {
 const fit = () => {
   H = clamp((W * stage.clientHeight) / (stage.clientWidth || 1), 800, 1400)
   document.documentElement.style.setProperty('--w', view().k * W + 'px')
+  findNotch()
   Z = clamp(Math.min((view().k * W) / 430, stage.clientHeight / 900), 1, 1.8)
   document.documentElement.style.setProperty('--z', Z)
   document.body.classList.toggle('roomy', (stage.clientWidth - view().k * W) / 2 > 276 * Z)
+}
+
+const findNotch = () => {
+  notch = (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--notch')) || 0) / view().k
 }
 
 const view = () => {
