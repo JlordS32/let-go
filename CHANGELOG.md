@@ -2,6 +2,16 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.20
+
+- Five new sets. Arcade, Deep sea and Phantom are won in the shop, ball and trail separately. Frost and Spirit fox join the weekly sets
+- Everything in a set carries a yellow Set label. Your ball names the set, counts its pieces and has a "Wear the full set" button, and the Index has a Sets page with a reward for each finished set
+- A set's rope, sparks, sounds and comet work when its ball and trail are worn together
+- Swing sounds you can choose, on a new Sounds page: Marimba (the sound so far) and Music box from the start, and Guitar, Steel drum, Choir, Bubbles, Arcade beeps, Glass, Duck and Cat choir to earn or win
+- Falling in the water costs nothing for the first six stars or 30 seconds of the first two runs
+- Chests give looks a little less often, and weekly challenges ask for more
+- Places not reached yet show dimmed on the menu background page
+
 ## 0.19.2
 
 - Fairer water: it speeds up about half as fast with height, a wide or long swing gets up to a second and a half more before the water hunts, and winding up no longer makes it rush as much

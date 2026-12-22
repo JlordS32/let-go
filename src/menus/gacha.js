@@ -65,15 +65,17 @@ const actor = (o) => {
 }
 
 const model = (k, q) =>
-  doll(
-    {
-      wing: k === 'wing' ? q : wings[0],
-      aura: k === 'aura' ? q : null,
-      hat: k === 'hat' ? q : hats[0],
-      rim: k === 'rim' ? q : null,
-    },
-    { lx: 0, ly: 0 },
-  )
+  k === 'voice'
+    ? speaker(q)
+    : doll(
+        {
+          wing: k === 'wing' ? q : wings[0],
+          aura: k === 'aura' ? q : null,
+          hat: k === 'hat' ? q : hats[0],
+          rim: k === 'rim' ? q : null,
+        },
+        { lx: 0, ly: 0 },
+      )
 
 const orbs = {}
 
@@ -411,7 +413,15 @@ const party = (o, u, cw, ch, f) => {
 const prize = (o, u) => {
   const r = RARE[o.q.rare],
     isNew = o.k !== 'stars' && !o.rep,
-    kind = { wing: 'Ball', trail: 'Trail', aura: 'Aura', rim: 'Outline', hat: 'Extra', stars: 'Stars' }[o.k],
+    kind = {
+      wing: 'Ball',
+      trail: 'Trail',
+      aura: 'Aura',
+      rim: 'Outline',
+      hat: 'Extra',
+      voice: 'Sound',
+      stars: 'Stars',
+    }[o.k],
     wide = 320,
     fancy = o.q.rare > 1
   if (fancy) {
@@ -462,7 +472,14 @@ const prize = (o, u) => {
   text(o.q.name, 0, 100, size, '#ffffff')
   if (o.k === 'stars') text('Added to your stars', 0, 150, 23, '#ffffff')
   else if (o.rep) text(kind + ' you own, +' + o.back + ' stars', 0, 150, 22, '#ffffff')
-  else text(kind, 0, 150, 25, '#ffffff')
+  else
+    text(
+      o.q.set ? kind + ' of the ' + setOf(o.q.set).name + ' set' : kind,
+      0,
+      150,
+      o.q.set ? 21 : 25,
+      '#ffffff',
+    )
   if (isNew) {
     x.save()
     x.translate(128, -190)

@@ -6,13 +6,13 @@ const setOf = (id) => sets.find((q) => q.id === id)
 
 const setOn = () => {
   const w = pickOf('wing')
-  return w.need[0] === 'set' ? setOf(w.need[1]) : null
+  return w.set && w.set === pickOf('trail').set ? setOf(w.set) : null
 }
 
 const starter = sets.find((q) => q.starter)
 
 const weekly = () => {
-  const l = sets.filter((q) => !q.starter)
+  const l = sets.filter((q) => !q.starter && !q.won)
   return l[Math.floor((span() + 3) / 7) % l.length]
 }
 

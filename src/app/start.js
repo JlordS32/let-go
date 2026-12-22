@@ -59,6 +59,15 @@ window.lab = {
   INDEX,
   auras,
   trails,
+  voices,
+  setOf,
+  pair,
+  sets,
+  kit,
+  tuneUp,
+  VOICES,
+  setOn,
+  listen,
   RARE,
   draw1,
   open,
@@ -68,13 +77,13 @@ window.lab = {
   deal,
   kinds,
   buildSide,
+  hide,
   show,
   get roll() {
     return roll
   },
   worlds,
   isle,
-  sets,
   owns,
   paidFor,
   tryOn,
@@ -141,5 +150,7 @@ window.lab = {
 }
 
 stock().mix.forEach((o) => chore(() => capsule(o.q.rare, 0, o)))
+
+tuneUp(pickOf('voice'))
 
 requestAnimationFrame(loop)

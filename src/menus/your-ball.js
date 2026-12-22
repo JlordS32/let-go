@@ -24,13 +24,19 @@ Object.assign(views, {
       c = make('canvas'),
       tag = make('div'),
       pill = make('i'),
+      badge = make('i', null, 'suit'),
       name = make('b'),
       sub = make('span'),
       tray = make('div', null, 'tray'),
       go = act(
         '',
         () => {
-          if (now.need[0] === 'set') {
+          if (open(now)) {
+            dressIn(setOf(now.set))
+            stand.hop = 0
+            climb5(5, 5, 0.18)
+            tell()
+          } else if (now.need[0] === 'set') {
             rack = setOf(now.need[1]).starter ? 'starter' : 'week'
             show('sets')
           } else show('shop')
@@ -40,28 +46,46 @@ Object.assign(views, {
     scene.id = 'scene'
     c.id = 'show'
     tag.id = 'tag'
-    tag.append(pill, name, sub)
+    tag.append(pill, badge, name, sub)
     const tell = () => {
       const has = open(now),
         k = now.need[0],
         suit = k === 'set' && setOf(now.need[1]),
         w = k === 'world' && worlds[now.need[1]],
-        r = RARE[now.rare]
+        r = RARE[now.rare],
+        group = now.set && setOf(now.set),
+        both2 = group && pair(now.set).every(open),
+        full = both2 && setOn() === group
       name.textContent = now.name
       pill.textContent = r.name
+      badge.hidden = !group
+      if (group) badge.textContent = group.name + ' set, ' + pair(now.set).filter(open).length + ' of 2'
       pill.style.background = r.d
-      sub.textContent = has
-        ? l0.filter(open).length + ' of ' + l0.length + ' collected'
-        : won(now)
-          ? 'Win it in the shop'
-          : w
-            ? 'Lives in ' + w.name
-            : asks[k](now.need[1])
+      sub.textContent =
+        has && group
+          ? full
+            ? 'Its rope, sparks and comet are on'
+            : both2
+              ? 'Wear both for its rope, sparks and comet'
+              : 'Find its ' + (tab === 'wing' ? 'trail' : 'ball') + ' to complete the set'
+          : has
+            ? l0.filter(open).length + ' of ' + l0.length + ' collected'
+            : won(now)
+              ? 'Win it in the shop'
+              : w
+                ? 'Lives in ' + w.name
+                : asks[k](now.need[1])
       const there = suit && (suit.starter || suit === weekly())
-      go.disabled = has || !(won(now) || there)
-      go.className = 'wide' + (!has && (won(now) || there) ? ' hot' : '')
+      go.disabled = has ? !both2 || full : !(won(now) || there)
+      go.className = 'wide' + (go.disabled ? '' : ' hot')
       go.textContent = has
-        ? 'Wearing this'
+        ? both2 && !full
+          ? 'Wear the full set'
+          : full
+            ? 'Wearing the full set'
+            : tab === 'voice'
+              ? 'Playing this'
+              : 'Wearing this'
         : won(now)
           ? 'Go to the shop'
           : suit
@@ -80,11 +104,13 @@ Object.assign(views, {
         mem.look[tab] = q.id
         save()
         look = null
-        tone(784, 784, 0.15, 'triangle', 0.1)
+        if (tab === 'voice') listen(q)
+        else tone(784, 784, 0.15, 'triangle', 0.1)
         buzz(8)
       } else {
         look = { k: tab, q }
-        tone(330, 300, 0.12, 'triangle', 0.08)
+        if (tab === 'voice') listen(q)
+        else tone(330, 300, 0.12, 'triangle', 0.08)
       }
       pg.find(q)
       tell()
@@ -93,10 +119,11 @@ Object.assign(views, {
       list,
       rows * 4,
       (q) => {
-        const b = make('button', null, open(q) ? '' : won(q) ? 'sale lock' : 'shut lock')
+        const b = make('button', null, open(q) ? '' : won(q) || tab === 'voice' ? 'sale lock' : 'shut lock')
         b.style.setProperty('--r', RARE[q.rare].c)
         b.setAttribute('aria-label', q.name + ', ' + RARE[q.rare].name + (open(q) ? '' : ', locked'))
         b.append(thumb(tab, q))
+        if (q.set) b.append(make('em', 'Set'))
         return b
       },
       pick,

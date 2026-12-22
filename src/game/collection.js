@@ -4,6 +4,7 @@ const closet = {
   aura: ['Auras', auras],
   rim: ['Outlines', rims],
   hat: ['Extras', hats],
+  voice: ['Sounds', voices],
 }
 
 const asks = {
@@ -47,7 +48,20 @@ const have = (k) =>
         : mem.stat[k]
 
 const shopKey = (q) =>
-  (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : rims.includes(q) ? 'r:' : 'h:') + q.id
+  (trails.includes(q)
+    ? 't:'
+    : auras.includes(q)
+      ? 'a:'
+      : rims.includes(q)
+        ? 'r:'
+        : voices.includes(q)
+          ? 's:'
+          : 'h:') + q.id
+
+const pair = (id) => {
+  const q = setOf(id)
+  return [q.ball, q.trail]
+}
 
 const open = (q) => {
   if (q.need[0] === 'set') return owns(q.need[1])

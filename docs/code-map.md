@@ -6,6 +6,8 @@ The build joins every file in the order of `src/order.json` into one script insi
 | --- | --- |
 | Biomes: heights, colours, dangers, challenges | `content/biomes.js` |
 | Balls, biome balls | `content/balls.js` |
+| Swing sounds to choose from | `content/voices.js` |
+| Event log and problem report | `core/log.js` |
 | Trails, auras, extras, and what each costs in rarity | `content/looks.js` |
 | Power-ups | `content/powerups.js` |
 | Perks to pick during a run | `content/builds.js` |
@@ -25,7 +27,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
-| Sets, tries and purchases | `content/sets.js`, `game/store.js`, `menus/sets.js` |
+| Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `game/store.js`, `menus/sets.js` |
 | Ads | `game/ads.js`, `android/app/src/full` |
 | Menu background | `menus/look.js` |
 | Biome challenge progress | `run/quests.js` |

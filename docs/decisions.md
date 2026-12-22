@@ -71,6 +71,9 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 
 - **Blue water.** "why is it red it doesn't fit the theme quite well", "back to blue". Spikes and other dangers stay dark red
 - **First card at 500 points.** "nah make the first one at 500"
+- **Water and later places.** "it's catching up too fast in latest level and also it's annoying with wider swings", "It's hard to get past the honey hive". Only the hunting wave ends a run at once, other touches cost a heart
+- **Sets.** "give more set skins also i can't really tell if smething is a set or not"
+- **Sounds.** "a customisable sfx that too". Marimba stays the default
 - **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
 
 ## Tried and dropped

@@ -2,26 +2,12 @@ const $ = (id) => document.getElementById(id)
 
 const unseen = () =>
   Object.values(closet).some(([, l]) =>
-    l.some(
-      (q) =>
-        q.need.length &&
-        open(q) &&
-        !(mem.seen || []).includes(
-          l === wings
-            ? 'w' + q.id
-            : l === trails
-              ? 't' + q.id
-              : l === auras
-                ? 'u' + q.id
-                : l === rims
-                  ? 'r' + q.id
-                  : 'h' + q.id,
-        ),
-    ),
+    l.some((q) => q.need.length && open(q) && !(mem.seen || []).includes(keyOf(l, q))),
   )
 
 const keyOf = (l, q) =>
-  (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : l === rims ? 'r' : 'h') + q.id
+  (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : l === rims ? 'r' : l === voices ? 's' : 'h') +
+  q.id
 
 const make = (tag, text, cls) => {
   const e = document.createElement(tag)
@@ -194,6 +180,10 @@ const thumb = (k, q) => {
       x.translate(1, 8)
       x.scale(0.72, 0.72)
       hero({ ...pose(0, 0), lx: 0.8, ly: -0.3 }, { wing: wings[0], hat: hats[0] })
+    } else if (k === 'voice') {
+      x.translate(60, 60)
+      x.scale(1.15, 1.15)
+      speaker(q)
     } else {
       x.translate(60, k === 'hat' ? 74 : 62)
       const z = k === 'aura' ? 1.12 : 1.5

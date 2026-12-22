@@ -151,7 +151,7 @@ Object.assign(swing, {
     return { t: f.t, pts, q: f.q, gx: g.x, gy: g.y }
   },
   learning() {
-    return !mem.stat.runs && this.lit.length < 6 && this.time < 20
+    return mem.stat.runs < 2 && this.lit.length < 6 && this.time < 30
   },
   tight() {
     return (

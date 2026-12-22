@@ -47,7 +47,7 @@ const main = async () => {
       lab.pool('style').some((o) => o.k === 'rim') && !lab.pool('style').some((o) => o.q.id === 'off')
     m.own = []
     const kinds = []
-    for (let i = 0; i < 300; i++) kinds.push(lab.draw1('style').k)
+    for (let i = 0; i < 900; i++) kinds.push(lab.draw1('style').k)
     r['style machine never gives a ball'] = !kinds.includes('wing')
     r['style machine can be completed'] = lab.pool('style').every((q) => lab.open(q.q))
     r['ball machine is untouched by it'] = lab.pool('ball').every((q) => !lab.open(q.q))

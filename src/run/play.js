@@ -93,10 +93,10 @@ Object.assign(swing, {
       setOn()?.accent(f)
       this.orb(g.x, g.y, g.kind === 'plain' ? 3 : 7, g.color)
       const pan = (g.x - 300) / 420
-      strike('mallet', inKey(f), 0.5, 0, 0.35, pan)
-      strike('bell', inKey(f * 2), 0.09 + this.lvl * 0.02, 0, 0.6, pan)
-      if (this.chain > 2) strike('mallet', inKey(f * 1.5), 0.17, onGrid(), 0.5, -pan)
-      if (this.chain > 5) strike('mallet', inKey(f / 2), 0.3, 0, 0.3)
+      strike(lead(), inKey(f), 0.5, 0, 0.35, pan)
+      strike(shine(), inKey(f * 2), 0.09 + this.lvl * 0.02, 0, 0.6, pan)
+      if (this.chain > 2) strike(lead(), inKey(f * 1.5), 0.17, onGrid(), 0.5, -pan)
+      if (this.chain > 5) strike(lead(), inKey(f / 2), 0.3, 0, 0.3)
     } else tone(196, 190, 0.2, 'triangle', 0.1)
     buzz(12)
   },
@@ -112,7 +112,7 @@ Object.assign(swing, {
       this.aim = null
       ring(p.x, p.y + 14, 22, '#ffffff')
       burst(p.x, p.y + 14, 10, '#ff7a3c', 320, 8)
-      strike('mallet', step5(7), 0.3, 0, 0.3)
+      strike(lead(), step5(7), 0.3, 0, 0.3)
       whoosh(500, 2000, 0.2, 0.2)
       buzz(15)
     }
@@ -216,8 +216,8 @@ Object.assign(swing, {
           [2, 0.3],
           [4, 0.24],
         ])
-          strike('mallet', step5(n + k), v, 0, 0.4, pan)
-        strike('bell', step5(n + 5), 0.2, 0, 0.7, pan)
+          strike(lead(), step5(n + k), v, 0, 0.4, pan)
+        strike(shine(), step5(n + 5), 0.2, 0, 0.7, pan)
         strike('boom', 1.7, 0.34, 0, 0.1)
         run5(n + 5, 2 + this.lvl, 0.1 + this.lvl * 0.012)
         if (this.lvl > 1) strike('choir', step5(this.lvl > 3 ? 5 : 3), 0.08 + this.lvl * 0.015, 0, 0.6)
@@ -226,18 +226,18 @@ Object.assign(swing, {
     } else if (mark === 1) {
       if (fair) this.tide += 14
       this.squashV = 7
-      strike('mallet', step5(6), 0.32, 0, 0.35)
-      strike('mallet', step5(8), 0.22, onGrid(), 0.45)
+      strike(lead(), step5(6), 0.32, 0, 0.35)
+      strike(lead(), step5(8), 0.22, onGrid(), 0.45)
       tone(110, 55, 0.2, 'sine', 0.25)
       whoosh(600, 1700, 0.22, 0.14)
       buzz(12)
     } else if (mark === 2) {
-      strike('mallet', step5(5), 0.24, 0, 0.3)
+      strike(lead(), step5(5), 0.24, 0, 0.3)
       whoosh(700, 1200, 0.14, 0.08)
     } else if (mark === 3) {
       const late = this.hit.off > 0
       this.chain = Math.floor(this.chain / 2)
-      strike('mallet', late ? 98 : 131, 0.3, 0, 0.15)
+      strike(lead(), late ? 98 : 131, 0.3, 0, 0.15)
       tone(late ? 230 : 330, late ? 120 : 250, 0.18, 'triangle', 0.07)
       buzz(late ? [30] : [12, 30, 12])
     } else whoosh(700, 1200, 0.14, 0.08)
@@ -277,7 +277,7 @@ Object.assign(swing, {
     }
   },
   chase(d) {
-    const calmed = this.ice > 0 || this.on.drain > 0 || this.comet > 0
+    const calmed = this.learning() || this.ice > 0 || this.on.drain > 0 || this.comet > 0
     this.idle = calmed ? 0 : this.rest > 0 ? this.idle : this.idle + d
     this.perch = calmed || !this.hook ? 0 : this.rest > 0 ? this.perch : this.perch + d
     const was = this.hunt,
@@ -556,7 +556,7 @@ Object.assign(swing, {
         this.squashV = -12
         ring(p.x, p.y, 26, '#7ff5ff')
         burst(p.x, p.y, 10, '#7ff5ff', 380, 9)
-        strike('mallet', step5(6), 0.3, 0, 0.3)
+        strike(lead(), step5(6), 0.3, 0, 0.3)
         buzz(15)
       }
       this.sense *= -1
@@ -568,7 +568,7 @@ Object.assign(swing, {
         if (!q.lit && dist(q, p) < 115) {
           this.light(q)
           ring(q.x, q.y, 24, '#e3a0ff')
-          strike('bell', inKey(q.tone * 2), 0.14, 0, 0.5)
+          strike(shine(), inKey(q.tone * 2), 0.14, 0, 0.5)
         }
     if (!this.early && climbed() >= FIRST && mem.stat.runs > 0) {
       this.early++
@@ -689,6 +689,22 @@ Object.assign(swing, {
       buzz(25)
     }
     const swept = this.hunt > 0.6
+    if (p.y > this.sea + (this.hook ? 10 : 0) && !swept && this.learning()) {
+      this.hook = null
+      this.plan = null
+      this.held = false
+      this.charge = 0
+      p.y = this.sea - 6
+      p.vy = -this.speed() * 1.5
+      p.vx = (300 - p.x) * 0.7
+      this.glide = 0.5
+      this.tide += 60
+      this.squashV = -14
+      this.say('Hold near a star', true, '#ffffff')
+      burst(p.x, this.sea, 16, '#ffffff', 420, 8)
+      tone(260, 620, 0.24, 'sine', 0.2)
+      buzz(15)
+    }
     if (
       p.y > this.sea + (this.hook ? 10 : 0) &&
       !swept &&

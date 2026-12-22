@@ -55,9 +55,9 @@ const pull = (n, free) => {
 
 const inside = () => {
   const u = Math.random() * 100
-  if (u < 35) return draw1(Math.random() < 0.5 ? 'ball' : 'style')
-  if (u < 36) return draw1(Math.random() < 0.5 ? 'ball' : 'style', 3)
-  const r = u < 43 ? 2 : u < 65 ? 1 : 0,
+  if (u < 24) return draw1(Math.random() < 0.5 ? 'ball' : 'style')
+  if (u < 25) return draw1(Math.random() < 0.5 ? 'ball' : 'style', 3)
+  const r = u < 33 ? 2 : u < 60 ? 1 : 0,
     n = [80, 140, 260][r] + Math.floor(Math.random() * 5) * 10
   mem.bank += n
   return { k: 'stars', n, rep: 0, q: { name: n + ' stars', rare: r } }
@@ -100,6 +100,7 @@ const wearing = (k, q) => {
     aura: pickOf('aura'),
     hat: pickOf('hat'),
     rim: pickOf('rim'),
+    voice: pickOf('voice'),
   }
   if (k) w[k] = q
   return w
