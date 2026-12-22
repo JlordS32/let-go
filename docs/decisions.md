@@ -56,7 +56,7 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Tide | The water comes after 3 seconds on one star | "make the tide start going up the moment player keeps swinging by 3s" |
 | Danger | Must look different from power-ups, and the water must look threatening | "i can't also tell the difference between obstacle and power ups" "make the water look more like a danger" |
 | Quick swing | A perk card that spins faster | "On one of the rng build, add faster swing so player can launch quicker" |
-| GitHub | Private repository, no co-author lines | "remove the co-authorship" |
+| GitHub | Open source, no co-author lines. MIT for the code is Claude's pick | "open source let go too" "remove the co-authorship" |
 | Code | Unit tests everywhere, 95% coverage, typed event logs, a speed benchmark, save repair, error recovery, random tapping and long session tests | "make sure that nothing goes wrong" "95% coverage" "make the logs event types" |
 | Folder | Its own project, apart from the Sabivoid channel | "sabivoid is a project for my channel we can't make the game here" |
 

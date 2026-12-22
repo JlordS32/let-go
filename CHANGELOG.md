@@ -2,6 +2,11 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## Not in a version
+
+- The source is open: MIT licence, credits for the font and music, a new README and a contributing guide
+- Leaderboard limits count the address Cloudflare reports, so they cannot be dodged with a made-up header
+
 ## 0.26
 
 - World leaderboard in the browser game: the top 30 of all time and of today, with your own place below them

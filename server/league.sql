@@ -65,7 +65,8 @@ $$;
 create or replace function league.busy(p_kind text, p_most integer) returns boolean
 language plpgsql set search_path = '' as $$
 declare
-  seen text := coalesce(nullif(current_setting('request.headers', true), '')::jsonb ->> 'x-forwarded-for', 'none');
+  sent jsonb := nullif(current_setting('request.headers', true), '')::jsonb;
+  seen text := coalesce(sent ->> 'cf-connecting-ip', sent ->> 'x-forwarded-for', 'none');
   hour timestamptz := date_trunc('hour', now());
   n integer;
 begin

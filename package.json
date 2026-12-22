@@ -2,6 +2,9 @@
   "name": "let-go",
   "version": "0.26.0",
   "private": true,
+  "license": "MIT",
+  "repository": "github:JlordS32/let-go",
+  "homepage": "https://jlords32.itch.io/let-go",
   "description": "One-thumb climbing game. Hold to swing round a star, let go on the gold, stay above the water.",
   "scripts": {
     "dev": "node scripts/dev.js",
