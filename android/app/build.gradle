@@ -3,6 +3,9 @@ import groovy.json.JsonSlurper
 plugins { id 'com.android.application' }
 
 def game = new JsonSlurper().parse(file('../../package.json')).version
+def keyFile = file('../release/key.properties')
+def key = new Properties()
+if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
 def (major, minor, patch) = game.tokenize('.')*.toInteger()
 
 android {
@@ -22,6 +25,17 @@ android {
             keyAlias 'androiddebugkey'
             keyPassword 'android'
         }
+        if (keyFile.exists()) {
+            release {
+                storeFile file("../release/${key.file}")
+                storePassword key.password
+                keyAlias key.alias
+                keyPassword key.password
+            }
+        }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.findByName('release') }
     }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17

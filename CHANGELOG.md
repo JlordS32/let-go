@@ -2,6 +2,10 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## Publishing, no version
+
+- Google Play files in `store/`, a guide in `docs/publishing.md`, and `npm run bundle` for a signed store build. The game itself is unchanged
+
 ## 0.16.2
 
 - The 0.15 swing sounds are back for grabbing a star and letting go. Everything else keeps the older sounds

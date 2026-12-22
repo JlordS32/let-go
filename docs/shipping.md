@@ -12,6 +12,8 @@
 
 The app's internal number is worked out from `package.json` (0.14.0 becomes 1400), so it always goes up as long as the version does.
 
+For Google Play, follow [publishing.md](publishing.md).
+
 ## Tests
 
 - `tests/rules.js` checks the code rules: no comments, every file listed in `src/order.json`, no em dashes.

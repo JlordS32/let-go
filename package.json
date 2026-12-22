@@ -11,6 +11,8 @@
     "spam": "node scripts/build.js && node tests/spam.js && node tests/idle.js",
     "climb": "node scripts/build.js && node tests/climb.js",
     "android": "node scripts/android.js",
+    "bundle": "node scripts/bundle.js",
+    "store-art": "node scripts/store-art.js",
     "format": "prettier --write src scripts tests"
   },
   "devDependencies": {
