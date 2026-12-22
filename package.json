@@ -1,6 +1,6 @@
 {
   "name": "let-go",
-  "version": "0.14.2",
+  "version": "0.14.3",
   "private": true,
   "description": "One-thumb climbing game. Hold to swing round a star, let go on the gold, stay above the water.",
   "scripts": {
@@ -8,6 +8,7 @@
     "build": "node scripts/build.js",
     "test": "node tests/rules.js && node tests/check.js",
     "bots": "node scripts/build.js && node tests/bots.js",
+    "spam": "node scripts/build.js && node tests/spam.js && node tests/idle.js",
     "climb": "node scripts/build.js && node tests/climb.js",
     "android": "node scripts/android.js",
     "format": "prettier --write src scripts tests"

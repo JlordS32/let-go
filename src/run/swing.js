@@ -17,6 +17,9 @@ const swing = {
     this.popped = 0
     this.steps = 0
     this.combo = 0
+    this.slop = 0
+    this.idle = 0
+    this.hunt = 0
     this.comboTop = 0
     this.runTop = 0
     this.comboPop = 0
@@ -25,6 +28,7 @@ const swing = {
     this.rest = 0
     this.party = 0
     this.beatHp = 0
+    this.pain = 0
     this.torn = null
     this.cause = ''
     this.w = worlds[0]
@@ -125,6 +129,8 @@ const swing = {
   light(g) {
     if (!g.lit) {
       g.lit = 1
+      this.tide += this.hunt * 90
+      this.idle = 0
       if (g.kind !== 'plain' && g.kind !== 'crumble') meet('b:' + g.kind)
       this.combo++
       this.comboTop = Math.max(this.comboTop, this.combo)
@@ -148,7 +154,8 @@ const swing = {
   near() {
     const a = this.aim
     if (a && this.time < this.aimEnd) return dist(a, this.p) < 165 ? a : null
-    const reach = (this.on.magnet > 0 ? 400 : 250) + this.lv('hands') * 55
+    const reach =
+      (this.on.magnet > 0 ? 400 : 250 - Math.max(0, this.slop - EASE) * GRIP) + this.lv('hands') * 55
     let b = null,
       m = 1200
     for (const g of this.pegs) {

@@ -104,7 +104,14 @@ Object.assign(swing, {
       plan = this.plan,
       hit = mark === 0,
       l = this.launch(p, this.charge, hit ? undefined : [0, 1.09, 1.05, 1][mark < 0 ? 2 : mark]),
-      boost = this.hook.kind === 'boost' && this.charge > 0.35
+      boost = this.hook.kind === 'boost' && this.charge > 0.35,
+      rushed = !hit && this.hook.hold < HASTE
+    this.slop = clamp(this.slop + (rushed ? 2 : [-2, -2, -1, MISS][mark] || 0), 0, 6)
+    if (rushed || mark === 3) {
+      const k = slack(this.slop)
+      l.vx *= k
+      l.vy *= k
+    }
     if (mark >= 0) {
       if (mark) {
         if (this.run) this.spill = { n: this.run % COMET || COMET, t: 0 }
@@ -210,6 +217,21 @@ Object.assign(swing, {
     }
     this.charge = 0
     if (hit) this.streakUp()
+  },
+  chase(d) {
+    const calmed = this.ice > 0 || this.on.drain > 0 || this.rest > 0 || this.comet > 0
+    this.idle = calmed ? 0 : this.idle + d
+    const was = this.hunt,
+      late = this.idle - lerp(GRACE, 2, clamp(this.score / 6000, 0, 1))
+    this.hunt = late > 0 ? Math.min(1, late / 2.2) : Math.max(0, was - d * 4)
+    if (this.hunt && !was) {
+      this.warn = 1
+      whoosh(120, 900, 1.8, 0.34)
+      tone(70, 46, 0.9, 'sawtooth', 0.1)
+      buzz([25, 40, 25])
+    }
+    if (this.hunt && Math.random() < this.hunt * 0.35)
+      burst(clamp(this.p.x + rnd(-170, 170), 0, W), this.sea, 1, '#ffffff', 420, 10)
   },
   step(d) {
     const p = this.p,
@@ -508,6 +530,7 @@ Object.assign(swing, {
       this.cam,
       lerp(this.cam, p.y - H * 0.5, 1 - Math.exp(-(this.comet > 0 ? 11 : this.glide > 0 ? 8 : 5) * d)),
     )
+    this.chase(d)
     this.tide -= (this.ice > 0 ? 0 : 1) * WET(this) * d
     {
       const lim = this.cam + H * lerp(0.93, 0.86, clamp(this.score / 12000, 0, 1))
@@ -574,9 +597,8 @@ Object.assign(swing, {
       p.vx = (300 - p.x) * 0.7
       this.glide = 0.55
       this.tide += 130
-      this.squashV = -14
-      slow = calm ? 0.6 : 0.2
-      this.hurt()
+      slow = calm ? 0.6 : 0.12
+      this.hurt(1)
       {
         const n = this.safe
         this.show(
@@ -608,12 +630,6 @@ Object.assign(swing, {
         )
       }
       burst(p.x, this.sea, 24, '#ffffff', 520, 9)
-      ring(p.x, p.y, 34, '#ff8fa8')
-      ;[0, 7, 12].forEach((n, i) =>
-        tone(523 * 2 ** (n / 12), 523 * 2 ** (n / 12), 0.4, 'triangle', 0.15, i * 0.05),
-      )
-      whoosh(500, 3600, 0.5, 0.35)
-      buzz([20, 30, 50])
     }
     if (p.y > this.sea + (this.hook ? 10 : 0)) {
       this.cause = swept ? 'The wave caught you' : 'Out of hearts'

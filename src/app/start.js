@@ -60,6 +60,9 @@ window.lab = {
   hats,
   onto,
   tick,
+  render,
+  between,
+  remember,
   press,
   reset,
   get H() {

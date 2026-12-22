@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.14.3
+
+- Movement is drawn between physics steps, so it is even on 60, 90 and 120 Hz screens
+- Picture quality now drops when a phone misses only some frames. Before, it needed a long unbroken run of slow ones
+- Rushed or badly timed releases in a row lose power and reach, so tapping without timing no longer works
+- The water chases a player who goes 5 seconds (2 seconds higher up) without a new star
+- Losing a heart or being hit: freeze, red flash, shake, crossed eyes, new sounds and vibration
+- New `npm run spam` test
+
 ## 0.14.2
 
 - Outline around the ball is much thinner

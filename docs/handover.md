@@ -4,16 +4,17 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.14.2**. It has 21 biomes, a shop, challenges, builds and an Android app.
+- The game is at **0.14.3**. It has 21 biomes, a shop, challenges, builds and an Android app.
 - Jaylou has 0.14 running on their Android phone, with a best of 8,874. They reported that settings and pause sat too low, which 0.14.1 fixes. They have not given a verdict on the rest yet.
 - The source was one long file until now. It is split into the files in `src/`, and was checked against the old one: the same bot runs, menus and pictures came out identical.
-- Automatic checks pass, and the bots reach about 11,200 (sharp), 4,300 (good) and 1,300 (new).
+- Automatic checks pass, and the bots reach about 8,000 (sharp), 3,600 (good) and 700 (new). Tapping without timing gets 33 to 152.
 
 ## Open
 
 1. **Freezing.** Jaylou wrote "game is freezing and acting up right now" about 0.13. It could not be reproduced. The likely causes were fixed in 0.13.1. Ask whether 0.14 still freezes, and on which device.
 2. **Feedback on 0.14:** the new shop, challenges, builds and how hard the water feels.
-3. **Something players invest in.** Jaylou asked for ideas. An island home for the balls was proposed, and Jaylou has not answered.
+3. **Smoothness.** Jaylou wrote "doesn't feel really smooth on my phone" about 0.14.1. 0.14.3 fixes uneven movement. Ask how it feels now.
+5. **Agreed next, in order:** 0.15 a dramatic shop and pull animation, outlines as a cosmetic with an off option, glowing premium skins and new musical sound effects. 0.16 the island home. 0.17 a full set with a free try, a starter pack and ads. Details in `docs/decisions.md`.
 4. **Real phone test.** Agents have only checked speed, sound and vibration in a desktop browser. Ask Jaylou how they are on the phone.
 
 ## Links

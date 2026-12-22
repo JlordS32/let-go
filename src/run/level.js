@@ -237,6 +237,7 @@ Object.assign(swing, {
     this.turn = Math.min(1, this.turn + d * 0.95)
     this.rest -= d
     this.beatHp *= Math.exp(-5 * d)
+    this.pain = Math.max(0, this.pain - d * 1.25)
     this.comboPop *= Math.exp(-7 * d)
     if (this.quest) this.quest.pop *= Math.exp(-6 * d)
     if (this.quest?.done) this.quest.t += d

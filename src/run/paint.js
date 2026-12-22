@@ -129,7 +129,8 @@ Object.assign(swing, {
         drag: clamp(-p.vy / 900, -1, 1),
         lx: close ? 0 : p.vx,
         ly: close ? 1 : p.vy,
-        dead: state === 'dead',
+        dead: state === 'dead' || this.pain > 0.4,
+        pain: this.pain,
         scared: close,
       },
       { wing: pickOf('wing'), hat: pickOf('hat') },
@@ -589,7 +590,7 @@ Object.assign(swing, {
         this.cam + H * 2.2,
         ice,
         clock * (1 + Math.min(6, this.stage) * 0.08),
-        1,
+        1 + this.hunt * 0.8,
         this.turn < 0.5 ? worlds[this.from] : this.w,
       )
     if (state === 'play')

@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.14.2, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.14.3, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.14.2 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.14.3 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -65,7 +65,7 @@ The game works out the best moment to let go and paints it on the swing path as 
 | Perfect | Within 0.055 s, tightening to 0.042 s higher up | Flies straight at the next star, 12% speed burst, water pushed well back, flow goes up |
 | Great | Within 0.1 s | 9% speed burst, water pushed back a little, flow kept |
 | Good | Within 0.16 s | 5% speed burst, water pushed back a little, flow kept |
-| Too early or Too late | Anything else | No reward, and the flow is halved |
+| Too early or Too late | Anything else | No reward, the flow is halved, and careless releases in a row lose more and more power |
 
 After each release the player sees the result in two places, gone in under a second:
 
@@ -93,7 +93,7 @@ Nearly touching the water slows time. Escaping shows “Close one!” and gives 
 
 **Comet mode (hidden):** three nitros without breaking the streak, so 15 Perfects in a row, turn the ball into a blue comet for 5 seconds. The sky goes almost black, stars spiral into the ball, and it blasts off in a white flash. It smashes through dangers and gives 20 stars. A rare comet star (1% of power-ups) starts it too. The game never explains it in advance.
 
-**Hearts:** every run starts with three, and three is the most a player can hold. Falling in costs one and throws the ball back up, with the three hearts shown above it and the lost one breaking in half. Losing the third ends the run.
+**Hearts:** every run starts with three, and three is the most a player can hold. Falling in costs one: the game freezes for a beat, the screen flashes red and shakes, the ball turns red with crossed eyes, the phone buzzes and falling notes play. The ball is thrown back up, with the three hearts shown above it and the lost one breaking in half. Losing the third ends the run.
 
 **The wave:** if the rising water catches the ball while it hangs from a star, or a big wave hits it, the run ends at once, however many hearts are left. Arrows blink upwards along the bottom of the screen just before a big wave. The water should be in view about two thirds of the time, so the player always feels it.
 
@@ -201,15 +201,17 @@ These values change smoothly with height. Speeds are in game units per second, a
 | Perfect window | 0.055 s | 0.042 s from 20,000 |
 | Meteors, waves, lightning and wind | None yet | Reach full strength at 20,000, in biomes that have them |
 
-The water slows down when it gets close to the player, to a fifth of its speed early on, so a mistake can be recovered. That help fades until 25,000. If the player gets far ahead, the water catches up so that it stays near the bottom of the screen. A Perfect pushes it back 34 units and a Great 14.
+The water slows down when it gets close to the player, to a fifth of its speed early on, so a mistake can be recovered. That help fades until 25,000. If the player goes 5 seconds without grabbing a new star (2 seconds from height 6,000), the water rushes up with bigger waves, spray and a warning, until they grab one or it catches them. Circling one star ends a run in about 7 to 17 seconds. If the player gets far ahead, the water catches up so that it stays near the bottom of the screen. A Perfect pushes it back 34 units and a Great 14.
 
-**Bot check for 0.14**, by how far off the beat releases typically were (25 to 95 runs each). A sharp bot that couldn’t die took 26 to 28 minutes to reach the Never Ending Zone, not counting time spent picking perks.
+**Bot check for 0.14.3**, by how far off the beat releases typically were (26 to 144 runs each). A sharp bot that couldn’t die took 25 minutes to reach the Never Ending Zone, not counting time spent picking perks.
 
 | Player | Typical error | Middle score | Biome reached | Average run |
 | --- | --- | --- | --- | --- |
-| Sharp | 0.05 s | 11,163 | Honey Hive | 5 min 13 s |
-| Good | 0.10 s | 4,295 | Blossom Valley | 2 min 57 s |
-| New | 0.19 s | 1,309 | Jungle | 1 min 39 s |
+| Sharp | 0.05 s | 8,037 | Coral Reef | 4 min 31 s |
+| Good | 0.10 s | 3,638 | Candy Land | 2 min 45 s |
+| New | 0.19 s | 698 | Beach | 1 min 7 s |
+
+**Tapping without timing:** six bots that tap at random speeds now finish around 33 to 152. Before 0.14.3 the best of them reached 1,469, more than a new player. Releasing within 0.24 seconds of grabbing, or missing the beat, weakens the next throws and shortens the reach for stars. Good timing brings both straight back.
 
 Bots only show that timing pays off. They can’t show that it’s fun.
 
@@ -369,6 +371,8 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.14.3:** movement matches 60, 90 and 120 Hz screens, picture quality drops sooner on slow phones, careless tapping loses power, the water chases a player who stops climbing, and losing a heart hurts.
 
 **0.14.2:** a thinner outline around the ball, and looks earned in older versions stay unlocked.
 

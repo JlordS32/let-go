@@ -7,7 +7,7 @@ const W = 600,
 const cv = document.getElementById('c'),
   stage = document.getElementById('stage')
 
-let x = cv.getContext('2d')
+let x = cv.getContext('2d', { alpha: false })
 
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches
 

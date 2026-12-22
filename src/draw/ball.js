@@ -160,6 +160,10 @@ const hero = (o, look) => {
     x.arc(0, -2, 16, Math.PI * 1.08, Math.PI * 1.42)
     x.stroke()
   }
+  if (o.pain > 0) {
+    x.fillStyle = o.pain > 0.85 ? '#ffffff' : 'rgba(255,38,80,' + Math.min(0.8, o.pain * 1.1) + ')'
+    x.fillRect(-60, -60, 120, 120)
+  }
   x.strokeStyle = 'rgba(255,255,255,.55)'
   x.lineWidth = 3.6
   x.beginPath()

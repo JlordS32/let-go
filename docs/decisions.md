@@ -39,15 +39,24 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | Dopamine ideas | Near misses, water coins, streak levels and chests, all built | "all 4" |
 | Menus | One thing to focus on, no scroll bar | "not the best looking and i can't really focus on it" |
 | Music | Take A, made with ElevenLabs | "for music take-a is good" |
+| No spamming | Timing has to matter | "the game can be broken if you just keep spamming the bottom without bothering to perfect the swing" |
+| Stakes | The water chases a player who stops climbing | "bring make the waves chasing the player i can literally swing around the stars forever" "we need to put more stakes into the game" |
+| Top scores | The far end is for strong players on a leaderboard | "the end is for power players reaching leaderboard" |
+| Damage | It must feel painful | "when player takes damage can you actually animate it so that it hurts" |
+| Island home | Agreed: owned balls live there, biomes add keepsakes, stars buy decorations. Ball friendship later | "Let's also do this" |
+| Shop | Dramatic machine and a huge pull animation | "go mega ultra zerg and cooking on the pull animation" |
+| Outlines | A cosmetic type of its own, thick white as the first one, and players can turn it off | "what if we make this into another cosmetic?" "allow players to disable it too" |
+| Premium looks | More glow, and one skin that feels really premium | "we need more glowing shit on the cosmetics for the more premium ones" |
+| Sound effects | Satisfying, rewarding and musical with each swing. ElevenLabs may be used | "i wanna feel good when hearing the sfx" "i like the direction where the music sound musical for each swing" |
+| Ads | Tap to watch only: double stars, a daily free pull, try a set, one more chance (once a run, off the leaderboard). Between runs: at most one every 5 minutes, none on the first day or after a best | "i approve of all the ad suggestions you made so add that" |
+| Money | Starter pack (exclusive set, stars, no between-run ads), weekly sets at a fixed price, a monthly pass later. No paid random pulls, nothing paid helps a leaderboard score | "also the monetisation" "add that too" |
 | Folder | Its own project, apart from the Sabivoid channel | "sabivoid is a project for my channel we can't make the game here" |
 
 ## Proposed, not agreed
 
-- **An island home** where the balls a player owns live, and which grows as they climb. Then friendship with each ball. This answered "something that we can get player invested".
 - **Starting from a biome already reached**, since new players see only a few of the 21.
 - **A playtest with real people** before adding much more.
 - **A new subtitle** for the store, because "Let Go" alone is hard to find.
-- **Money, for when Jaylou brings it up:** an optional ad for one more chance, a few ads between runs, a one-time purchase to remove them, and the paid heart.
 
 ## Tried and dropped
 

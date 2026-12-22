@@ -76,7 +76,7 @@ const render = () => {
     cv.height = bh
   }
   x.setTransform(r, 0, 0, r, 0, 0)
-  dusk += ((state === 'ready' ? 0 : 1) - dusk) * 0.06
+  dusk += ((state === 'ready' ? 0 : 1) - dusk) * follow(0.06)
   x.fillStyle = paintSky(x, G.turn < 1 ? G.from : G.stage, v.h, dusk)
   x.fillRect(0, 0, v.w, v.h)
   const s = calm ? 0 : shake
@@ -91,7 +91,7 @@ const render = () => {
       on = c && G.comet > 0 && !calm
     lens +=
       ((on ? (c.t < c.wind ? (c.big ? 0.5 : 0.2) : c.big ? 0.12 : 0.08) : 0) - lens) *
-      (on && c.t > c.wind ? 0.2 : 0.07)
+      follow(on && c.t > c.wind ? 0.2 : 0.07)
   }
   const zz = 1 + clamp(G.zoom, 0, 0.14) + lens,
     lk = Math.min(1, lens * 7),
@@ -152,6 +152,15 @@ const render = () => {
     g.addColorStop(1, q + a)
     x.fillStyle = g
     x.fillRect(0, -t, W, H + t * 2)
+  }
+  if (state === 'play' && G.pain > 0) {
+    const t = v.oy / v.k,
+      a = G.pain,
+      g = x.createRadialGradient(300, H / 2, H * 0.16, 300, H / 2, H * 0.66)
+    g.addColorStop(0, 'rgba(255,30,70,' + a * a * 0.2 + ')')
+    g.addColorStop(1, 'rgba(255,20,62,' + Math.min(0.85, a * 0.95) + ')')
+    x.fillStyle = g
+    x.fillRect(-60, -t - 60, W + 120, H + t * 2 + 120)
   }
   if (state === 'play' && G.crash > 0) {
     const t = v.oy / v.k,
@@ -502,24 +511,61 @@ let idle = 0,
 let then = 0,
   left = 0
 
+const last = { x: 0, y: 0, cam: 0, sea: 0 }
+
+let beat = 1,
+  pace = STEP
+
+const remember = () => {
+  last.x = G.p.x
+  last.y = G.p.y
+  last.cam = G.cam
+  last.sea = G.sea
+}
+
+const between = (f, draw) => {
+  const p = G.p,
+    now = { x: p.x, y: p.y, cam: G.cam, sea: G.sea },
+    near = (a, b) => (Math.abs(a - b) < 60 ? lerp(a, b, f) : b)
+  if (window.bot || paused || f >= 1) return draw()
+  p.x = near(last.x, now.x)
+  p.y = near(last.y, now.y)
+  G.cam = near(last.cam, now.cam)
+  G.sea = near(last.sea, now.sea)
+  try {
+    draw()
+  } finally {
+    p.x = now.x
+    p.y = now.y
+    G.cam = now.cam
+    G.sea = now.sea
+  }
+}
+
+const follow = (k) => 1 - (1 - k) ** beat
+
 const loop = (t) => {
   const d = Math.min(0.05, (t - then) / 1000)
   then = t
-  slowFor = d > 0.021 && !paused ? slowFor + 1 : Math.max(0, slowFor - 2)
-  if (slowFor > 30 && res > 0.75) {
-    res = res > 1 ? res - 0.5 : 0.75
+  pace += (d - pace) * 0.04
+  slowFor = pace > 0.0185 && !paused ? slowFor + 1 : 0
+  if (slowFor > 40 && res > 1) {
+    res -= 0.25
     slowFor = 0
+    pace = STEP
   }
   requestAnimationFrame(loop)
   try {
     if (!window.bot) {
       left += d
       while (left >= STEP) {
+        remember()
         tick(STEP)
         left -= STEP
       }
     }
-    render()
+    beat = Math.max(0.2, d * 60)
+    between(left / STEP, render)
   } catch (e) {
     console.error(e)
     left = 0
