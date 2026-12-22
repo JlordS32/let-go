@@ -41,11 +41,10 @@ const have = (k) =>
 
 const shopKey = (q) => (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : 'h:') + q.id
 
-const open = (q) =>
-  q.need[0] === 'pull'
-    ? mem.own.includes(shopKey(q))
-    : mem.kept?.includes(q.name) || q.need[0] === 'egg'
-      ? mem.own.includes(q.id)
-      : !q.need.length || have(q.need[0]) >= q.need[1]
+const open = (q) => {
+  if (q.need[0] === 'pull') return mem.own.includes(shopKey(q))
+  if (q.need[0] === 'egg') return mem.own.includes(q.id)
+  return !q.need.length || !!mem.kept?.includes(q.name) || have(q.need[0]) >= q.need[1]
+}
 
 const pickOf = (k) => closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]

@@ -4,7 +4,7 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.14.1**. It has 21 biomes, a shop, challenges, builds and an Android app.
+- The game is at **0.14.2**. It has 21 biomes, a shop, challenges, builds and an Android app.
 - Jaylou has 0.14 running on their Android phone, with a best of 8,874. They reported that settings and pause sat too low, which 0.14.1 fixes. They have not given a verdict on the rest yet.
 - The source was one long file until now. It is split into the files in `src/`, and was checked against the old one: the same bot runs, menus and pictures came out identical.
 - Automatic checks pass, and the bots reach about 11,200 (sharp), 4,300 (good) and 1,300 (new).

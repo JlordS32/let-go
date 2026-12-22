@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.14.1, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.14.2, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.14.1 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.14.2 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -27,7 +27,7 @@ Let Go is a little ball swinging from star to star. It should look bright, flat 
 | Wordmark | Bold rounded white letters. The “o” is the ball, swinging from a yellow star |
 | App icon | The ball hanging from a star on blue |
 | Lettering | Fredoka everywhere, a rounded font |
-| Surface | Flat colour with one soft shade. In play the sky is darkened and the scenery faded, and the ball has a white outline, so the ball, stars and dangers stand out |
+| Surface | Flat colour with one soft shade. In play the sky is darkened and the scenery faded, and the ball has a thin white outline, so the ball, stars and dangers stand out |
 | Words on screen | Short and plain |
 
 | Colour | Hex | Used for |
@@ -369,6 +369,8 @@ Beating the average of your last five runs also pays 10 to 60 stars, so improvin
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.14.2:** a thinner outline around the ball, and looks earned in older versions stay unlocked.
 
 **0.14.1:** settings and pause sit in the top right corner on phones with a camera cutout, and the bar to the next biome sits below the cutout.
 

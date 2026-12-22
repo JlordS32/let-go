@@ -19,6 +19,7 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | No text in play | The game teaches by itself | "a good game design is that game should explain itself without telling the players" |
 | Clutter | Keep the play screen clean | "Play the game yourself, the game feels cluttered" "take screenshots as proof" |
 | Readability | Play is darker and the ball stands out | "the game feels too bright, the character blends a little too much with the background" |
+| Ball outline | Thin | "it's little bit too thick" |
 | Difficulty | Easy until about 5,000, then slow burn | "make it easy to progress until 5k, progression should be slow burn" |
 | Fairness | Reward skill and improvement | "too punishing ... otherwise it will just ragebait everyone" |
 | Not too easy | The water has to be seen and felt | "The game has become terribly easier now and I can't see the waves" |

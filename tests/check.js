@@ -121,6 +121,11 @@ const main = async () => {
     return m.bank === 77 && m.own.includes('cat') && m.look.wing === 'cat' && m.swing === 5200
   })
   expect('an old save keeps its stars, balls and best height', kept)
+  const earned = await tab.evaluate(() => {
+    const ball = (name) => lab.wings.find((q) => q.name === name)
+    return lab.mem.kept.includes('Coral') && lab.open(ball('Coral')) && lab.open(ball('Gold'))
+  })
+  expect('balls earned in an old save stay open', earned)
   expect('no errors on the page' + (errors.length ? ': ' + errors.join(' | ') : ''), !errors.length)
 
   await browser.close()

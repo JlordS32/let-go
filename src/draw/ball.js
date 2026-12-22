@@ -109,12 +109,12 @@ const hero = (o, look) => {
   x.scale(1 + s, 1 - s)
   x.rotate(-a)
   if (o.rim) {
-    blob(r + 3, goo)
-    x.strokeStyle = '#0c0b3459'
-    x.lineWidth = 17
+    blob(r + 1, goo)
+    x.strokeStyle = '#0c0b3440'
+    x.lineWidth = 9
     x.stroke()
     x.strokeStyle = '#ffffff'
-    x.lineWidth = 7
+    x.lineWidth = 4.5
     x.stroke()
   }
   blob(r, goo)
