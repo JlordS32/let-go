@@ -2,6 +2,10 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.17.2
+
+- The first card choice comes 500 points into every run, wherever it starts
+
 ## 0.17.1
 
 - The water is blue again, with pale foam. It keeps the toothed waves and the watching eyes

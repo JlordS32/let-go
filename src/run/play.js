@@ -554,8 +554,7 @@ Object.assign(swing, {
           ring(q.x, q.y, 24, '#e3a0ff')
           strike('bell', inKey(q.tone * 2), 0.14, 0, 0.5)
         }
-    const steps = this.begin ? HEADSTART : FIRST
-    if (this.early < steps.length && climbed() >= steps[this.early] && mem.stat.runs > 0) {
+    if (!this.early && climbed() >= FIRST && mem.stat.runs > 0) {
       this.early++
       this.due = 0.4
     }
