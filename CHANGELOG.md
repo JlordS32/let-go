@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.23.1
+
+- Drawing a frame takes about half the time. The backdrop is painted once instead of blended every frame, stars are stored at the size they are shown, glows are trimmed, and the full-screen colour glows are left to the phone's compositor
+- The picture starts sharper and stays sharp. It used to lower its resolution five times in the first ten seconds, to 0.75, and never raised it again. Now the first seconds do not count, it never goes below 1.5, a drop that does not help is undone, and it gets sharper on the menu when there is room
+- Each run writes its frame times to the log (`speed.run`), so a slow phone can be traced
+- `tests/speed.js` fails a build that draws too much
+- Game over: the progress bar no longer hides behind the buttons
+- The start picker on the menu matches the other buttons and shows the biome as a small badge
+
 ## 0.23
 
 - Rivals: 24 ball characters wait on the climb, from Biscuit at 150 to The Legend at 80,000. Each one sits on a line at its height. Pass it and it tumbles off, and it pays stars once. The next one steps up. Players with a good best score start with the rivals below it already beaten

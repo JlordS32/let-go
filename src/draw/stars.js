@@ -114,20 +114,25 @@ const starArt = (c, kind, on, color, near) => {
   }
 }
 
-const paper = (c, R, kind, on, color, near) =>
+const paper = (c, R, kind, on, color, near) => {
+  const t = c.getTransform(),
+    big = (R / 27) * Math.hypot(t.a, t.b),
+    q = clamp(Math.ceil(big * 4) / 4, 0.25, 4),
+    s = kind === 'gold' ? 110 : 90
   put(
     c,
     art(
-      'l' + kind + (on ? 1 : 0) + color + (near ? 1 : 0) + (R < 8 ? 's' : ''),
-      110,
-      150,
+      'l' + kind + (on ? 1 : 0) + color + (near ? 1 : 0) + q,
+      s,
+      s,
       (e) => {
-        e.translate(55, 75)
+        e.translate(s / 2, s / 2)
         starArt(e, kind, on, color, near)
       },
-      R < 8 ? 0.8 : 3,
+      q,
     ),
     0,
     0,
     R / 27,
   )
+}

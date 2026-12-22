@@ -4,7 +4,7 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.23**. 21 biomes, 24 rivals, momentum, 19 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
+- The game is at **0.23.1**. 21 biomes, 24 rivals, momentum, 19 perk cards, stretches, sets, a store version without money, and a private GitHub repository.
 - Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5, 7, 7.5, 7, 7.5, 7.5 and 7.5 out of 10. All said "almost" addictive. Rounds go on until one gives at least 8.5 (Jaylou, 22 December).
 - Jaylou wants to publish as soon as possible. The Google Play side is handled in its own thread.
 
@@ -12,7 +12,7 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 1. **Hardening**, agreed: unit tests at 95% coverage, typed event logs with a copy button in settings, a speed benchmark that fails a slow build, a second copy of the save with repair, recovery from errors, a random tapping test and a long session test.
 2. **Real phone test.** Agents have only checked speed, sound and vibration in a desktop browser. Jaylou tests on their own phone.
-3. **Freezing.** Reported on 0.16.1 and much reduced in 0.16.2. Ask whether it still happens.
+3. **Speed.** 0.22 was blurry and laggy on a Galaxy S21+. 0.23.1 halves the drawing work. Ask for the log from settings and read the `speed.run` lines.
 4. **Before release:** a real signing key, real ad and purchase accounts or the store version without them, and a privacy page.
 
 ## Links

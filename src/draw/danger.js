@@ -61,7 +61,7 @@ const peril = (y, left, wide, low, t, w, near, px) => {
   }
   x.save()
   x.lineJoin = 'round'
-  streak(x, 300, y - 6, 520, 120 + near * 90, '#4fb4ff', 0.45 + near * 0.55)
+  if (near > 0.1) streak(x, 300, y - 6, 420, 70 + near * 110, '#4fb4ff', Math.min(1, near * 1.6))
   crest(74, 48 + near * 18, 0.16, -38, 2)
   x.fillStyle = back
   x.fill()

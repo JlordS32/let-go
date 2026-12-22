@@ -76,6 +76,7 @@
   "menus/demos.js",
   "menus/pause.js",
   "app/input.js",
+  "app/sharpness.js",
   "app/frame.js",
   "app/start.js"
 ]

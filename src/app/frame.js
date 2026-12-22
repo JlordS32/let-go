@@ -58,16 +58,30 @@ const tick = (d) => {
   pops = pops.filter((q) => q.t < 1)
 }
 
-let res = 2,
-  slowFor = 0
-
 const proof = {}
+
+let ledge = 0
+
+const shelf = (v) => {
+  ledge ||= $('over').getBoundingClientRect().top - stage.getBoundingClientRect().top
+  return (ledge - v.oy) / v.k
+}
 
 let lens = 0
 
+const fringe = { c: '', a: 0, now: 0 }
+
+const rim = (c, a) => {
+  fringe.now = Math.round(a * 100) / 100
+  if (fringe.c === c) return
+  fringe.c = c
+  $('rim').style.color = c
+}
+
 const scene = () => {
+  fringe.now = 0
   const v = view(),
-    r = Math.min(res, devicePixelRatio || 1, Math.max(0.75, Math.sqrt(1.6e6 / (v.w * v.h || 1)))),
+    r = Math.min(res, devicePixelRatio || 1, Math.sqrt(2.9e6 / (v.w * v.h || 1))),
     bw = Math.round(v.w * r),
     bh = Math.round(v.h * r)
   if (cv.width !== bw || cv.height !== bh) {
@@ -79,8 +93,10 @@ const scene = () => {
   glass.y = Math.round(r * v.oy)
   x.setTransform(r, 0, 0, r, 0, 0)
   dusk += ((state === 'ready' ? 0 : 1) - dusk) * follow(0.06)
-  x.fillStyle = paintSky(x, G.turn < 1 ? G.from : G.stage, v.h, dusk)
-  x.fillRect(0, 0, v.w, v.h)
+  if (v.ox > 0.5 || v.oy > 0.5 || G.turn < 1 || !baked(G.stage)) {
+    x.fillStyle = paintSky(x, G.turn < 1 ? G.from : G.stage, v.h, dusk)
+    x.fillRect(0, 0, v.w, v.h)
+  }
   const s = calm || paused ? 0 : shake
   x.translate(v.ox + rnd(-s, s) * v.k, v.oy + rnd(-s, s) * v.k)
   x.scale(v.k, v.k)
@@ -135,43 +151,17 @@ const scene = () => {
       t = v.oy / v.k,
       f = Math.max(0, 1 - a / (c.big ? 0.55 : 0.28)) * (calm ? 0.12 : c.big ? 0.8 : 0.22)
     if (G.comet > 0) {
-      const g = x.createRadialGradient(300, H / 2, H * 0.3, 300, H / 2, H * 0.68)
-      g.addColorStop(0, c.big ? 'rgba(95,200,255,0)' : 'rgba(255,190,60,0)')
-      g.addColorStop(
-        1,
-        (c.big ? 'rgba(95,200,255,' : 'rgba(255,190,60,') +
-          (0.42 + 0.12 * Math.sin(clock * 18)) * Math.min(1, G.comet * 2) +
-          ')',
-      )
-      x.fillStyle = g
-      x.fillRect(0, -t, W, H + t * 2)
+      rim(c.big ? '#5fc8ff' : '#ffbe3c', (0.42 + 0.12 * Math.sin(clock * 18)) * Math.min(1, G.comet * 2))
     }
     if (f > 0) {
       x.fillStyle = 'rgba(255,255,255,' + f + ')'
       x.fillRect(0, -t, W, H + t * 2)
     }
   }
-  if (state === 'play' && G.heat > 0.1 && G.comet <= 0) {
-    const t = v.oy / v.k,
-      g = x.createRadialGradient(300, H / 2, H * 0.32, 300, H / 2, H * 0.7),
-      q = HEAT[Math.max(1, Math.round(G.heat))],
-      a = Math.round(clamp(G.heat * (0.13 + 0.035 * Math.sin(clock * 7)), 0, 0.75) * 255)
-        .toString(16)
-        .padStart(2, '0')
-    g.addColorStop(0, q + '00')
-    g.addColorStop(1, q + a)
-    x.fillStyle = g
-    x.fillRect(0, -t, W, H + t * 2)
-  }
-  if (state === 'play' && G.pain > 0) {
-    const t = v.oy / v.k,
-      a = G.pain,
-      g = x.createRadialGradient(300, H / 2, H * 0.16, 300, H / 2, H * 0.66)
-    g.addColorStop(0, 'rgba(255,30,70,' + a * a * 0.2 + ')')
-    g.addColorStop(1, 'rgba(255,20,62,' + Math.min(0.85, a * 0.95) + ')')
-    x.fillStyle = g
-    x.fillRect(-60, -t - 60, W + 120, H + t * 2 + 120)
-  }
+  if (state === 'play' && G.heat > 0.1 && G.comet <= 0)
+    rim(HEAT[Math.max(1, Math.round(G.heat))], clamp(G.heat * (0.13 + 0.035 * Math.sin(clock * 7)), 0, 0.75))
+  if (state === 'play' && G.pain > 0) rim('#ff143e', Math.min(0.85, G.pain * 0.95))
+  if (fringe.now !== fringe.a) $('rim').style.opacity = fringe.a = fringe.now
   if (state === 'play' && G.crash > 0) {
     const t = v.oy / v.k,
       a = G.crash
@@ -275,7 +265,7 @@ const scene = () => {
     const u = clamp((clock - deadAt - 0.3) / 0.55, 0, 1),
       e = 1 - (1 - u) ** 3,
       pulse = Math.exp(-7 * (clock - song.hit)),
-      free = H - 490,
+      free = shelf(v) - 224,
       ch = clamp(free / 0.9, 720, 980),
       k = Math.min(0.9, free / ch),
       top = v.oy / v.k
@@ -442,7 +432,7 @@ const render = () => {
     for (const k of ['hop', 'poke', 'cheer']) stand[k] += late
     const cw = c.clientWidth,
       ch = c.clientHeight,
-      q = Math.min(res, devicePixelRatio || 1, Math.sqrt(1.6e6 / (cw * ch || 1))),
+      q = Math.min(res, devicePixelRatio || 1, Math.sqrt(2.9e6 / (cw * ch || 1))),
       dock = c.closest('#inner')?.querySelector('.dock'),
       th = dock ? dock.offsetHeight : 0,
       vh = ch - th
@@ -582,8 +572,7 @@ let then = 0,
 
 const last = { x: 0, y: 0, cam: 0, sea: 0 }
 
-let beat = 1,
-  pace = STEP
+let beat = 1
 
 const remember = () => {
   last.x = G.p.x
@@ -613,16 +602,14 @@ const between = (f, draw) => {
 
 const follow = (k) => 1 - (1 - k) ** beat
 
-const LOW = 0.75
-
 const beats = { quick: 0, late: 0 }
 
 const steady = (d) => {
   if (!window.Phone?.pace || paused || panel || state !== 'play') return
   if (d < 0.0125) beats.quick++
   else beats.late++
-  if (beats.quick + beats.late < 500) return
-  if (beats.quick > 60 && beats.late > beats.quick * 0.2) Phone.pace(60)
+  if (beats.quick + beats.late < 300) return
+  if (beats.quick > 36 && beats.late > beats.quick * 0.2) Phone.pace(60)
   beats.quick = beats.late = 0
 }
 
@@ -658,15 +645,8 @@ const loop = (t) => {
   const real = clamp((t - then) / 1000, 0, 0.25),
     d = Math.min(state === 'play' ? 0.066 : 0.25, real)
   then = t
-  pace += (d - pace) * 0.04
-  slowFor = pace > 0.0185 ? slowFor + 1 : 0
-  if (slowFor > 24 && res > LOW) {
-    res = Math.max(LOW, res - (pace > 0.027 ? 0.5 : 0.25))
-    track('speed.drop', { res, state })
-    slowFor = 0
-    pace = STEP
-  }
   requestAnimationFrame(loop)
+  const began = performance.now()
   try {
     if (!window.bot) {
       left += d
@@ -679,6 +659,7 @@ const loop = (t) => {
     beat = Math.max(0.2, d * 60)
     between(left / STEP, render)
     if (reels.length) playReels(d)
+    gauge(real, performance.now() - began)
     tidy(state === 'play' ? 1.5 : 4)
     steady(d)
   } catch (e) {

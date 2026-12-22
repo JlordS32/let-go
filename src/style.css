@@ -1631,11 +1631,32 @@ button:disabled {
   flex: 1 0 100%;
   display: flex;
   align-items: center;
-  border: 2px solid #ffffff59;
   border-radius: 20px;
+  background: #ffffff2e;
   color: #fff;
 }
+#from i {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--c);
+}
+#from i svg {
+  width: 16px;
+  height: 16px;
+}
+#from i path {
+  fill: #fff;
+  stroke: #fff;
+}
 #from span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
   font-family: Fredoka, sans-serif;
   flex: 1;
   text-align: center;
@@ -2091,4 +2112,12 @@ button:disabled {
   width: 20px;
   height: 20px;
   vertical-align: -3px;
+}
+#rim {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  background: radial-gradient(ellipse 95% 72% at 50% 50%, transparent 45%, currentColor 100%);
 }

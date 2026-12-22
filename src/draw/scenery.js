@@ -4,7 +4,7 @@ const glass = { k: 1.5, x: 0, y: 0 }
 
 const sketch = (i) => {
   const had = tiles.get(i),
-    q = Math.min(2, glass.k)
+    q = Math.min(3, glass.k)
   if (had && (state === 'play' || Math.abs(had.q - q) < 0.01)) {
     tiles.delete(i)
     tiles.set(i, had)
@@ -59,6 +59,29 @@ const sketchOn = (i, n) => {
 const tile = (i) => sketchOn(i, 99)
 
 let dusk = 0
+
+const wall = { key: '', e: null }
+
+const baked = (i) => {
+  const rest = state === 'ready' ? 0 : 1,
+    t = tiles.get(i),
+    s = glass.k
+  if (Math.abs(dusk - rest) > 0.004) return null
+  const key = [i, rest, s, flat(i)].join()
+  if (wall.key === key) return wall.e
+  if (!t || t.left.length || Math.abs(t.e.width - W * s) >= 1) return null
+  const e = (wall.e ??= document.createElement('canvas'))
+  e.width = t.e.width
+  e.height = t.e.height
+  const c = (wall.c ??= e.getContext('2d', { alpha: false }))
+  c.globalAlpha = 1
+  c.fillStyle = paintSky(c, i, H, rest)
+  c.fillRect(0, 0, e.width, e.height)
+  c.globalAlpha = lerp(1, 0.42, rest)
+  c.drawImage(t.e, 0, 0)
+  wall.key = key
+  return e
+}
 
 const flat = (i) => tint(worlds[i].sky[0], worlds[i].sky[1], 0.35)
 

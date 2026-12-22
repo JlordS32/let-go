@@ -120,6 +120,7 @@ const at = (e) => {
 }
 
 const fit = () => {
+  ledge = 0
   H = clamp((W * stage.clientHeight) / (stage.clientWidth || 1), 800, 1400)
   document.documentElement.style.setProperty('--w', view().k * W + 'px')
   findNotch()

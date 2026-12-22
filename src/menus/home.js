@@ -85,6 +85,7 @@ const buildSide = () => {
 
 const dress = () => {
   document.body.dataset.state = state
+  ledge = 0
   deal()
   if (state !== 'play') buildSide()
   const ready = mem.bank >= price() && eggs().length > 0,
@@ -110,8 +111,8 @@ const dress = () => {
   }
   const k = starts()
   $('from').hidden = !mem.far
-  $('where').textContent = 'Start: ' + worlds[k].name
-  $('from').style.background = flat(k)
+  $('where').innerHTML = '<i>' + COIN + '</i>' + worlds[k].name
+  $('where').style.setProperty('--c', flat(k))
   $('b-less').disabled = !k
   $('b-more').disabled = k === mem.far
   $('b-shop').classList.toggle('ripe', ready)

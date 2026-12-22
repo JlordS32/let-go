@@ -27,6 +27,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Daily twist | `game/twist.js` |
 | Danger look and the water in a run | `draw/danger.js` |
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
+| Sharpness and frame times | `app/sharpness.js` |
 | Rivals to pass, their names, scores and rewards | `game/rivals.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |

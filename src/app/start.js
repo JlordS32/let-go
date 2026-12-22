@@ -109,6 +109,17 @@ window.lab = {
   decor,
   keepsakes,
   climbed,
+  scene,
+  gauge,
+  meter,
+  shelf,
+  view,
+  get res() {
+    return res
+  },
+  set res(q) {
+    res = q
+  },
   RIVALS,
   faced,
   crowds,

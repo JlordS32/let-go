@@ -17,6 +17,7 @@ const sameDay = (q) => new Date(q.t).toDateString() === new Date().toDateString(
 const die = () => {
   if (state !== 'play') return
   track('run.end', { score: climbed(), secs: Math.round(G.time), place: G.stage, why: G.cause })
+  speedNote()
   air(0, 300, 0)
   state = 'dead'
   deadAt = clock
