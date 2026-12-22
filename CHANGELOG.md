@@ -2,6 +2,10 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.19.1
+
+- Neon, Plasma, Supernova and Celestial are painted in flat colours, with no gradients. The stand behind a ball has flat rings instead of a soft light
+
 ## 0.19
 
 - Places change how the swing feels: wide vines in Jungle, springy sides in Candy Land, floating in Coral Reef, quick wind-up in Honey Hive, faster swings on Snow Peaks, short ropes in Crystal Cave, heavy air in Volcano, light air in Cloud Kingdom and on The Moon

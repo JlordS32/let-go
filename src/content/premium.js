@@ -42,7 +42,9 @@ const premium = [
       x.globalAlpha = 0.85
       for (let i = 0; i < 4; i++) ln(1.5, '#ff4fd8', -26, 4 + y + i * 9 - 9, 26, 4 + y + i * 9 - 9)
       for (let i = -3; i < 4; i++) ln(1.5, '#7a5bff', i * 4, 3, i * 13, 28)
-      disc(0, -9, 12, '#ffb02e55')
+      disc(0, -4, 15, '#ff4f9a')
+      x.fillStyle = '#1b1450'
+      for (const v of [-1, 3, 7]) x.fillRect(-16, v, 32, 1.6)
       x.globalAlpha = 1
     },
     front() {
@@ -68,7 +70,8 @@ const premium = [
         ln(4, '#ff5fe088', ...p)
         ln(1.6, '#ffe6ff', ...p)
       }
-      glow(x, 0, 0, 20, '#ff9cf5', 1.4)
+      disc(0, 0, 7.5, '#ff5fe0')
+      disc(0, 0, 4, '#ffe6ff')
     },
   },
   {
@@ -123,8 +126,8 @@ const premium = [
     rare: 3,
     back() {
       for (const [n, r, c, s] of [
-        [14, 52, '#ff4a1f88', 0.5],
-        [11, 44, '#ff9a2ecc', -0.8],
+        [14, 52, '#ff5a2e', 0.5],
+        [11, 44, '#ff9a2e', -0.8],
         [9, 36, '#ffe27a', 1.1],
       ]) {
         x.save()
@@ -141,10 +144,24 @@ const premium = [
       }
     },
     in() {
-      for (let i = 0; i < 5; i++) {
-        const a = clock * 0.8 + i * 1.3
-        glow(x, Math.cos(a) * 14, Math.sin(a * 1.3) * 14, 16, i % 2 ? '#ff5a1f' : '#ffffff', 1.4)
+      for (const [c, y, h, v] of [
+        ['#ffc02e', 9, 9, 3],
+        ['#ff8a2b', 17, 7, -4],
+      ]) {
+        x.fillStyle = c
+        x.beginPath()
+        x.moveTo(-30, 34)
+        for (let i = 0; i < 6; i++) {
+          const u = -30 + i * 12,
+            up = h * (0.6 + 0.4 * Math.sin(clock * 5 + i * 2.1 + v))
+          x.lineTo(u, y)
+          x.quadraticCurveTo(u + 3, y - 1, u + 6 + Math.sin(clock * v + i) * 2, y - up)
+          x.quadraticCurveTo(u + 9, y - 1, u + 12, y)
+        }
+        x.lineTo(34, 34)
+        x.fill()
       }
+      both(() => disc(15, 3, 3.6, '#ff9a5c'))
     },
   },
   {
@@ -182,17 +199,12 @@ const premium = [
         }
     },
     in() {
-      for (let i = 0; i < 4; i++) {
-        const a = clock * 0.5 + i * 1.6
-        glow(
-          x,
-          Math.cos(a) * 15,
-          Math.sin(a * 1.2) * 13,
-          22,
-          ['#ff5fc8', '#3f8bff', '#8a4bff', '#38e1ff'][i],
-          1.5,
-        )
-      }
+      x.save()
+      x.rotate(-0.5 + Math.sin(clock * 0.6) * 0.12)
+      el(0, 14, 30, 10, '#5b2ab0')
+      el(4, 19, 26, 8, '#c93fb0')
+      el(-4, -18, 26, 6, '#2b4fc8')
+      x.restore()
       for (let i = 0; i < 12; i++)
         disc(
           ((i * 37) % 46) - 23,

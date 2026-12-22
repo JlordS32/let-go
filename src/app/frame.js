@@ -485,11 +485,8 @@ const render = () => {
         s = stand
       x.save()
       x.translate(bx, by)
-      const g = x.createRadialGradient(0, -z * 24, 0, 0, -z * 24, z * 62)
-      g.addColorStop(0, 'rgba(255,255,255,.42)')
-      g.addColorStop(1, 'rgba(255,255,255,0)')
-      x.fillStyle = g
-      x.fillRect(-cw, -ch, cw * 2, ch * 2)
+      disc(0, -z * 24, z * 58, '#ffffff1a')
+      disc(0, -z * 24, z * 44, '#ffffff1f')
       x.scale(z, z)
       el(0, 9, 40, 9, 'rgba(28,32,96,.28)')
       x.fillStyle = '#d5dcff'
