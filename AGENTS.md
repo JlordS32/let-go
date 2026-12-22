@@ -54,7 +54,7 @@ Jaylou's newest message wins, then this file, then `docs/`. When Jaylou says som
 
 ## Git
 
-- The remote is the private repository https://github.com/JlordS32/let-go. Push `main` and the version tag with every version Jaylou gets.
+- The remote is https://github.com/JlordS32/let-go. It is open source, so everything committed can be read by anyone, history included. Push `main` and the version tag with every version Jaylou gets.
 - Commit messages never carry co-author or tool lines. Jaylou had them removed.
 - One commit for each finished piece of work, with a Conventional Commit message such as `feat(shop): ...`, `fix(water): ...`, `docs: ...`.
 - Tag every version Jaylou gets, such as `v0.15`.
@@ -68,3 +68,4 @@ Jaylou's newest message wins, then this file, then `docs/`. When Jaylou says som
 - Say clearly what was tested and what was not. So far nothing has been measured on a real phone by an agent.
 - When a small choice is open, pick one, say which, and keep going.
 - Private details about Jaylou do not belong in this project.
+- The code is under the MIT licence. The music, name and logo are not. List anything new made by someone else in [ASSETS.md](ASSETS.md).

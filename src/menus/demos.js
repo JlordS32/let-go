@@ -374,7 +374,7 @@ const reel = (k) => {
 }
 
 const playReels = (d) => {
-  for (let i = reels.length; i--; ) {
+  for (let i = reels.length; i--;) {
     const q = reels[i]
     if (!q.c.isConnected) {
       reels.splice(i, 1)
