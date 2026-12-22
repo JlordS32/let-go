@@ -326,6 +326,7 @@ The phone vibrates on grabs, Perfects, hits and big moments. Mute turns off soun
 
   **Index:** a collection book for 21 biomes, every danger and every boost. Each one reached or met can be collected for stars: 50 for the first biome and 10 more for each one after, 15 for a danger or boost, 30 for nitro and 150 for comet mode. Anything not found yet shows a question mark and a hint.
 - **Scores:** the ladder of rivals, and the top 10 of all time and of today.
+- **World leaderboard, browser only:** the top 30 of all time and of today, with the player's own place below. Players pick a name once and never log in, and no two share a name. The game over page shows today's place. Daily twist runs do not count. A run needs internet when it starts, and its score waits on the device if the connection drops at the end.
 - **Best line and ghost:** a dotted line marks the best height, and the best run flies alongside.
 - **Daily and weekly challenges:** always on, three of each, and everyone gets the same types. Daily ones pay 40, 60 and 90 stars, and all three give a chest and three more challenges. Weekly ones pay 150, 220 and 350, and all three give three chests. Weeks start on Monday, and rewards are paid at the end of a run. Finishing one a day builds a streak, and streaks of 3, 7 and 30 days unlock the Sun, Galaxy and Rainbow balls for good.
 
@@ -414,7 +415,6 @@ These notes come from store pages. The games haven’t been played for this comp
 
 - **Play Store release:** new personal developer accounts need [12 testers for 14 days in a row](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) first.
 - **iPhone version**
-- **Online leaderboards**
 - **Free gifts for logging in:** left out on purpose, because they can hide whether the game itself is fun.
 
 ## Stars, the currency
@@ -475,6 +475,8 @@ A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars,
 | 0.3 | Stages, comet mode, golden and freeze stars, black holes, building music, ghost and daily sky |
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
+
+**0.26:** a world leaderboard in the browser game, with names and no login.
 
 **0.25:** the game is free, and every set can be won in the shop with stars. The home screen and the game over page have fewer buttons.
 
