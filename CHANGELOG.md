@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.15
+
+- New shop hall and capsule machines, with the real prizes inside and Legendary ones on show
+- New pull animation that builds up by rarity
+- Outlines: 11 looks, from thin and off to liquid gold and a living rainbow. The thick white one Jaylou liked is a shop prize
+- Five premium balls: Neon and Plasma (Epic), Diamond, Supernova and Celestial (Legendary). Older Legendary balls glow too
+- New sound engine: mallets, bells, choir and a room echo, made in code. Notes always fit the music (C major), and the extra ones land on its beat
+- Menus run at the same speed on fast screens
+
 ## 0.14.3
 
 - Movement is drawn between physics steps, so it is even on 60, 90 and 120 Hz screens

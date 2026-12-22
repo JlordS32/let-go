@@ -17,7 +17,13 @@ const show = (k) => {
   if (k !== 'shop') roll = null
   if (k === 'shop' && !same && !roll) roll = null
   panel = k
-  $('veil').className = full ? 'full' : k === 'goal' ? 'dark' : k === 'pick' ? 'dark pick' : ''
+  $('veil').className = full
+    ? 'full' + (k === 'shop' ? ' vault' : '')
+    : k === 'goal'
+      ? 'dark'
+      : k === 'pick'
+        ? 'dark pick'
+        : ''
   if (full) {
     $('purse').innerHTML = COIN + mem.bank
     $('purse').disabled = k === 'shop'

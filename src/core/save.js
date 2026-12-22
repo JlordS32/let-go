@@ -6,7 +6,7 @@ try {
 
 mem.set = { music: true, buzz: true, calm: false, ghost: true, lag: 0, ...mem.set }
 
-mem.look = { wing: 'silk', trail: 'silk', aura: 'none', hat: 'none', ...mem.look }
+mem.look = { wing: 'silk', trail: 'silk', aura: 'none', rim: 'thin', hat: 'none', ...mem.look }
 
 mem.stat = { runs: 0, lanterns: 0, perfects: 0, blazes: 0, s: 0, days: 0, off: 0, ...mem.stat }
 

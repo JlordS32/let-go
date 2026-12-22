@@ -27,7 +27,11 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Game over card, song and shared picture | `game/run-card.js` |
 | Menu pages | `menus/`, one file for each page |
 | Ball, stars, scenery, logo, shared shapes | `draw/` |
-| Sound effects and music | `core/sound.js` |
+| Music, whooshes and simple tones | `core/sound.js` |
+| Mallet, bell, choir and boom sounds, and notes that fit the music | `core/synth.js` |
+| Outlines | `content/outlines.js` |
+| Glowing premium balls | `content/premium.js` |
+| Shop hall, machine and pull animation | `menus/gacha.js` |
 | Saved progress and upgrading old saves | `core/save.js` |
 | Touch, keys and buttons | `app/input.js` |
 | The frame loop, camera, quality drop on slow phones | `app/frame.js` |

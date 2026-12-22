@@ -41,6 +41,7 @@ const wings = [
     need: ['best', 5000],
   },
   ...balls,
+  ...premium,
   ...trophies,
 ]
 
@@ -95,6 +96,15 @@ for (const q of hats) q.need ??= ['pull', 1]
   put(wings, 1, 'blossom tiger soccer earth donut burger bear pig frog yarn pumpkin')
   put(wings, 2, 'moon panda cat penguin bee lady bubble ninja sun')
   put(wings, 3, 'gold saturn robot lava galaxy rainbow')
+  for (const [i, c] of Object.entries({
+    gold: '#ffb81f',
+    saturn: '#ff9a5c',
+    robot: '#38e1ff',
+    lava: '#ff5a1f',
+    galaxy: '#a85cff',
+    rainbow: '#ff8fd0',
+  }))
+    wings.find((q) => q.id === i).aglow = c
   trophies.forEach((q, i) => (q.rare = i < 6 ? 1 : i < 14 ? 2 : 3))
   put(trails, 0, 'silk sea')
   put(trails, 1, 'ember jade petal')

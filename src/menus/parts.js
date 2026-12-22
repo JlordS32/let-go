@@ -7,12 +7,21 @@ const unseen = () =>
         q.need.length &&
         open(q) &&
         !(mem.seen || []).includes(
-          l === wings ? 'w' + q.id : l === trails ? 't' + q.id : l === auras ? 'u' + q.id : 'h' + q.id,
+          l === wings
+            ? 'w' + q.id
+            : l === trails
+              ? 't' + q.id
+              : l === auras
+                ? 'u' + q.id
+                : l === rims
+                  ? 'r' + q.id
+                  : 'h' + q.id,
         ),
     ),
   )
 
-const keyOf = (l, q) => (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : 'h') + q.id
+const keyOf = (l, q) =>
+  (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : l === rims ? 'r' : 'h') + q.id
 
 const make = (tag, text, cls) => {
   const e = document.createElement(tag)
@@ -37,8 +46,7 @@ const tabs = (list, now, f) => {
   return d
 }
 
-const OPEN = 0.8,
-  COIN =
+const COIN =
     '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.100 1.200-6.200L3 9.600l6.200-.8z" fill="#ffb400" stroke="#ffb400" stroke-width="3" stroke-linejoin="round"/></svg>',
   stand = { hop: 9, poke: 9, cheer: 9, x: 0, y: 0, seen: -9 },
   LEFT = 'M15 5l-7 7 7 7',
@@ -195,6 +203,7 @@ const thumb = (k, q) => {
           wing: k === 'wing' ? q : wings[0],
           aura: k === 'aura' ? q : null,
           hat: k === 'hat' ? q : hats[0],
+          rim: k === 'rim' ? q : null,
         },
         { lx: 0, ly: 0 },
       )

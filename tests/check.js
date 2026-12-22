@@ -43,6 +43,8 @@ const main = async () => {
     m.bank = 50
     lab.pull(1)
     r['no pull without enough stars'] = m.bank === 50
+    r['outlines are in the shop and can be turned off'] =
+      lab.pool('style').some((o) => o.k === 'rim') && !lab.pool('style').some((o) => o.q.id === 'off')
     m.own = []
     const kinds = []
     for (let i = 0; i < 300; i++) kinds.push(lab.draw1('style').k)

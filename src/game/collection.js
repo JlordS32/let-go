@@ -2,6 +2,7 @@ const closet = {
   wing: ['Balls', wings],
   trail: ['Trails', trails],
   aura: ['Auras', auras],
+  rim: ['Outlines', rims],
   hat: ['Extras', hats],
 }
 
@@ -39,7 +40,8 @@ const have = (k) =>
         ? Math.max(mem.swing || 0, ...mem.runs.map((q) => q.s))
         : mem.stat[k]
 
-const shopKey = (q) => (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : 'h:') + q.id
+const shopKey = (q) =>
+  (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : rims.includes(q) ? 'r:' : 'h:') + q.id
 
 const open = (q) => {
   if (q.need[0] === 'pull') return mem.own.includes(shopKey(q))

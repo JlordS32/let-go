@@ -98,6 +98,7 @@ const hero = (o, look) => {
     x.stroke()
     x.restore()
   }
+  if (w.aglow) glow(x, 0, 0, 74 + Math.sin(clock * 3.2) * 7, w.aglow, 1.15)
   if (w.back) {
     x.save()
     x.rotate(t * 0.6)
@@ -108,15 +109,7 @@ const hero = (o, look) => {
   x.rotate(a)
   x.scale(1 + s, 1 - s)
   x.rotate(-a)
-  if (o.rim) {
-    blob(r + 1, goo)
-    x.strokeStyle = '#0c0b3440'
-    x.lineWidth = 9
-    x.stroke()
-    x.strokeStyle = '#ffffff'
-    x.lineWidth = 4.5
-    x.stroke()
-  }
+  if (o.rim || look.rim) (look.rim || pickOf('rim')).draw(r, goo)
   blob(r, goo)
   x.fillStyle = w.b
   x.fill()

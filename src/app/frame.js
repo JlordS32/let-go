@@ -384,9 +384,10 @@ const render = () => {
   x.restore()
   const c = (panel === 'moth' || panel === 'shop' || panel === 'index') && $('show')
   if (c) {
-    if (panel === 'shop') rolling()
-    idle = (idle + 1 / 60) % 1000
-    for (const k of ['hop', 'poke', 'cheer']) stand[k] += 1 / 60
+    const late = beat / 60
+    if (panel === 'shop') rolling(late)
+    idle = (idle + late) % 1000
+    for (const k of ['hop', 'poke', 'cheer']) stand[k] += late
     const cw = c.clientWidth,
       ch = c.clientHeight,
       q = Math.min(2, devicePixelRatio || 1),
@@ -406,23 +407,24 @@ const render = () => {
         u = cw / W,
         entry = panel === 'index' ? leaf_ : null,
         seen = entry && knows(entry.key),
-        home = panel === 'shop' ? 0 : entry ? entry.i : Math.min(mem.far || 0, HAVEN)
+        home = entry ? entry.i : Math.min(mem.far || 0, HAVEN)
       clock = idle
       x.setTransform(q, 0, 0, q, 0, 0)
+      if (panel === 'shop') {
+        lobby(cw, vh, ch)
+        gacha(cw, vh, ch)
+        clock = k
+        return
+      }
       x.fillStyle = paintSky(x, home, ch)
       x.fillRect(0, 0, cw, ch)
       x.save()
       x.scale(u, u)
-      x.globalAlpha = panel === 'shop' ? 0.8 : 0.5
+      x.globalAlpha = 0.5
       const t = tile(home),
         y = (idle * 14) % 900
       for (let i = -1; i < Math.ceil(ch / u / 900) + 1; i++) x.drawImage(t, 0, y + i * 900, W, 900)
       x.restore()
-      if (panel === 'shop') {
-        gacha(cw, vh)
-        clock = k
-        return
-      }
       if (entry) {
         sea(x, vh + 26 * Z, -10, cw + 20, ch + 80, 0, idle, 0.8, worlds[home])
         if (!seen) {

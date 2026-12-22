@@ -97,14 +97,20 @@ const finish = () => {
   roll.done = true
   if (roll.got.length > 1) {
     roll.i = roll.got.reduce((b, o, i) => (o.q.rare > roll.got[b].q.rare ? i : b), 0)
-    roll.t = OPEN + 0.6
+    roll.t = cue() + 0.6
     roll.boom = true
   }
   show('shop')
 }
 
 const wearing = (k, q) => {
-  const w = { wing: pickOf('wing'), trail: pickOf('trail'), aura: pickOf('aura'), hat: pickOf('hat') }
+  const w = {
+    wing: pickOf('wing'),
+    trail: pickOf('trail'),
+    aura: pickOf('aura'),
+    hat: pickOf('hat'),
+    rim: pickOf('rim'),
+  }
   if (k) w[k] = q
   return w
 }
@@ -158,249 +164,6 @@ const coffer = (t, lid) => {
   x.restore()
 }
 
-const machine = (t, busy) => {
-  const A = booth === 'ball' ? ['#ff5f7f', '#d83f63'] : ['#8b5cff', '#6a38dd']
-  const j = busy ? Math.sin(t * 46) * 2.2 * Math.min(1, t * 3) : 0
-  x.save()
-  x.translate(j, 0)
-  el(0, 58, 66, 10, 'rgba(28,32,96,.28)')
-  box(A[1], -54, -16, 108, 74, 16)
-  box(A[0], -54, -20, 108, 70, 16)
-  box('#ffffff', -60, -28, 120, 16, 8)
-  x.save()
-  x.beginPath()
-  x.arc(0, -74, 54, 0, TAU)
-  x.fillStyle = '#ffffff48'
-  x.fill()
-  x.clip()
-  for (let i = 0; i < 19; i++) {
-    const r = Math.floor(i / 6),
-      u = -42 + (i % 6) * 17 + (r % 2) * 8,
-      v = -34 - r * 15 + (busy ? Math.sin(t * 30 + i * 2) * 6 : Math.sin(clock * 1.5 + i) * 0.8),
-      c = RARE[[0, 1, 0, 2, 0, 1, 3, 0, 2, 1][i % 10]]
-    if (booth === 'ball') {
-      disc(u, v, 9.5, '#ffffff')
-      x.fillStyle = c.c
-      x.beginPath()
-      x.arc(u, v, 9.5, 0, Math.PI)
-      x.fill()
-    } else {
-      x.save()
-      x.translate(u, v)
-      x.rotate(i * 1.3)
-      x.scale(0.36, 0.36)
-      x.lineJoin = 'round'
-      starPath(x, 25)
-      x.fillStyle = x.strokeStyle = c.c
-      x.lineWidth = 12
-      x.stroke()
-      x.fill()
-      x.restore()
-    }
-  }
-  x.restore()
-  arcs(5, '#ffffffb0', [0, -74, 54])
-  arcs(6, '#ffffffa0', [0, -74, 43, 3.5, 4.4])
-  box('#ffffff', -16, -134, 32, 12, 6)
-  box('#3a1530', -34, 6, 30, 34, 8)
-  box('#ffffff30', -30, 10, 22, 6, 3)
-  x.save()
-  x.translate(26, 18)
-  disc(0, 0, 17, '#ffffff')
-  x.rotate(busy ? t * 9 : Math.sin(clock * 1.2) * 0.12)
-  box('#ffb81f', -14, -4.5, 28, 9, 4.5)
-  disc(0, 0, 5, '#ee9200')
-  x.restore()
-  x.restore()
-}
-
-const capsule = (r, q) => {
-  disc(0, 3, q, 'rgba(28,32,96,.2)')
-  disc(0, 0, q, '#ffffff')
-  x.fillStyle = RARE[r].c
-  x.beginPath()
-  x.arc(0, 0, q, 0, Math.PI)
-  x.fill()
-  x.fillStyle = RARE[r].d
-  x.fillRect(-q, -q * 0.07, q * 2, q * 0.14)
-  arcs(q * 0.1, '#ffffffc0', [0, 0, q * 0.74, 3.6, 4.3])
-}
-
-const gacha = (cw, ch) => {
-  const s = roll,
-    z = Math.min((ch - 70 * Z) / 215, cw / 230, 3.4)
-  x.save()
-  x.translate(cw / 2, ch - (s && !s.done ? ch * 0.24 : 20) - z * 58)
-  if (!s || s.i < 0) {
-    const p = 1 + 0.06 * Math.exp(-6 * stand.poke) * Math.cos(22 * stand.poke)
-    x.scale(z * p, z * (2 - p))
-    if (s?.chest) coffer(s.t, clamp((s.t - 0.8) / 0.35, 0, 1))
-    else machine(s ? s.t : 0, !!s)
-    if (s && !s.chest && s.t > 0.85) {
-      const f = clamp((s.t - 0.85) / 0.35, 0, 1)
-      x.translate(-19 - f * 4, 24 + f * 26)
-      x.scale(f, f)
-      x.rotate(f * 5)
-      capsule(s.top, 17)
-    }
-    x.restore()
-    return
-  }
-  x.restore()
-  const o = s.got[Math.min(s.i, s.got.length - 1)],
-    r = RARE[o.q.rare]
-  const veil = s.t < OPEN ? 0.55 : 0.9
-  x.fillStyle = 'rgba(10,9,42,' + veil + ')'
-  x.fillRect(0, 0, cw, ch + 400)
-  const head = 70 * Z,
-    room = ch - head - (s.done ? 18 : 64) * Z,
-    big = Math.min(room, cw * 1.08, 470 * Z),
-    wide = big * 0.8,
-    mid = head + room / 2,
-    f = big / 400
-  x.save()
-  x.translate(cw / 2, mid)
-  if (s.t < OPEN) {
-    const j = s.t / OPEN
-    glow(x, 0, 0, f * (200 + j * 170), r.c, 0.4 + j * 0.6)
-    x.rotate(Math.sin(s.t * 40) * 0.14 * j)
-    x.scale(1 + j * 0.14, 1 + j * 0.14)
-    if (s.chest) {
-      x.scale(f * 2.2, f * 2.2)
-      coffer(s.t, j > 0.75 ? (j - 0.75) * 2 : 0)
-    } else capsule(o.q.rare, f * 72 * Math.min(1, s.t * 8))
-  } else {
-    const u = s.t - OPEN,
-      z1 = 1 + 0.16 * Math.exp(-6 * u) * Math.cos(16 * u),
-      n = 12
-    x.save()
-    x.rotate(clock * 0.25)
-    x.fillStyle = r.c
-    x.globalAlpha = [0.1, 0.16, 0.26, 0.36][o.q.rare]
-    for (let i = 0; i < n; i++) {
-      x.rotate(TAU / n)
-      x.beginPath()
-      x.moveTo(0, 0)
-      x.lineTo(1600, -190)
-      x.lineTo(1600, 190)
-      x.fill()
-    }
-    x.restore()
-    glow(x, 0, 0, big * 0.75, r.c, 0.55)
-    const m = 10 + o.q.rare * 12,
-      g = 1 - Math.exp(-3 * u)
-    for (let i = 0; i < m && u < 2.8; i++) {
-      const a = i * 2.4,
-        l = f * (230 + ((i * 37) % 150)) * g
-      x.save()
-      x.translate(Math.cos(a) * l, Math.sin(a) * l + u * u * 70)
-      x.rotate(a + u * 3)
-      x.globalAlpha = clamp(2.8 - u, 0, 1)
-      x.fillStyle = ['#ffffff', r.c, '#ffdf3d'][i % 3]
-      x.fillRect(-7, -4, 14, 8)
-      x.restore()
-    }
-    x.scale(z1 * f, z1 * f)
-    const isNew = o.k !== 'stars' && !o.rep,
-      kindOf = { wing: 'Ball', trail: 'Trail', aura: 'Aura', hat: 'Extra', stars: 'Stars' }[o.k]
-    box(r.d, -160, -192, 320, 392, 38)
-    box(r.c, -160, -200, 320, 392, 38)
-    box('#20256b', -148, -146, 296, 206, 24)
-    text(r.name, 0, -172, 27, '#ffffff')
-    x.save()
-    x.beginPath()
-    x.roundRect(-148, -146, 296, 206, 24)
-    x.clip()
-    glow(x, 0, -43, 190, r.c, 0.5)
-    x.translate(0, -43)
-    if (o.k === 'stars') {
-      x.translate(0, -6)
-      pile(o.q.rare, 2.1)
-    } else if (o.k === 'trail') {
-      x.translate(66, 10)
-      x.scale(2.5, 2.5)
-      curl(o.q, -2, 0, 1.15, 11)
-      hero({ ...pose(0, 0), lx: 0.8, ly: -0.3 }, { wing: wings[0], hat: hats[0] })
-    } else {
-      const z = o.k === 'aura' ? 1.9 : o.k === 'hat' ? 2.5 : 2.8
-      x.translate(0, o.k === 'hat' ? 26 : 4)
-      x.scale(z, z)
-      doll(
-        {
-          wing: o.k === 'wing' ? o.q : wings[0],
-          aura: o.k === 'aura' ? o.q : null,
-          hat: o.k === 'hat' ? o.q : hats[0],
-        },
-        { lx: 0, ly: 0 },
-      )
-    }
-    x.restore()
-    let size = 37
-    x.font = face(size, 700)
-    const w = x.measureText(o.q.name).width
-    if (w > 280) size *= 280 / w
-    text(o.q.name, 0, 98, size, '#ffffff')
-    if (o.k === 'stars') text('Added to your stars', 0, 146, 23, '#ffffff')
-    else if (o.rep) text(kindOf + ' you own, +' + o.back + ' stars', 0, 146, 22, '#ffffff')
-    else text(kindOf, 0, 146, 25, '#ffffff')
-    if (isNew) {
-      x.save()
-      x.translate(128, -186)
-      x.rotate(0.16)
-      const k = 1 + 0.5 * Math.exp(-7 * u) * Math.cos(18 * u)
-      x.scale(k, k)
-      box('#0c0b3440', -50, -20, 100, 46, 23)
-      box('#ffdf3d', -50, -24, 100, 46, 23)
-      say(x, 'NEW', 0, 0, 27, INK)
-      x.restore()
-    }
-  }
-  x.restore()
-  if (s.t >= OPEN && s.t - OPEN < 0.16) {
-    x.fillStyle = 'rgba(255,255,255,' + (1 - (s.t - OPEN) / 0.16) * (calm ? 0.3 : 0.8) + ')'
-    x.fillRect(0, 0, cw, ch + 400)
-  }
-  if (s.t > OPEN + 0.25 && !s.done)
-    text(
-      s.got.length > 1 ? s.i + 1 + ' of ' + s.got.length : 'Tap to go on',
-      cw / 2,
-      ch - 34 * Z,
-      20 * Z,
-      '#ffffffd0',
-    )
-}
-
-const rolling = () => {
-  const s = roll
-  if (!s) return
-  s.t += 1 / 60
-  if (s.done) return
-  if (s.i < 0) {
-    if (s.t > s.knock && s.t < 1) {
-      s.knock += 0.13
-      tone(200 + s.knock * 260, 170, 0.07, 'triangle', 0.13)
-      buzz(6)
-    }
-    if (s.t > 1.3) {
-      s.i = 0
-      s.t = 0
-    }
-    return
-  }
-  if (s.t >= OPEN && !s.boom) {
-    s.boom = true
-    const r = s.got[s.i].q.rare
-    buzz([[25], [20, 25, 40], [20, 30, 20, 30, 70], [40, 30, 40, 30, 40, 30, 150]][r])
-    ;[0, 4, 7, 12, 16, 19, 24]
-      .slice(0, 3 + r + (r > 2 ? 1 : 0))
-      .forEach((n, i) =>
-        tone(523 * 2 ** (n / 12), 523 * 2 ** (n / 12), 0.4 + r * 0.12, 'triangle', 0.13, i * 0.055),
-      )
-    whoosh(400, 5000, 0.4 + r * 0.1, 0.25)
-  }
-  if (s.got.length === 1 && s.t > OPEN + 1.1) finish()
-}
-
 Object.assign(views, {
   shop(box) {
     const scene = make('div'),
@@ -415,7 +178,7 @@ Object.assign(views, {
       const t = tabs(
         [
           ['ball', 'Balls'],
-          ['style', 'Trails and more'],
+          ['style', 'Style'],
         ],
         booth,
         (k) => {
@@ -433,16 +196,14 @@ Object.assign(views, {
         tone(300, 520, 0.12, 'sine', 0.12)
         return
       }
-      if (roll.i < 0) {
-        roll.i = 0
-        roll.t = 0
-      } else if (roll.t < OPEN) roll.t = OPEN
-      else if (roll.t > OPEN + 0.25) onward()
+      if (roll.i < 0) roll.t = Math.max(roll.t, LEAD - 0.22)
+      else if (roll.t < cue()) roll.t = cue()
+      else if (roll.t > cue() + 0.25) onward()
     })
     if (roll && !roll.done) {
       const b = act('Skip', () => {
         roll.i = roll.got.length - 1
-        roll.t = OPEN + 0.01
+        roll.t = cue() + 0.01
         roll.boom = true
         roll.skip = true
         finish()
@@ -503,7 +264,7 @@ Object.assign(views, {
           )
           d.addEventListener('click', () => {
             roll.i = i
-            roll.t = OPEN + 0.6
+            roll.t = cue() + 0.6
             for (const e of g.children) e.setAttribute('aria-pressed', e === d)
             word()
             tone(520 + i * 20, 620 + i * 20, 0.08, 'triangle', 0.08)
@@ -550,15 +311,15 @@ Object.assign(views, {
             (EPIC - (booth === 'ball' ? mem.pity : mem.pity2).e) +
             ', Legendary within ' +
             (LEGEND - (booth === 'ball' ? mem.pity : mem.pity2).l) +
-            '. You have ' +
-            left.filter((o) => open(o.q)).length +
-            ' of ' +
-            left.length +
             '.',
           'luck',
         ),
+        make('p', left.filter((o) => open(o.q)).length + ' of ' + left.length + ' collected', 'luck'),
       )
-      two.append(pay(1, PULL, 'Pull 1'), pay(10, TEN, 'Pull 10'))
+      const ten = pay(10, TEN, 'Pull 10')
+      ten.classList.add('best')
+      ten.append(make('em', 'Epic or better'))
+      two.append(pay(1, PULL, 'Pull 1'), ten)
     }
     tray.append(two)
     box.append(tray)

@@ -30,12 +30,17 @@ const band = async () => {
     n.loopEnd = window.LOOPAT[1]
     n.connect(f)
     n.start(0, n.loopStart)
+    loop1.from = ac.currentTime
     loop1.on = true
   } catch {}
 }
 
 const tone = (f, to, d, type = 'sine', v = 0.15, at = 0) => {
   if (!ac || mem.mute || ac.state !== 'running') return
+  if (Math.abs(to / f - 1) < 0.04 && (type === 'triangle' || type === 'sine') && f > 150) {
+    const long = d > 0.45
+    if (strike(long || f > 1500 ? 'bell' : 'mallet', inKey(f), v * 1.5, at, long ? 0.5 : 0.3)) return
+  }
   const t = ac.currentTime + at,
     o = ac.createOscillator(),
     g = ac.createGain()
@@ -44,7 +49,7 @@ const tone = (f, to, d, type = 'sine', v = 0.15, at = 0) => {
   o.frequency.exponentialRampToValueAtTime(to, t + d)
   g.gain.setValueAtTime(v, t)
   g.gain.exponentialRampToValueAtTime(0.001, t + d)
-  o.connect(g).connect(ac.destination)
+  o.connect(g).connect(bus().dry)
   o.start(t)
   o.stop(t + d)
 }
@@ -76,7 +81,7 @@ const whoosh = (from, to, d, v) => {
   g.gain.setValueAtTime(0.001, t)
   g.gain.linearRampToValueAtTime(v, t + 0.02)
   g.gain.exponentialRampToValueAtTime(0.001, t + d)
-  o.connect(f).connect(g).connect(ac.destination)
+  o.connect(f).connect(g).connect(bus().dry)
   o.start(t, Math.random() * 0.4)
   o.stop(t + d)
 }
