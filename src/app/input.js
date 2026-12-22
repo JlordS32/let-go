@@ -66,6 +66,14 @@ $('b-deal').addEventListener('click', () => {
   show('sets')
 })
 
+$('b-twist').addEventListener('click', () => {
+  if (state !== 'ready') return
+  twist = todays()
+  press(G.p, true)
+  G.held = !!G.hook
+  cv.focus({ preventScroll: true })
+})
+
 $('again').addEventListener('click', () => {
   if (clock - deadAt < 0.9) return
   press(G.p, true)
@@ -112,6 +120,7 @@ const at = (e) => {
 }
 
 const fit = () => {
+  ledge = 0
   H = clamp((W * stage.clientHeight) / (stage.clientWidth || 1), 800, 1400)
   document.documentElement.style.setProperty('--w', view().k * W + 'px')
   findNotch()

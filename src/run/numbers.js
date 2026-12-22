@@ -11,11 +11,11 @@ const wilds = (g) => Object.keys(g.build).filter((k) => BUILD[k].wild).length
 const WET = (g) =>
   g.on.drain > 0 || g.rest > 0 || g.learning()
     ? 0
-    : (22 + Math.min(g.score, 5000) * 0.0072 + clamp(g.score - 5000, 0, 55000) * 0.0046) *
-        (1 - g.lv('low') * 0.12) *
+    : (22 + Math.min(g.score, 5000) * 0.0072 + clamp(g.score - 5000, 0, 55000) * 0.0024) *
+        (1 - g.lv('light') * 0.12) *
         (1 + g.lv('gold') * 0.12) *
         (1 + wilds(g) * 0.1) *
-        (1 + g.charge * (g.hook?.kind === 'boost' ? 0 : 0.45)) *
+        (1 + clamp(g.charge - 0.5, 0, 0.5) * (g.hook?.kind === 'boost' ? 0 : 0.4)) *
         Math.max(
           g.hunt * 0.8,
           clamp((g.tide - g.p.y - 120) / 420, lerp(0.2, 0.8, clamp(g.score / 25000, 0, 1)), 1),
@@ -25,8 +25,10 @@ const WET = (g) =>
 const HASTE = 0.24,
   MISS = 2,
   GRACE = 3,
+  DRY = 12,
   GRIP = 40,
-  EASE = 2
+  EASE = 2,
+  LIFT = 1.5
 
 const slack = (n) => Math.max(0.45, 1 - 0.12 * Math.max(0, n - EASE))
 

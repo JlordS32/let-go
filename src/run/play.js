@@ -73,6 +73,7 @@ Object.assign(swing, {
     tone(330, 240, 0.16, 'sine', 0.1, 0.09)
     if (g.kind === 'boost') this.dry ??= this.score
     this.hook = g
+    this.perch = 0
     g.hold = 0
     this.charge = 0
     this.glide = 0
@@ -80,7 +81,7 @@ Object.assign(swing, {
       rx = p.x - g.x,
       ry = p.y - g.y
     this.sense = rx * p.vy - ry * p.vx >= 0 ? 1 : -1
-    const arm = g.way ? STRETCHES[g.way].arm : 1
+    const arm = g.way ? STRETCHES[g.way].arm : this.law('arm')
     this.L = clamp(Math.hypot(rx, ry), 84 * arm, (112 + this.lv('rope') * 10) * arm)
     this.hopped = 0
     this.enter(g)
@@ -92,10 +93,10 @@ Object.assign(swing, {
       setOn()?.accent(f)
       this.orb(g.x, g.y, g.kind === 'plain' ? 3 : 7, g.color)
       const pan = (g.x - 300) / 420
-      strike('mallet', inKey(f), 0.5, 0, 0.35, pan)
-      strike('bell', inKey(f * 2), 0.09 + this.lvl * 0.02, 0, 0.6, pan)
-      if (this.chain > 2) strike('mallet', inKey(f * 1.5), 0.17, onGrid(), 0.5, -pan)
-      if (this.chain > 5) strike('mallet', inKey(f / 2), 0.3, 0, 0.3)
+      strike(lead(), inKey(f), 0.5, 0, 0.35, pan)
+      strike(shine(), inKey(f * 2), 0.09 + this.lvl * 0.02, 0, 0.6, pan)
+      if (this.chain > 2) strike(lead(), inKey(f * 1.5), 0.17, onGrid(), 0.5, -pan)
+      if (this.chain > 5) strike(lead(), inKey(f / 2), 0.3, 0, 0.3)
     } else tone(196, 190, 0.2, 'triangle', 0.1)
     buzz(12)
   },
@@ -111,17 +112,19 @@ Object.assign(swing, {
       this.aim = null
       ring(p.x, p.y + 14, 22, '#ffffff')
       burst(p.x, p.y + 14, 10, '#ff7a3c', 320, 8)
-      strike('mallet', step5(7), 0.3, 0, 0.3)
+      strike(lead(), step5(7), 0.3, 0, 0.3)
       whoosh(500, 2000, 0.2, 0.2)
       buzz(15)
     }
   },
   up() {
     this.held = false
-    if (!this.hook) return
+    if (!this.hook || state === 'ready') return
     const p = this.p,
       echo = this.lv('echo') && this.plan && ++this.beats % 5 === 0,
-      mark = echo ? 0 : this.rate(),
+      rated = echo ? 0 : this.rate(),
+      wild = this.charge >= 1 && this.hook.kind !== 'boost',
+      mark = wild && rated !== 0 ? 1 : rated,
       plan = this.plan,
       hit = mark === 0,
       l = this.launch(p, this.charge, hit ? undefined : [0, 1.09, 1.05, 1][mark < 0 ? 2 : mark]),
@@ -129,6 +132,10 @@ Object.assign(swing, {
       sprung = this.hook.kind === 'boost',
       rushed = !hit && this.hook.hold < HASTE
     this.slop = clamp(this.slop + (rushed ? 2 : [-2, -2, -1, MISS][mark] || 0), 0, 6)
+    if (wild && mark && l.vy > -this.speed()) {
+      l.vx *= 0.45
+      l.vy = -this.speed()
+    }
     if (rushed || mark === 3) {
       const k = slack(this.slop)
       l.vx *= k
@@ -152,6 +159,7 @@ Object.assign(swing, {
       this.log.push(mark)
       if (hit) this.chain++
       this.judge(mark)
+      if (wild && mark) this.hit.big = 'Full swing!'
       if (hit) this.chain--
     }
     if (setOn()) flourish(p.x, p.y, hit ? 10 : 5)
@@ -208,8 +216,8 @@ Object.assign(swing, {
           [2, 0.3],
           [4, 0.24],
         ])
-          strike('mallet', step5(n + k), v, 0, 0.4, pan)
-        strike('bell', step5(n + 5), 0.2, 0, 0.7, pan)
+          strike(lead(), step5(n + k), v, 0, 0.4, pan)
+        strike(shine(), step5(n + 5), 0.2, 0, 0.7, pan)
         strike('boom', 1.7, 0.34, 0, 0.1)
         run5(n + 5, 2 + this.lvl, 0.1 + this.lvl * 0.012)
         if (this.lvl > 1) strike('choir', step5(this.lvl > 3 ? 5 : 3), 0.08 + this.lvl * 0.015, 0, 0.6)
@@ -218,18 +226,18 @@ Object.assign(swing, {
     } else if (mark === 1) {
       if (fair) this.tide += 14
       this.squashV = 7
-      strike('mallet', step5(6), 0.32, 0, 0.35)
-      strike('mallet', step5(8), 0.22, onGrid(), 0.45)
+      strike(lead(), step5(6), 0.32, 0, 0.35)
+      strike(lead(), step5(8), 0.22, onGrid(), 0.45)
       tone(110, 55, 0.2, 'sine', 0.25)
       whoosh(600, 1700, 0.22, 0.14)
       buzz(12)
     } else if (mark === 2) {
-      strike('mallet', step5(5), 0.24, 0, 0.3)
+      strike(lead(), step5(5), 0.24, 0, 0.3)
       whoosh(700, 1200, 0.14, 0.08)
     } else if (mark === 3) {
       const late = this.hit.off > 0
       this.chain = Math.floor(this.chain / 2)
-      strike('mallet', late ? 98 : 131, 0.3, 0, 0.15)
+      strike(lead(), late ? 98 : 131, 0.3, 0, 0.15)
       tone(late ? 230 : 330, late ? 120 : 250, 0.18, 'triangle', 0.07)
       buzz(late ? [30] : [12, 30, 12])
     } else whoosh(700, 1200, 0.14, 0.08)
@@ -252,6 +260,7 @@ Object.assign(swing, {
     }
     this.glide = Math.max(this.glide, l.glide)
     this.charge = 0
+    if (!this.shot++ && mem.stat.runs > 2 && !twist) this.liftoff(mark)
     if (hit) {
       this.streakUp()
       if (this.lv('fast') && this.comet <= 0) this.streakUp()
@@ -268,11 +277,21 @@ Object.assign(swing, {
           })
     }
   },
+  liftoff(mark) {
+    if (mark === 0) {
+      this.fly('', LIFT)
+      this.say('Lift-off!', true, '#ffdf3d')
+    } else if (mark === 1) {
+      this.p.vy *= 1.3
+      this.glide = Math.max(this.glide, 0.6)
+    }
+  },
   chase(d) {
-    const calmed = this.ice > 0 || this.on.drain > 0 || this.comet > 0
+    const calmed = this.learning() || this.ice > 0 || this.on.drain > 0 || this.comet > 0
     this.idle = calmed ? 0 : this.rest > 0 ? this.idle : this.idle + d
+    this.perch = calmed || !this.hook ? 0 : this.rest > 0 ? this.perch : this.perch + d
     const was = this.hunt,
-      late = this.idle - GRACE
+      late = Math.max(this.perch - GRACE * clamp(this.L / 112, 1, 1.5), this.idle - DRY)
     this.hunt = late > 0 ? Math.min(1, late / 2.2) : Math.max(0, was - d * 4)
     if (this.hunt && !was) {
       this.warn = 1
@@ -363,17 +382,24 @@ Object.assign(swing, {
     if (this.path.length < this.time * 10 && this.path.length < 3000)
       this.path.push([Math.round(p.x), Math.round(p.y)])
     let lift = 0
-    if (ob.wave) {
-      this.surge += this.ice > 0 ? 0 : d
-      const every = lerp(7, 4.2, rush),
+    if (ob.wave || (this.stage && this.comet <= 0)) {
+      this.surge +=
+        this.ice > 0 || (this.surge < 1 && this.tide - p.y < 260) || this.leg?.k === 'giant' ? 0 : d
+      const every = ob.wave ? lerp(7, 4.2, rush) : lerp(30, 20, clamp(this.score / 20000, 0, 1)),
         w = this.surge - every + 1.5
       if (w > 0 && !this.told) {
         this.told = 1
         this.warn = 1
         whoosh(150, 700, 1.4, 0.3)
+        buzz([25, 40, 25])
+        const words = hint('wave', 'Big wave!')
+        if (words) this.say(words, true, '#8fe6ff')
       }
-      if (w > 0.6) lift = Math.sin(clamp((w - 0.6) / 1.7, 0, 1) * Math.PI) * lerp(50, 130, rush)
-      if (w > 2.3) {
+      if (w > 0.6)
+        lift =
+          Math.sin(clamp((w - 0.6) / 2.4, 0, 1) * Math.PI) *
+          (ob.wave ? lerp(50, 130, rush) : lerp(60, 120, clamp(this.score / 20000, 0, 1)))
+      if (w > 3) {
         this.surge = 0
         this.told = 0
       }
@@ -493,7 +519,8 @@ Object.assign(swing, {
       const riding = this.ride(g, d)
       if (this.lv('slow') && this.plan && Math.abs(this.plan.t - this.time) < 0.12)
         slow = Math.min(slow, 0.55)
-      if (this.learning() && this.plan && Math.abs(this.plan.t - this.time) < 0.1) slow = Math.min(slow, 0.45)
+      if (this.learning() && this.plan && Math.abs(this.plan.t - this.time) < 0.1)
+        slow = Math.min(slow, this.lit.length < 3 ? 0.1 : 0.45)
       if (this.plan && this.time >= this.plan.t && !this.plan.rung) this.plan.rung = 1
       if (this.plan && this.time > this.plan.t + 0.16 + Math.max(0, mem.set.lag / 1000)) {
         this.lastT = this.plan.t
@@ -534,13 +561,13 @@ Object.assign(swing, {
     if (p.x < 20 || p.x > W - 20) {
       p.x = clamp(p.x, 20, W - 20)
       p.vx *= -0.9
-      if (this.lv('wall') && !this.hook && this.comet <= 0) {
+      if ((this.lv('wall') || this.law('wall', 0)) && !this.hook && this.comet <= 0) {
         p.vy = Math.min(p.vy, -this.speed() * 0.78)
         p.vx = clamp(p.vx * 1.1, -420, 420)
         this.squashV = -12
         ring(p.x, p.y, 26, '#7ff5ff')
         burst(p.x, p.y, 10, '#7ff5ff', 380, 9)
-        strike('mallet', step5(6), 0.3, 0, 0.3)
+        strike(lead(), step5(6), 0.3, 0, 0.3)
         buzz(15)
       }
       this.sense *= -1
@@ -552,14 +579,18 @@ Object.assign(swing, {
         if (!q.lit && dist(q, p) < 115) {
           this.light(q)
           ring(q.x, q.y, 24, '#e3a0ff')
-          strike('bell', inKey(q.tone * 2), 0.14, 0, 0.5)
+          strike(shine(), inKey(q.tone * 2), 0.14, 0, 0.5)
         }
-    const steps = this.begin ? HEADSTART : FIRST
-    if (this.early < steps.length && climbed() >= steps[this.early] && mem.stat.runs > 0) {
+    if (!this.early && climbed() >= FIRST && mem.stat.runs > 0) {
       this.early++
       this.due = 0.4
     }
+    if (this.twist === 'cards' && climbed() >= 400 + this.storm * 400) {
+      this.storm++
+      this.due = 0.4
+    }
     this.halfway()
+    this.duel(d)
     this.explain()
     if (p.y < this.top && !this.thrown) this.top = p.y
     this.airT -= d
@@ -633,6 +664,9 @@ Object.assign(swing, {
     if (gap > 120 && this.close) {
       this.close = 0
       this.nears++
+      this.paid += 3
+      this.orb(p.x, p.y, 3, '#ffd21f')
+      this.say('Saved!', true, '#8fe6ff')
       if (!this.hook) {
         p.vy *= 1.12
       }
@@ -642,7 +676,7 @@ Object.assign(swing, {
       buzz([15, 30, 30])
     }
     this.grow()
-    this.pegs = this.pegs.filter((g) => g.y < this.tide + 60 || g === this.hook)
+    this.pegs = this.pegs.filter((g, i, l) => g.y < this.tide + 60 || g === this.hook || i === l.length - 1)
     this.steps++
     this.trail.push({ x: p.x, y: p.y, hot: this.glide > 0 || this.charge > 0.3 || this.comet > 0 })
     if (this.trail.length > 38 + Math.min(8, this.chain) * 4) this.trail.shift()
@@ -657,6 +691,7 @@ Object.assign(swing, {
       this.held = false
       this.charge = 0
       p.y = this.sea - 6
+      this.close = 0
       p.vy = -this.speed() * 1.75
       p.vx = (300 - p.x) * 0.6
       this.glide = 0.5
@@ -666,14 +701,33 @@ Object.assign(swing, {
       tone(220, 880, 0.3, 'sine', 0.25)
       buzz(25)
     }
-    const swept = lift > 12 || (!!this.hook && this.sea < this.hook.y - 10)
+    const swept = this.hunt > 0.6
+    if (p.y > this.sea + (this.hook ? 10 : 0) && !swept && this.learning()) {
+      this.hook = null
+      this.plan = null
+      this.held = false
+      this.charge = 0
+      p.y = this.sea - 6
+      p.vy = -this.speed() * 1.5
+      p.vx = (300 - p.x) * 0.7
+      this.glide = 0.5
+      this.tide += 60
+      this.squashV = -14
+      this.thrown = true
+      burst(p.x, this.sea, 16, '#ffffff', 420, 8)
+      tone(260, 620, 0.24, 'sine', 0.2)
+      buzz(15)
+    }
     if (
       p.y > this.sea + (this.hook ? 10 : 0) &&
       !swept &&
       (this.safe > 1 || (this.lv('surf') && this.surfed !== this.stage))
     ) {
       if (this.lv('surf') && this.surfed !== this.stage) this.surfed = this.stage
-      else this.safe--
+      else {
+        this.safe--
+        track('heart.lost', { left: this.safe, score: this.score })
+      }
       this.beatHp = 1
       this.popped = 1
       this.hook = null
@@ -682,11 +736,12 @@ Object.assign(swing, {
       this.charge = 0
       p.y = this.sea - 6
       this.thrown = true
-      this.rest = Math.max(this.rest, 1.2)
-      p.vy = -this.speed() * 1.7
+      this.rest = Math.max(this.rest, 2.2)
+      p.vy = -this.speed() * 1.95
       p.vx = (300 - p.x) * 0.7
-      this.glide = 0.55
-      this.tide += 130
+      this.glide = 0.7
+      this.tide += 260
+      this.rescue()
       slow = calm ? 0.7 : 0.45
       this.hurt(1)
       {
@@ -723,6 +778,11 @@ Object.assign(swing, {
       burst(p.x, this.sea, 24, '#ffffff', 520, 9)
     }
     if (p.y > this.sea + (this.hook ? 10 : 0)) {
+      if (swept) {
+        this.safe = 0
+        this.popped = 1
+      }
+      this.drowned = swept
       this.cause = swept ? 'The wave caught you' : 'Out of hearts'
       burst(p.x, this.sea, 26, '#9fe8ff', 520, 11)
       whoosh(1600, 200, 0.6, 0.4)

@@ -10,3 +10,4 @@ android/release/
 .env
 *.local.json
 art/shots/
+android/release/

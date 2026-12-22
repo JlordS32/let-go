@@ -6,7 +6,7 @@ Object.assign(views, {
       const d = make('div', null, i < n ? 'past' : i === n ? 'now' : ''),
         p = make('i')
       if (q.epic) p.append(chipOf(2))
-      else p.innerHTML = q.stars ? COIN : CHEST
+      else p.innerHTML = q.stars ? COIN : chestPic(0)
       d.append(
         make('small', i === n ? 'Today' : 'Day ' + (i + 1)),
         p,

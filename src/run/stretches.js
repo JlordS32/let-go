@@ -17,14 +17,15 @@ Object.assign(swing, {
   stretch(h) {
     if (this.leg?.left > 0) return this.leg
     this.leg = null
-    if (h < (mem.stat.runs < 3 ? 1000 : 250) || --this.toLeg > 0) return null
+    const party = this.twist === 'party'
+    if ((!party && h < (mem.stat.runs < 3 ? 1000 : 250)) || --this.toLeg > 0) return null
     const at = worldAt(h),
-      met = Object.keys(STRETCHES).slice(0, at + 1),
+      met = Object.keys(STRETCHES).slice(0, party ? 6 : at + 1),
       l = met.length > 1 ? met.filter((k) => k !== this.lastLeg) : met,
       own = met[at],
       k = own && l.includes(own) && this.rand() < 0.6 ? own : l[Math.floor(this.rand() * l.length)]
     this.lastLeg = k
-    this.toLeg = Math.round((16 + this.rand() * 12) / (1 + this.lv('feast')))
+    this.toLeg = Math.round((party ? 2 : 16 + this.rand() * 12) / (1 + this.lv('feast')))
     return (this.leg = { k, left: STRETCHES[k].n })
   },
   enter(g) {

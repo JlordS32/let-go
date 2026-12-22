@@ -17,15 +17,18 @@ const show = (k) => {
   if (k !== 'shop') roll = null
   if (k === 'shop' && !same && !roll) roll = null
   panel = k
+  if (!same) track('menu.open', { menu: k })
   $('veil').className = full
     ? 'full' + (k === 'shop' ? ' vault' : k === 'sets' ? ' rack' : '')
     : k === 'goal' || k === 'gift'
       ? 'dark'
       : k === 'pick'
         ? 'dark pick'
-        : ''
+        : k === 'pause' || k === 'set'
+          ? 'dark desk'
+          : ''
   if (full) {
-    $('purse').innerHTML = COIN + mem.bank
+    $('purse').innerHTML = COIN + (mem.bank - pending())
     $('purse').disabled = k === 'shop'
   }
   $('head').textContent = {
@@ -36,7 +39,7 @@ const show = (k) => {
     index: 'Index',
     isle: 'Your island',
     sets: 'Sets',
-    runs: 'Best runs',
+    runs: 'Scores',
     set: 'Settings',
     look: 'Menu background',
     pause: 'Paused',

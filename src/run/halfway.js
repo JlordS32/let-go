@@ -11,6 +11,7 @@ const hint = (k, words) => {
 
 const TELL = {
   drift: ['Breaks your combo', 1],
+  spike: ['Breaks your combo', 1],
   bump: ['Bounces you'],
   planet: ['Pulls you in'],
   crumble: ['Breaks if you hold on'],
@@ -32,8 +33,7 @@ Object.assign(swing, {
     this.half = this.stage
     if (chestAhead(this.stage)) {
       mem.half.push(this.stage)
-      this.chests++
-      this.chestPop = 1
+      this.crate()
       this.say('Halfway: a chest!', true, '#ffdf3d')
     } else {
       this.paid += 10
@@ -48,7 +48,7 @@ Object.assign(swing, {
     q.told = hint(k, TELL[k][0])
   },
   explain() {
-    for (const q of this.things) this.point(q, q.k)
+    for (const q of this.things) if (!q.i) this.point(q, q.k)
     for (const g of this.pegs) if (!g.lit) this.point(g, g.way || g.kind)
   },
   labels() {

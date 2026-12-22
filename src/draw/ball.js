@@ -207,6 +207,7 @@ const hero = (o, look) => {
   }
   x.rotate(t)
   w.front?.()
+  h.draw?.()
   if (h.id === 'flower') flower(-13, -17, 11, '#ff8fc4', '#ffdf3d')
   if (h.id === 'straw') {
     x.translate(5, -19)

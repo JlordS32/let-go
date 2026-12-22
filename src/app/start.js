@@ -1,3 +1,5 @@
+track('app.start', { runs: mem.stat.runs, far: mem.far || 0 })
+
 prep()
 
 fit()
@@ -13,10 +15,15 @@ addEventListener('resize', () => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    track('app.hide', { state })
     pause()
     flush()
+    stash()
     ac?.suspend()
-  } else ac?.resume()
+  } else {
+    track('app.show')
+    ac?.resume()
+  }
 })
 
 if (window.Phone) wake()
@@ -26,6 +33,16 @@ document.fonts?.load('600 40px Fredoka')
 document.fonts?.load('700 40px Fredoka')
 
 window.lab = {
+  track,
+  report,
+  diary,
+  EVENTS,
+  repair,
+  loadSave,
+  save,
+  stash,
+  rescueGame,
+  loop,
   takeGift,
   giftReady,
   starts,
@@ -42,7 +59,20 @@ window.lab = {
   INDEX,
   auras,
   trails,
-  RARE,
+  voices,
+  setOf,
+  pair,
+  sets,
+  kit,
+  tuneUp,
+  VOICES,
+  setOn,
+  setFull,
+  die,
+  playReels,
+  reel,
+  piecesOf,
+  listen,
   draw1,
   open,
   prizes,
@@ -51,13 +81,19 @@ window.lab = {
   deal,
   kinds,
   buildSide,
+  hide,
+  reveal,
+  unbox,
+  crate,
+  boxes,
+  rollBox,
+  RARE,
   show,
   get roll() {
     return roll
   },
   worlds,
   isle,
-  sets,
   owns,
   paidFor,
   tryOn,
@@ -73,6 +109,29 @@ window.lab = {
   decor,
   keepsakes,
   climbed,
+  scene,
+  gauge,
+  meter,
+  shelf,
+  view,
+  get res() {
+    return res
+  },
+  set res(q) {
+    res = q
+  },
+  RIVALS,
+  faced,
+  crowds,
+  SPIKES,
+  get twist() {
+    return twist
+  },
+  set twist(q) {
+    twist = q
+  },
+  TWISTS,
+  todays,
   middle,
   showMenu,
   spot,
@@ -116,5 +175,7 @@ window.lab = {
 }
 
 stock().mix.forEach((o) => chore(() => capsule(o.q.rare, 0, o)))
+
+tuneUp(pickOf('voice'))
 
 requestAnimationFrame(loop)

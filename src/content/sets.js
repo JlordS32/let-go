@@ -320,8 +320,3 @@ const sets = [
     },
   },
 ]
-
-for (const q of sets) {
-  q.ball.need = q.trail.need = ['set', q.id]
-  q.ball.rare = q.trail.rare = 3
-}

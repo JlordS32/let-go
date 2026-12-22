@@ -42,7 +42,7 @@ const wings = [
   },
   ...balls,
   ...premium,
-  ...(MONEY ? sets.map((q) => q.ball) : []),
+  ...fromSets('ball'),
   ...trophies,
 ]
 
@@ -67,7 +67,7 @@ const trails = [
   { id: 'prism', name: 'Rainbow', a: '#ff6b6b', b: '#5cc4ff', style: 'rainbow', rare: 3 },
   { id: 'cosmos', name: 'Galaxy', a: '#5a22b8', b: '#ff7ad1', style: 'spark', rare: 3 },
   { id: 'phoenix', name: 'Phoenix', a: '#ff4a1f', b: '#ffd23d', style: 'star', rare: 3 },
-  ...(MONEY ? sets.map((q) => q.trail) : []),
+  ...fromSets('trail'),
 ]
 
 for (const q of trails) q.need ??= ['pull', 1]
@@ -86,6 +86,7 @@ const hats = [
   { id: 'viking', name: 'Viking helmet', rare: 1 },
   { id: 'wizard', name: 'Wizard hat', rare: 2 },
   { id: 'halo', name: 'Halo', rare: 3 },
+  ...fromSets('hat'),
 ]
 
 for (const q of hats) q.need ??= ['pull', 1]
@@ -381,6 +382,7 @@ const auras = [
       }
     },
   },
+  ...fromSets('aura'),
 ]
 
 for (const q of auras) q.need ??= ['pull', 1]

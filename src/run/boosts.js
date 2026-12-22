@@ -80,7 +80,7 @@ Object.assign(swing, {
     this.cine = { t: 0, wind: calm ? 0.12 : big ? 0.85 : 0.24, big: big ? 1 : 0, boom: 0 }
     this.hook = null
     this.plan = null
-    this.comet = t * (1 + this.lv('burn') * 0.15)
+    this.comet = t * (1 + this.lv('charm') * 0.2)
     this.big = big ? 1 : 0
     this.charge = 0
     this.glide = 0

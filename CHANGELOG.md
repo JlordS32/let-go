@@ -6,6 +6,105 @@ Newest first. The design document has the full rules. Versions 0.10 to 0.12 were
 
 - Google Play files in `store/`, a guide in `docs/publishing.md`, and `npm run bundle` for a signed store build. The game itself is unchanged
 
+## Next
+
+- Letting go of the screen or the space bar on the menu could stop the menu until the game recovered. Found by the random-tapping test. Fixed
+- `npm run wild` taps at random for 40 seconds in three games, and plays several hours in one sitting while watching memory
+
+## 0.23.2
+
+- Falling icicles in Snow Peaks are drawn as icicles with a red outline, not as a spike ball with a wedge inside
+- The mountains there sit in drifts of snow, so they no longer float with a flat cut-off base
+
+## 0.23.1
+
+- Drawing a frame takes about half the time. The backdrop is painted once instead of blended every frame, stars are stored at the size they are shown, glows are trimmed, and the full-screen colour glows are left to the phone's compositor
+- The picture starts sharper and stays sharp. It used to lower its resolution five times in the first ten seconds, to 0.75, and never raised it again. Now the first seconds do not count, it never goes below 1.5, a drop that does not help is undone, and it gets sharper on the menu when there is room
+- Each run writes its frame times to the log (`speed.run`), so a slow phone can be traced
+- `tests/speed.js` fails a build that draws too much
+- Game over: the progress bar no longer hides behind the buttons
+- The start picker on the menu matches the other buttons and shows the biome as a small badge
+
+## 0.23
+
+- Rivals: 24 ball characters wait on the climb, from Biscuit at 150 to The Legend at 80,000. Each one sits on a line at its height. Pass it and it tumbles off, and it pays stars once. The next one steps up. Players with a good best score start with the rivals below it already beaten
+- The next rival shows on the progress bar, on the menu, on the game over page and in a new Rivals tab under Scores
+- Lift-off: from the fourth run, a Perfect first release throws the ball about 200 points up. A Great one gives a smaller push
+- Spikes no longer reach the stars they stand between
+- "Saved!" no longer shows after a lost heart
+- Power-up and danger labels no longer show behind the card choice
+
+## 0.22
+
+- The Mythic card is a moving rainbow of solid colours
+- Outlines show rarity everywhere looks are listed: none for Common, blue for Rare, purple for Epic, orange for Legendary and rainbow for Mythic. Legendary is now orange in the whole shop
+- Sets have three pieces and mix balls, trails, auras, outlines and extras. Mythic sets have four. That adds 7 auras, 8 outlines and 3 little friends. Two pieces switch on the set's rope, sparks and sounds, and the full set adds its comet
+- Cards show what they do in a small moving scene, with only a few words beside it
+- New settings page with big picture switches, a timing slider and a safer way to erase the game
+- New pause page with a large Resume button, the challenge's progress and the cards you hold. Ending or restarting a run from there keeps its score and stars
+- The pause page showed the wrong challenge from the fourth run on. Fixed
+- The game over page says when the wave caught you
+
+## 0.21
+
+- Mythic, a new rarity above Legendary: 0.1% in either machine, with no guarantee. Three sets, inspired by gods and the cosmos: Helios, Nyx and the World serpent. One pull gives the ball and the trail together, after a scene where stars draw its sign in the sky
+- Five more sets: Knight, Pirate and Dino in the shop, Candy and Rocketeer among the weekly sets
+- Chests have a rarity too, with the same odds as pulls: wood, blue steel, purple crystal, winged gold and the Mythic chest. Better chests hold more stars and better looks, and a Mythic chest always holds a Mythic set. Weekly chests are Rare or better
+- Opening chests no longer gives away the stars before the lid opens
+- Losing a heart throws the ball higher, pushes the water further back and gives 2.2 calm seconds, so hearts are not lost in a row
+- The first three swings slow right down at the gold, so letting go is easier to learn. Bouncing off the water in the first seconds no longer adds to the score
+- Glass heart is not offered on the last heart
+
+## 0.20
+
+- Five new sets. Arcade, Deep sea and Phantom are won in the shop, ball and trail separately. Frost and Spirit fox join the weekly sets
+- Everything in a set carries a yellow Set label. Your ball names the set, counts its pieces and has a "Wear the full set" button, and the Index has a Sets page with a reward for each finished set
+- A set's rope, sparks, sounds and comet work when its ball and trail are worn together
+- Swing sounds you can choose, on a new Sounds page: Marimba (the sound so far) and Music box from the start, and Guitar, Steel drum, Choir, Bubbles, Arcade beeps, Glass, Duck and Cat choir to earn or win
+- Falling in the water costs nothing for the first six stars or 30 seconds of the first two runs
+- Chests give looks a little less often, and weekly challenges ask for more
+- Places not reached yet show dimmed on the menu background page
+
+## 0.19.2
+
+- Fairer water: it speeds up about half as fast with height, a wide or long swing gets up to a second and a half more before the water hunts, and winding up no longer makes it rush as much
+- Reaching no new star for 12 seconds also brings the hunting wave, so circling old stars still ends a run
+- Big waves come every 30 seconds after Beach and every 20 seconds higher up, rise less, wait when the water is already close, and cost a heart. Only the hunting wave ends the run at once
+- The ball gets faster more slowly with height, so Honey Hive and the places after it can be passed. Fewer drifting stars there, and Snow Peaks is a little slower
+- A second copy of the save, repair of damaged parts, an event log with "Copy problem report" in Settings, and a way back to the menu when something breaks
+
+## 0.19.1
+
+- Neon, Plasma, Supernova and Celestial are painted in flat colours, with no gradients. The stand behind a ball has flat rings instead of a soft light
+
+## 0.19
+
+- Places change how the swing feels: wide vines in Jungle, springy sides in Candy Land, floating in Coral Reef, quick wind-up in Honey Hive, faster swings on Snow Peaks, short ropes in Crystal Cave, heavy air in Volcano, light air in Cloud Kingdom and on The Moon
+- A big wave every 24 seconds after Beach, with a warning, and every 13 seconds higher up
+- A full swing always throws the ball up and is never rated Late
+- Fewer, bigger cards: every hand has two rule changers and one perk, up to four rule changers in a run, and no card at the halfway point any more. Sharp eye is part of Magic hands, Low tide of Light body and Long burn of Lucky charm
+- Daily twists name their own best score. Card storm starts at 400 points
+- Cleaner screen: things fade out below the counters, one gold mark at a time, a softer nitro flash and no floating Best run label
+
+## 0.18
+
+- Moving spikes from Jungle on, a new kind for each of the first four places: one that paces, a pair that closes like jaws, a turning wheel and one that lunges up and down. They hit only in flight and break the combo. The gold never points into one
+- After losing a heart, the next plain star becomes a boost star
+- Escaping the water at the last second says Saved! and pays 3 stars
+- A card at the halfway point of every place after Beach
+- A daily twist on the menu: a different special run each day of the week, with double stars and its own best score for the day
+- All hearts empty when the wave catches the ball
+
+## 0.17.2
+
+- The first card choice comes 500 points into every run, wherever it starts
+
+## 0.17.1
+
+- The water is blue again, with pale foam. It keeps the toothed waves and the watching eyes
+- The first card choice comes at 300 points instead of 150, or at 150 and 400 when starting from a later place
+- The screen no longer shakes behind the card choice or the pause screen
+
 ## 0.17
 
 - Momentum: stay on a star past 0.65 seconds and the swing winds up. A full wind-up takes about 2.3 seconds and throws the ball about three times as far, while the water rises faster

@@ -47,10 +47,17 @@ const main = async () => {
       lab.pool('style').some((o) => o.k === 'rim') && !lab.pool('style').some((o) => o.q.id === 'off')
     m.own = []
     const kinds = []
-    for (let i = 0; i < 300; i++) kinds.push(lab.draw1('style').k)
-    r['style machine never gives a ball'] = !kinds.includes('wing')
+    for (let i = 0; i < 900; i++) {
+      const o = lab.draw1('style')
+      if (o.q.rare < 4) kinds.push(o.k)
+    }
+    r['style machine gives no ball below Mythic'] = !kinds.includes('wing')
+    for (let i = 0; i < 60; i++) lab.draw1('style', 4)
     r['style machine can be completed'] = lab.pool('style').every((q) => lab.open(q.q))
-    r['ball machine is untouched by it'] = lab.pool('ball').every((q) => !lab.open(q.q))
+    r['ball machine is untouched by it'] = lab
+      .pool('ball')
+      .filter((q) => q.q.rare < 4)
+      .every((q) => !lab.open(q.q))
     let epic = 0
     let legend = 0
     let longestEpic = 0
@@ -60,7 +67,7 @@ const main = async () => {
       if (i % 40 === 0) m.own = []
       const rare = lab.draw1('ball').q.rare
       epic = rare >= 2 ? 0 : epic + 1
-      legend = rare === 3 ? 0 : legend + 1
+      legend = rare >= 3 ? 0 : legend + 1
       longestEpic = Math.max(longestEpic, epic)
       longestLegend = Math.max(longestLegend, legend)
     }

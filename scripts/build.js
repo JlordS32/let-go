@@ -16,7 +16,13 @@ const build = (store = process.argv.includes('--store')) => {
   if (forgotten.length) throw new Error('Not listed in src/order.json: ' + forgotten.join(', '))
   if (missing.length) throw new Error('Listed in src/order.json but not found: ' + missing.join(', '))
   const script =
-    '{\nconst MONEY = ' + !store + '\n' + order.map((f) => read('src', f).trim()).join('\n;\n') + '\n}'
+    '{\nconst MONEY = ' +
+    !store +
+    '\nconst VERSION = ' +
+    JSON.stringify(JSON.parse(read('package.json')).version) +
+    '\n' +
+    order.map((f) => read('src', f).trim()).join('\n;\n') +
+    '\n}'
   const parts = { style: read('src', 'style.css').trim(), script }
   const page = read('src', 'index.html').replace(/\{\{(style|script)\}\}/g, (_, k) => parts[k])
   fs.mkdirSync(from('dist'), { recursive: true })

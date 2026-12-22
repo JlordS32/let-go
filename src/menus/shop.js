@@ -3,12 +3,12 @@ const draw1 = (b = booth, min = 0) => {
   p.e++
   p.l++
   const u = Math.random() * 100
-  let r = u < 3 ? 3 : u < 13 ? 2 : u < 40 ? 1 : 0
-  if (p.l >= LEGEND) r = 3
+  let r = u < 0.1 ? 4 : u < 3 ? 3 : u < 13 ? 2 : u < 40 ? 1 : 0
+  if (p.l >= LEGEND) r = Math.max(r, 3)
   else if (p.e >= EPIC && r < 2) r = 2
   r = Math.max(r, min)
   if (r > 1) p.e = 0
-  if (r === 3) p.l = 0
+  if (r > 2) p.l = 0
   const all = pool(b).filter((o) => o.q.rare === r),
     left = all.filter((o) => !open(o.q)),
     l = left.length ? left : all,
@@ -18,6 +18,7 @@ const draw1 = (b = booth, min = 0) => {
   else {
     mem.own.push(o.q.need[0] === 'egg' ? o.q.id : shopKey(o.q))
     mem.seen = [...(mem.seen || []), keyOf(closet[o.k][1], o.q)]
+    if (r === 4) mem.seen.push(...piecesOf(setOf(o.q.set)).map((e) => keyOf(closet[e.k][1], e.q)))
   }
   return { ...o, rep, back: RARE[r].back }
 }
@@ -27,6 +28,7 @@ const reveal = (got, chest) => {
   roll = {
     got,
     chest,
+    box: Math.max(0, ...got.map((o) => o.tier || 0)),
     i: -1,
     t: 0,
     knock: 0,
@@ -39,7 +41,11 @@ const reveal = (got, chest) => {
 
 const pull = (n, free) => {
   const cost = free ? 0 : n > 1 ? TEN : PULL
-  if (mem.bank < cost) return
+  if (mem.bank < cost) {
+    track('shop.short', { bank: mem.bank, cost })
+    return
+  }
+  track('shop.pull', { n, cost })
   wake()
   mem.bank -= cost
   const got = Array.from({ length: n }, () => draw1())
@@ -49,25 +55,30 @@ const pull = (n, free) => {
   reveal(got)
 }
 
-const inside = () => {
-  const u = Math.random() * 100
-  if (u < 35) return draw1(Math.random() < 0.5 ? 'ball' : 'style')
-  if (u < 36) return draw1(Math.random() < 0.5 ? 'ball' : 'style', 3)
-  const r = u < 43 ? 2 : u < 65 ? 1 : 0,
-    n = [80, 140, 260][r] + Math.floor(Math.random() * 5) * 10
+const inside = (tier) => {
+  const q = LOOT[tier],
+    b = tier === 4 || Math.random() < 0.5 ? 'ball' : 'style'
+  if (Math.random() < q.look) return { ...draw1(b, q.least), tier }
+  const n = q.low + Math.floor(Math.random() * q.more) * 10
   mem.bank += n
-  return { k: 'stars', n, rep: 0, q: { name: n + ' stars', rare: r } }
+  return { k: 'stars', n, rep: 0, tier, q: { name: n + ' stars', rare: Math.min(2, tier) } }
 }
 
 const unbox = () => {
   if (!mem.chests) return
   wake()
-  const got = Array.from({ length: Math.min(10, mem.chests) }, inside)
-  mem.chests -= got.length
+  const all = boxes().sort((a, b) => b - a),
+    mine = all.splice(0, 10).reverse()
+  mem.chests -= mine.length
+  const got = mine.map(inside)
+  track('chest.open', { n: got.length, best: Math.max(...mine) })
   save()
   dress()
   reveal(got, 1)
 }
+
+const pending = () =>
+  roll && !roll.done ? roll.got.reduce((a, o) => a + (o.k === 'stars' ? o.n : o.rep ? o.back : 0), 0) : 0
 
 const onward = () => {
   if (roll.i < roll.got.length - 1) {
@@ -95,6 +106,7 @@ const wearing = (k, q) => {
     aura: pickOf('aura'),
     hat: pickOf('hat'),
     rim: pickOf('rim'),
+    voice: pickOf('voice'),
   }
   if (k) w[k] = q
   return w
@@ -118,35 +130,6 @@ const doll = (w, o = {}) => {
   w.aura?.draw(clock)
   x.restore()
   hero({ ...pose(0, 0), lx: Math.sin(clock * 0.9), ly: -0.2, ...o }, w)
-}
-
-const coffer = (t, lid) => {
-  const j = lid ? 0 : Math.sin(t * 46) * 2.2 * Math.min(1, t * 2)
-  x.save()
-  x.translate(j, 0)
-  el(0, 58, 70, 10, 'rgba(12,11,52,.35)')
-  if (lid) {
-    glow(x, 0, 4, 120 * lid, '#fff0a0', 0.9)
-    box('#5a2a08', -50, -14, 100, 24, 6)
-  }
-  x.save()
-  x.translate(0, -lid * 34)
-  x.scale(1, 1 - lid * 0.35)
-  x.fillStyle = '#ffb81f'
-  x.beginPath()
-  x.roundRect(-58, -46, 116, 46, [34, 34, 6, 6])
-  x.fill()
-  x.fillStyle = '#ffd766'
-  x.beginPath()
-  x.roundRect(-46, -38, 92, 12, 6)
-  x.fill()
-  x.restore()
-  box('#ee8a1d', -58, 0, 116, 56, 12)
-  box('#c9650c', -58, 0, 116, 9, 2)
-  for (const u of [-40, 28]) box('#ffd21f', u, 0, 12, 56, 2)
-  box('#ffffff', -14, -12, 28, 32, 9)
-  disc(0, 3, 6, '#ee8a1d')
-  x.restore()
 }
 
 Object.assign(views, {
@@ -213,7 +196,8 @@ Object.assign(views, {
         ok = act('', () => {
           const o = pickd()
           if (o.k !== 'stars' && !o.rep) {
-            mem.look[o.k] = o.q.id
+            if (o.q.rare === 4) dressIn(setOf(o.q.set))
+            else mem.look[o.k] = o.q.id
             save()
             roll = null
             hide()
@@ -240,7 +224,9 @@ Object.assign(views, {
           d.style.setProperty('--r', RARE[o.q.rare].c)
           d.setAttribute('aria-pressed', i === roll.i)
           d.setAttribute('aria-label', o.q.name + ', ' + RARE[o.q.rare].name)
+          d.dataset.rare = o.q.rare
           d.append(thumb(o.k, o.q))
+          if (o.q.rare === 4) d.append(hem())
           d.append(
             make(
               'small',
@@ -285,7 +271,8 @@ Object.assign(views, {
         o = make('div', null, 'odds')
       RARE.forEach((r, i) => {
         const d = make('div')
-        d.style.setProperty('--r', r.c)
+        if (i < 4) d.style.setProperty('--r', r.c)
+        else d.className = 'every'
         d.append(make('b', r.odds + '%'), make('span', r.name))
         o.append(d)
       })

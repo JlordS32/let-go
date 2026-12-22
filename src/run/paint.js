@@ -10,7 +10,7 @@ Object.assign(swing, {
       ta = Math.atan2(this.p.y - g.y, this.p.x - g.x)
     const gx = g.x + rnd(-shiver, shiver) + Math.cos(ta) * tug,
       gy = g.y + rnd(-shiver, shiver) + Math.sin(ta) * tug
-    if (g.lit) glow(x, gx, gy, 90 + 90 * Math.exp(-3 * since), '#fff0a0', 0.45 + 0.55 * Math.exp(-3 * since))
+    if (g.lit) glow(x, gx, gy, 66 + 100 * Math.exp(-3 * since), '#fff0a0', 0.55 + 0.45 * Math.exp(-3 * since))
     else if (g.kind === 'gold') glow(x, gx, gy, 100 + 8 * Math.sin(clock * 5), '#ffe97a', 0.9)
     else if (g.kind === 'comet') {
       glow(x, gx, gy, 120 + 12 * Math.sin(clock * 5), '#7fe9ff', 1)
@@ -46,7 +46,7 @@ Object.assign(swing, {
       }
     if (!g.lit && !hooked && g.kind !== 'plain' && g.kind !== 'crumble') {
       const u = 45 + 1.6 * Math.sin(clock * 3 + g.n)
-      glow(x, gx, gy, 104, '#ffffff', 0.75)
+      glow(x, gx, gy, 84, '#ffffff', 0.75)
       for (let i = 0; i < 3; i++) {
         const a = clock * 1.6 + g.n + (i * TAU) / 3
         twinkle(gx + Math.cos(a) * (u + 12), gy + Math.sin(a) * (u + 12), 8, '#ffffff')
@@ -137,6 +137,7 @@ Object.assign(swing, {
       x.save()
       x.translate(p.x, p.y)
       x.globalAlpha *= 0.92
+      if (pickOf('aura').rare === 4) x.scale(0.8, 0.8)
       pickOf('aura').draw(clock)
       x.restore()
     }
@@ -164,28 +165,30 @@ Object.assign(swing, {
     if (c && this.comet > 0) x.restore()
   },
   back() {
-    const lay = (i) => {
-      const t = tile(i),
-        s = glass.k,
-        y = (((-this.cam * 0.32) % 900) + 900) % 900
-      x.save()
-      if (Math.abs(t.width - W * s) < 1) {
-        const h = t.height,
-          low = Math.round(H * s)
-        x.setTransform(1, 0, 0, 1, glass.x, glass.y)
-        x.imageSmoothingEnabled = false
-        for (let v = Math.round(y * s) - h; v < low; v += h) {
-          const a = Math.max(0, v),
-            b = Math.min(low, v + h)
-          if (b > a) x.drawImage(t, 0, a - v, t.width, b - a, 0, a, t.width, b - a)
+    const solid = this.turn < 1 ? null : baked(this.stage),
+      lay = (i) => {
+        const t = solid || tile(i),
+          s = glass.k,
+          y = (((-this.cam * 0.32) % 900) + 900) % 900
+        x.save()
+        if (Math.abs(t.width - W * s) < 1) {
+          const h = t.height,
+            low = Math.round(H * s)
+          x.setTransform(1, 0, 0, 1, glass.x, glass.y)
+          x.imageSmoothingEnabled = false
+          for (let v = Math.round(y * s) - h; v < low; v += h) {
+            const a = Math.max(0, v),
+              b = Math.min(low, v + h)
+            if (b > a) x.drawImage(t, 0, a - v, t.width, b - a, 0, a, t.width, b - a)
+          }
+        } else {
+          x.setTransform(s, 0, 0, s, glass.x, glass.y)
+          for (let v = y - 900; v < H; v += 900) x.drawImage(t, 0, v, W, 900)
         }
-      } else {
-        x.setTransform(s, 0, 0, s, glass.x, glass.y)
-        for (let v = y - 900; v < H; v += 900) x.drawImage(t, 0, v, W, 900)
+        x.restore()
       }
-      x.restore()
-    }
-    const veil = (x.globalAlpha = lerp(1, 0.42, dusk))
+    const veil = lerp(1, 0.42, dusk)
+    x.globalAlpha = solid ? 1 : veil
     lay(this.turn < 1 ? this.from : this.stage)
     x.globalAlpha = 1
     if (this.turn < 1) {
@@ -275,9 +278,16 @@ Object.assign(swing, {
       if (q.y < this.cam - 60 || q.y > this.cam + H + 60) continue
       const z = this.time - q.hitAt
       x.save()
-      x.globalAlpha = clamp((q.y - this.cam - 105) / 90, 0.1, 1)
+      x.globalAlpha = clamp((q.y - this.cam - 150) / 80, 0, 1)
+      if (q.k === 'spike') this.rail(q)
       x.translate(q.x, q.y)
       if (q.k === 'drift') barb(q.r)
+      if (q.k === 'spike') {
+        barb(q.r)
+        glare(0, 0, 0.95, 1, clamp((this.p.x - q.x) / 200, -1, 1))
+        x.restore()
+        continue
+      }
       if (q.k === 'bump') {
         const k = boing(q, z)
         x.scale(k, 2 - k)
@@ -363,9 +373,11 @@ Object.assign(swing, {
       x.setLineDash([])
       text('Best', 46, y - 20, 20, '#ffffff')
     }
+    this.rival()
     const p = this.p,
       n = this.hook || this.near(),
       suit = setOn(),
+      full = setFull(),
       strain = this.hook ? clamp((this.idle - 1.6) / 2.4, 0, 1) : 0,
       ropeC = strain
         ? hexMix(this.hook.kind === 'boost' ? '#ff9a4d' : '#ffdf3d', '#ff3348', strain)
@@ -437,8 +449,9 @@ Object.assign(swing, {
         x.globalAlpha = 1
       }
     }
+    const low = Math.min(this.cam + H + 120, this.sea + 70)
     for (const g of this.pegs) {
-      if ((state === 'ready' && g.y - this.cam < H * 0.36) || g.y < this.cam - 150) continue
+      if ((state === 'ready' && g.y - this.cam < H * 0.36) || g.y < this.cam - 150 || g.y > low) continue
       x.globalAlpha =
         (awake(g, this.time) ? 1 : 0.16) *
         clamp((g.y - this.cam - 105) / 90, 0.1, 1) *
@@ -490,7 +503,7 @@ Object.assign(swing, {
       this.band(this.gone, false)
       x.globalAlpha = 1
     }
-    this.labels()
+    if (panel !== 'pick') this.labels()
     this.verdict()
     if (this.charge) {
       const at = this.hook || p,
@@ -529,7 +542,6 @@ Object.assign(swing, {
       x.globalAlpha = 0.3
       body({ x: gx, y: gy, vx: 0, vy: 0 }, 19, '#cfd8ff', this.ink, gn[0] - gh[0], gn[1] - gh[1])
       x.globalAlpha = 1
-      if (gy < this.cam + 10) text('Best run', clamp(gx, 60, 540), this.cam + 235, 16, '#ffffff88')
     }
     glow(
       x,
@@ -540,7 +552,7 @@ Object.assign(swing, {
       0.2 + this.shine * 0.5,
     )
     if (this.comet > 0 && (!this.cine || this.cine.boom)) {
-      blaze(p.x, p.y, Math.atan2(p.vy, p.vx), suit, this.big)
+      blaze(p.x, p.y, Math.atan2(p.vy, p.vx), full, this.big)
     }
     const close = this.ice <= 0 && this.sea - p.y < 130 && state === 'play'
     this.me(p, close)
@@ -562,6 +574,22 @@ Object.assign(swing, {
         x.closePath()
         x.fill()
         x.stroke()
+        x.restore()
+        continue
+      }
+      if (q.s === 'icicle') {
+        x.lineCap = 'round'
+        for (const [u, v, l] of [
+          [-12, 34, 34],
+          [2, 40, 62],
+          [14, 32, 26],
+        ])
+          ln(5, '#d9f3ffa0', q.x + u, q.y - v, q.x + u, q.y - v - l)
+        glow(x, q.x, q.y, q.r * 2.6, DANGER, 0.7)
+        x.save()
+        x.translate(q.x, q.y)
+        x.rotate(clamp(-q.vx / 900, -0.2, 0.2))
+        skins.icicle(q)
         x.restore()
         continue
       }

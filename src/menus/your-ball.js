@@ -2,7 +2,7 @@ Object.assign(views, {
   moth(box) {
     const items = () => closet[tab][1],
       rows = innerHeight / Z > 820 ? 3 : 2,
-      won = (q) => q.need[0] === 'egg' || q.need[0] === 'pull',
+      won = (q) => q.need[0] === 'egg' || q.need[0] === 'pull' || q.need[0] === 'with',
       l0 = items(),
       by = (a, b) => a.rare - b.rare,
       list = [
@@ -24,13 +24,20 @@ Object.assign(views, {
       c = make('canvas'),
       tag = make('div'),
       pill = make('i'),
+      badge = make('i', null, 'suit'),
       name = make('b'),
       sub = make('span'),
       tray = make('div', null, 'tray'),
       go = act(
         '',
         () => {
-          if (now.need[0] === 'set') {
+          if (open(now)) {
+            for (const o of piecesOf(setOf(now.set))) if (open(o.q)) mem.look[o.k] = o.q.id
+            save()
+            stand.hop = 0
+            climb5(5, 5, 0.18)
+            tell()
+          } else if (now.need[0] === 'set') {
             rack = setOf(now.need[1]).starter ? 'starter' : 'week'
             show('sets')
           } else show('shop')
@@ -40,28 +47,57 @@ Object.assign(views, {
     scene.id = 'scene'
     c.id = 'show'
     tag.id = 'tag'
-    tag.append(pill, name, sub)
+    tag.append(pill, badge, name, sub)
     const tell = () => {
       const has = open(now),
         k = now.need[0],
         suit = k === 'set' && setOf(now.need[1]),
         w = k === 'world' && worlds[now.need[1]],
-        r = RARE[now.rare]
+        r = RARE[now.rare],
+        group = now.set && setOf(now.set),
+        of = group && pair(now.set),
+        got = group && of.filter(open).length,
+        both2 = group && got > 1,
+        full = both2 && worn(group) === got
       name.textContent = now.name
-      pill.textContent = r.name
+      pill.textContent = now.rare === 4 ? '' : r.name
+      if (now.rare === 4)
+        [...r.name].forEach((t, i) => {
+          const u = make('u', t)
+          u.style.color = RAINBOW[i + (i > 4)]
+          pill.append(u)
+        })
+      badge.hidden = !group
+      if (group) badge.textContent = group.name + ' set, ' + got + ' of ' + of.length
       pill.style.background = r.d
-      sub.textContent = has
-        ? l0.filter(open).length + ' of ' + l0.length + ' collected'
-        : won(now)
-          ? 'Win it in the shop'
-          : w
-            ? 'Lives in ' + w.name
-            : asks[k](now.need[1])
+      pill.className = now.rare === 4 ? 'rainbow' : ''
+      sub.textContent =
+        has && group
+          ? got < 2
+            ? 'Two pieces switch on its rope'
+            : got < of.length
+              ? 'One more piece switches on its comet'
+              : 'Rope, sparks and comet'
+          : has
+            ? l0.filter(open).length + ' of ' + l0.length + ' collected'
+            : won(now)
+              ? 'Win it in the shop'
+              : w
+                ? 'Lives in ' + w.name
+                : asks[k](now.need[1])
       const there = suit && (suit.starter || suit === weekly())
-      go.disabled = has || !(won(now) || there)
-      go.className = 'wide' + (!has && (won(now) || there) ? ' hot' : '')
+      go.disabled = has ? !both2 || full : !(won(now) || there)
+      go.className = 'wide' + (go.disabled ? '' : ' hot')
       go.textContent = has
-        ? 'Wearing this'
+        ? both2 && !full
+          ? got === of.length
+            ? 'Wear the full set'
+            : 'Wear ' + got + ' pieces'
+          : full
+            ? 'Wearing the set'
+            : tab === 'voice'
+              ? 'Playing this'
+              : 'Wearing this'
         : won(now)
           ? 'Go to the shop'
           : suit
@@ -80,11 +116,13 @@ Object.assign(views, {
         mem.look[tab] = q.id
         save()
         look = null
-        tone(784, 784, 0.15, 'triangle', 0.1)
+        if (tab === 'voice') listen(q)
+        else tone(784, 784, 0.15, 'triangle', 0.1)
         buzz(8)
       } else {
         look = { k: tab, q }
-        tone(330, 300, 0.12, 'triangle', 0.08)
+        if (tab === 'voice') listen(q)
+        else tone(330, 300, 0.12, 'triangle', 0.08)
       }
       pg.find(q)
       tell()
@@ -93,10 +131,13 @@ Object.assign(views, {
       list,
       rows * 4,
       (q) => {
-        const b = make('button', null, open(q) ? '' : won(q) ? 'sale lock' : 'shut lock')
+        const b = make('button', null, open(q) ? '' : won(q) || tab === 'voice' ? 'sale lock' : 'shut lock')
         b.style.setProperty('--r', RARE[q.rare].c)
         b.setAttribute('aria-label', q.name + ', ' + RARE[q.rare].name + (open(q) ? '' : ', locked'))
+        b.dataset.rare = q.rare
         b.append(thumb(tab, q))
+        if (q.rare === 4) b.append(hem())
+        if (q.set) b.append(make('em', 'Set'))
         return b
       },
       pick,

@@ -11,6 +11,10 @@ const swing = {
     this.begin = this.first = 0
     this.leg = this.lastLeg = null
     this.toLeg = 6
+    this.toSpike = 3
+    this.planted = 0
+    this.twist = null
+    this.storm = 0
     this.hopped = this.early = this.beats = 0
     this.surfed = -1
     this.cam = -H * 0.5
@@ -25,7 +29,7 @@ const swing = {
     this.steps = 0
     this.combo = 0
     this.slop = 0
-    this.idle = 0
+    this.idle = this.perch = 0
     this.hunt = 0
     this.comboTop = 0
     this.runTop = 0
@@ -38,6 +42,10 @@ const swing = {
     this.pain = 0
     this.torn = null
     this.cause = ''
+    this.drowned = false
+    this.loser = null
+    this.wins = []
+    this.shot = 0
     this.w = worlds[0]
     this.from = 0
     this.turn = 1
@@ -54,6 +62,7 @@ const swing = {
     this.loots = 0
     this.nextLoot = rnd(9, 14)
     this.chests = 0
+    this.boxes = []
     this.chestPop = 0
     this.build = {}
     this.due = 0
@@ -164,7 +173,7 @@ const swing = {
     const a = this.aim
     if (a && this.time < this.aimEnd) return dist(a, this.p) < 165 ? a : null
     const reach =
-      (this.on.magnet > 0 ? 400 : 250 - Math.max(0, this.slop - EASE) * GRIP) + this.lv('hands') * 55
+      (this.on.magnet > 0 ? 400 : 250 - Math.max(0, this.slop - EASE) * GRIP) + this.lv('hands') * 60
     let b = null,
       m = 1200
     for (const g of this.pegs) {
@@ -198,6 +207,11 @@ const swing = {
   show(draw, rate = 1, ride) {
     this.words = this.words.filter((q) => !q.draw)
     this.words.push({ x: clamp(this.p.x, 110, 490), y: this.p.y - 76, draw, rate, ride, t: 0 })
+  },
+  crate(least) {
+    this.chests++
+    this.boxes.push(rollBox(least))
+    this.chestPop = 1
   },
   say(s, big, color = '#ffffff') {
     const up = this.words.filter((q) => q.t < 0.2).length * 36

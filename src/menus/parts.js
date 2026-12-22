@@ -2,26 +2,12 @@ const $ = (id) => document.getElementById(id)
 
 const unseen = () =>
   Object.values(closet).some(([, l]) =>
-    l.some(
-      (q) =>
-        q.need.length &&
-        open(q) &&
-        !(mem.seen || []).includes(
-          l === wings
-            ? 'w' + q.id
-            : l === trails
-              ? 't' + q.id
-              : l === auras
-                ? 'u' + q.id
-                : l === rims
-                  ? 'r' + q.id
-                  : 'h' + q.id,
-        ),
-    ),
+    l.some((q) => q.need.length && open(q) && !(mem.seen || []).includes(keyOf(l, q))),
   )
 
 const keyOf = (l, q) =>
-  (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : l === rims ? 'r' : 'h') + q.id
+  (l === wings ? 'w' : l === trails ? 't' : l === auras ? 'u' : l === rims ? 'r' : l === voices ? 's' : 'h') +
+  q.id
 
 const make = (tag, text, cls) => {
   const e = document.createElement(tag)
@@ -45,6 +31,9 @@ const tabs = (list, now, f) => {
   }
   return d
 }
+
+const TICK =
+  '<svg viewBox="0 0 24 24"><path d="M4 12.500l5.500 5.500L20 7" fill="none" stroke="#1c2060" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
 const COIN =
     '<svg viewBox="0 0 24 24"><path d="M12 3l2.8 5.8 6.2.8-4.6 4.3 1.2 6.2L12 17l-5.6 3.100 1.200-6.200L3 9.600l6.200-.8z" fill="#ffb400" stroke="#ffb400" stroke-width="3" stroke-linejoin="round"/></svg>',
@@ -180,6 +169,34 @@ const pile = (rare, z) => {
   }
 }
 
+const hem = () => {
+  const c = make('canvas', null, 'hem')
+  c.width = c.height = 180
+  onto(c.getContext('2d'), () => {
+    x.save()
+    x.beginPath()
+    x.roundRect(0, 0, 180, 180, 40)
+    x.roundRect(9, 9, 162, 162, 32)
+    x.clip('evenodd')
+    const n = RAINBOW.length * 2
+    for (let i = 0; i < n; i++) {
+      const a = (i * TAU) / n,
+        b = a + TAU / n + 0.01
+      poly(
+        RAINBOW[i % 7],
+        90,
+        90,
+        90 + Math.cos(a) * 200,
+        90 + Math.sin(a) * 200,
+        90 + Math.cos(b) * 200,
+        90 + Math.sin(b) * 200,
+      )
+    }
+    x.restore()
+  })
+  return c
+}
+
 const thumb = (k, q) => {
   const c = document.createElement('canvas')
   c.width = c.height = 180
@@ -194,9 +211,13 @@ const thumb = (k, q) => {
       x.translate(1, 8)
       x.scale(0.72, 0.72)
       hero({ ...pose(0, 0), lx: 0.8, ly: -0.3 }, { wing: wings[0], hat: hats[0] })
+    } else if (k === 'voice') {
+      x.translate(60, 60)
+      x.scale(1.15, 1.15)
+      speaker(q)
     } else {
       x.translate(60, k === 'hat' ? 74 : 62)
-      const z = k === 'aura' ? 1.12 : 1.5
+      const z = q.rare === 4 ? 1.02 : k === 'aura' ? 1.12 : 1.5
       x.scale(z, z)
       doll(
         {

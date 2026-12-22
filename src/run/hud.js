@@ -59,7 +59,7 @@ Object.assign(swing, {
       x.save()
       x.translate(548, 200)
       x.scale(k * 0.33, k * 0.33)
-      coffer(0, 0)
+      crate(0, 0, Math.max(...this.boxes))
       x.restore()
       if (this.chests > 1) left(this.chests, 520, 201, 27, '#ffffff', 'right')
     }
@@ -131,7 +131,7 @@ Object.assign(swing, {
         x.save()
         x.translate(u, Y + 5)
         x.scale(0.26, 0.26)
-        coffer(0, 0)
+        crate(0, 0, 0)
         x.restore()
       } else disc(u, Y, 4, '#ffdf3d')
     }
@@ -141,6 +141,15 @@ Object.assign(swing, {
       x.save()
       x.translate(X + wide + 2, Y)
       paper(x, 6.5, 'plain', true, '#ffffff', false)
+      x.restore()
+    }
+    const foe = faced(),
+      ahead = foe ? this.begin + foe.at : 0
+    if (foe && ahead > a && (!n || ahead < n.at)) {
+      x.save()
+      x.translate(X + 8 + (wide - 26) * (n ? (ahead - a) / (n.at - a) : 1), Y)
+      x.scale(0.72, 0.72)
+      mug(foe, false, -1)
       x.restore()
     }
     const q = this.quest

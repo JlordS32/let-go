@@ -193,7 +193,7 @@ const INDEX = {
       }))),
   },
   risk: {
-    name: 'Dangers',
+    name: 'Obstacles',
     list: () =>
       (pages.risk ??= OBS.map(([id, name, tip, f]) => {
         const i = worlds.findIndex((w) => obsOf(w.ob).includes(id))
@@ -229,10 +229,36 @@ const INDEX = {
   },
 }
 
+INDEX.suit = {
+  name: 'Sets',
+  list: () =>
+    (pages.suit ??= inPlay.map((q) => ({
+      key: 's:' + q.id,
+      i: 0,
+      name: q.name + ' set',
+      tip: 'Own rope, sparks and comet',
+      hint: q.mythic
+        ? 'A Mythic set. One pull in 1,000 finds one'
+        : q.won
+          ? q.name + ' set: win its ' + piecesOf(q).length + ' pieces in the shop'
+          : q.starter
+            ? q.name + ' set: in the starter pack'
+            : q.name + ' set: some weeks in the shop',
+      pay: q.mythic ? 1000 : q.won ? 150 : 50,
+      sky: q.sky[1],
+      draw: () => doll({ wing: q.ball, aura: q.aura, rim: q.rim, hat: q.hat || hats[0] }, { lx: 0 }),
+    }))),
+}
+
 const pages = {},
   plates = new Map()
 
-const knows = (k) => (k[0] === 'w' ? +k.slice(1) <= (mem.far || 0) : mem.met.includes(k))
+const knows = (k) =>
+  k[0] === 'w'
+    ? +k.slice(1) <= (mem.far || 0)
+    : k[0] === 's'
+      ? pair(k.slice(2)).every(open)
+      : mem.met.includes(k)
 
 const meet = (k) => {
   if (!mem.met.includes(k)) mem.met.push(k)
@@ -249,7 +275,7 @@ const plate = (e) => {
     c.height = 150
     onto(c.getContext('2d'), () => {
       const w = worlds[e.i]
-      x.fillStyle = e.key[0] === 'b' ? '#3d5cf2' : paintSky(x, e.i, 150)
+      x.fillStyle = e.sky ? e.sky : e.key[0] === 'b' ? '#3d5cf2' : paintSky(x, e.i, 150)
       x.fillRect(0, 0, 216, 150)
       if (!e.draw) {
         const t = tile(e.i),

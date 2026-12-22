@@ -94,12 +94,18 @@ const picture = (c, h, upto, pulse) => {
     x.restore()
   })
   sea(c, wy + 10, 0, W, h + 20, 0, clock, 1, worlds[G.stage])
+  if (G.drowned)
+    onto(c, () => {
+      x.translate(W / 2, h - 34)
+      box('#0c0b34', -150, -25, 300, 50, 25)
+      say(x, 'Caught by the wave', 0, 2, 27, '#ffffff')
+    })
 }
 
 const print = (c, h, upto, pulse, stamp, thud) => {
   const f = h - 184,
     gr = graded(),
-    b = best(),
+    b = twist ? twistBest() : best(),
     left = (t, px, py, n, q, w) => {
       c.textAlign = 'left'
       c.textBaseline = 'middle'
@@ -124,10 +130,12 @@ const print = (c, h, upto, pulse, stamp, thud) => {
   const note = G.second
       ? 'Extra chance'
       : fresh
-        ? 'New best!'
+        ? twist
+          ? twist.name + ' best!'
+          : 'New best!'
         : climbed() > b * 0.7
           ? b - climbed() + ' below your best'
-          : 'Best ' + b,
+          : (twist ? 'Best today ' : 'Best ') + b,
     gain = coins(earned() * (haul.twice ? 2 : 1))
   c.font = face(27)
   const spare = 500 - c.measureText(gain).width

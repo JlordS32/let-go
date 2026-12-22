@@ -12,11 +12,12 @@ const giftReady = () => mem.stat.runs > 0 && mem.gift.last !== span()
 
 const takeGift = () => {
   if (!giftReady()) return null
+  track('gift.take')
   const q = WEEKDAYS[mem.gift.n % 7]
   mem.gift.last = span()
   mem.gift.n++
   mem.bank += q.stars || 0
-  mem.chests += q.chests || 0
+  addBoxes(q.chests || 0)
   save()
   return q
 }

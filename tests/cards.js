@@ -16,8 +16,8 @@ const main = async () => {
     }
     begin()
     const hands = Array.from({ length: 60 }, () => lab.offer())
-    r['every hand holds one rule changer'] = hands.every(
-      (h) => h.filter((k) => lab.BUILD[k].wild).length === 1,
+    r['every hand holds two rule changers'] = hands.every(
+      (h) => h.filter((k) => lab.BUILD[k].wild).length === 2,
     )
     r['a hand has no repeats'] = hands.every((h) => new Set(h).size === 3)
     g.build = Object.fromEntries(Object.keys(lab.BUILD).map((k) => [k, lab.BUILD[k].wild ? 1 : 3]))
@@ -158,10 +158,12 @@ const main = async () => {
     g.halfway()
     r['halfway pays stars after that'] = g.paid === had + 10 && g.chests === 0
     begin()
-    g.idle = 2.9
+    g.hook = g.pegs[0]
+    g.L = 112
+    g.perch = 2.9
     g.chase(lab.STEP)
     const calmly = g.hunt
-    g.idle = 3.1
+    g.perch = 3.1
     g.chase(lab.STEP)
     r['the water hunts after 3 seconds on one star'] = calmly === 0 && g.hunt > 0
     r['no stretch at the very start'] = Array.from({ length: 50 }, () => g.stretch(200)).every((q) => !q)

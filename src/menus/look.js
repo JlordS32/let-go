@@ -13,15 +13,14 @@ Object.assign(views, {
         c = make('canvas')
       c.width = 180
       c.height = 144
-      if (has)
-        onto(c.getContext('2d'), () => {
-          x.fillStyle = flat(i)
-          x.fillRect(0, 0, 180, 144)
-          x.translate(90, 116)
-          x.scale(1.15, 1.15)
-          x.lineCap = x.lineJoin = 'round'
-          keepsakes[i]?.draw()
-        })
+      onto(c.getContext('2d'), () => {
+        x.fillStyle = flat(i)
+        x.fillRect(0, 0, 180, 144)
+        x.translate(90, 116)
+        x.scale(1.15, 1.15)
+        x.lineCap = x.lineJoin = 'round'
+        keepsakes[i]?.draw()
+      })
       b.append(c, make('small', has ? w.name : 'Reach ' + w.at))
       b.disabled = !has
       b.setAttribute('aria-pressed', i === (mem.menu || 0))

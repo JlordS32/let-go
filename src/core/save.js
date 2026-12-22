@@ -1,8 +1,76 @@
-let mem = {}
+const SAVE = 'let-go',
+  SPARE = 'let-go-2'
 
-try {
-  mem = JSON.parse(localStorage.getItem('let-go')) || {}
-} catch {}
+const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'tried', 'half', 'ghost', 'seen'],
+  COUNTS = ['bank', 'far', 'swing', 'done', 'chests', 'from', 'menu', 'wound', 'rival'],
+  BAGS = [
+    'set',
+    'look',
+    'stat',
+    'pity',
+    'pity2',
+    'streak',
+    'buys',
+    'told',
+    'gift',
+    'ads',
+    'day',
+    'week',
+    'twist',
+  ]
+
+const isBag = (q) => !!q && typeof q === 'object' && !Array.isArray(q)
+
+const repair = (q) => {
+  const bad = [],
+    drop = (k) => {
+      bad.push(k)
+      delete q[k]
+    }
+  for (const k of LISTS) if (q[k] != null && !Array.isArray(q[k])) drop(k)
+  for (const k of COUNTS) if (q[k] != null && !(Number.isFinite(q[k]) && q[k] >= 0)) drop(k)
+  for (const k of BAGS) if (q[k] != null && !isBag(q[k])) drop(k)
+  if (q.stat)
+    for (const k in q.stat)
+      if (!Number.isFinite(q.stat[k])) {
+        bad.push('stat.' + k)
+        delete q.stat[k]
+      }
+  if (q.runs) {
+    const good = q.runs.filter((r) => isBag(r) && Number.isFinite(r.s) && Number.isFinite(r.t))
+    if (good.length < q.runs.length) bad.push('runs.' + (q.runs.length - good.length))
+    q.runs = good
+  }
+  if (q.buys && !Array.isArray(q.buys.sets)) {
+    bad.push('buys.sets')
+    q.buys.sets = []
+  }
+  if (bad.length) track('save.repair', { parts: bad.join() })
+  return q
+}
+
+const readSave = (k) => {
+  try {
+    const q = JSON.parse(localStorage.getItem(k))
+    return isBag(q) ? q : null
+  } catch {
+    return null
+  }
+}
+
+const loadSave = () => {
+  let raw = null
+  try {
+    raw = localStorage.getItem(SAVE)
+  } catch {}
+  const first = readSave(SAVE)
+  if (first) return repair(first)
+  const spare = readSave(SPARE)
+  if (spare) track('save.restore', { lost: raw === null ? 'missing' : 'broken' })
+  return repair(spare || {})
+}
+
+let mem = loadSave()
 
 mem.set = { music: true, buzz: true, calm: false, ghost: true, lag: 0, ...mem.set }
 
@@ -16,8 +84,12 @@ let calm = still || mem.set.calm
 
 const save = () => {
   try {
-    localStorage.setItem('let-go', JSON.stringify(mem))
-  } catch {}
+    const words = JSON.stringify(mem)
+    localStorage.setItem(SPARE, words)
+    localStorage.setItem(SAVE, words)
+  } catch (e) {
+    track('save.fail', { words: String(e.message).slice(0, 80) })
+  }
 }
 
 const soon = () => {
@@ -52,6 +124,7 @@ const prep = () => {
     .filter((q) => have('best') >= q[1])
     .map((q) => q[0])
   mem.far ??= 0
+  mem.rival ??= RIVALS.filter((q) => q.at <= have('best')).length
   mem.pity ??= { e: 0, l: 0 }
   mem.met ??= []
   mem.claimed ??= []

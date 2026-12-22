@@ -11,7 +11,7 @@ Object.assign(views, {
       h.append(make('strong', name), make('small', timeLeft(w)))
       box.append(h)
       l.forEach((q, i) => box.append(task(q, PAY[w][i])))
-      f.innerHTML = CHEST
+      f.innerHTML = chestPic(w === 'day' ? 0 : 1)
       f.append(
         make(
           'span',

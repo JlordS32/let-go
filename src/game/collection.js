@@ -4,6 +4,7 @@ const closet = {
   aura: ['Auras', auras],
   rim: ['Outlines', rims],
   hat: ['Extras', hats],
+  voice: ['Sounds', voices],
 }
 
 const asks = {
@@ -18,10 +19,11 @@ const asks = {
   set: (id) => 'Part of the ' + setOf(id).name + ' set',
   egg: () => 'Win it in the shop',
   pull: () => 'Win it in the shop',
+  with: (id) => 'Comes with the ' + setOf(id).name + ' ball',
   world: (n) => 'Reach ' + worlds[n].name + ' at ' + worlds[n].at,
 }
 
-const pool = (b) => prizes().filter((o) => (o.k === 'wing') === (b === 'ball'))
+const pool = (b) => prizes().filter((o) => (o.k === 'wing') === (b === 'ball') || o.q.rare === 4)
 
 let booth = 'ball'
 
@@ -47,16 +49,25 @@ const have = (k) =>
         : mem.stat[k]
 
 const shopKey = (q) =>
-  (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : rims.includes(q) ? 'r:' : 'h:') + q.id
+  (trails.includes(q)
+    ? 't:'
+    : auras.includes(q)
+      ? 'a:'
+      : rims.includes(q)
+        ? 'r:'
+        : voices.includes(q)
+          ? 's:'
+          : 'h:') + q.id
+
+const pair = (id) => piecesOf(setOf(id)).map((o) => o.q)
 
 const open = (q) => {
   if (q.need[0] === 'set') return owns(q.need[1])
   if (q.need[0] === 'pull') return mem.own.includes(shopKey(q))
+  if (q.need[0] === 'with') return mem.own.includes(q.need[1])
   if (q.need[0] === 'egg') return mem.own.includes(q.id)
   return !q.need.length || !!mem.kept?.includes(q.name) || have(q.need[0]) >= q.need[1]
 }
 
 const pickOf = (k) =>
-  (trying && { wing: trying.q.ball, trail: trying.q.trail }[k]) ||
-  closet[k][1].find((q) => q.id === mem.look[k] && open(q)) ||
-  closet[k][1][0]
+  trying?.q[PIECES[k]] || closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]

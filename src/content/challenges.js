@@ -59,17 +59,17 @@ const DAILY = [
 
 const WEEKLY = [
   (t) => [
-    ['lit', 400 + 120 * t],
-    ['runs', 25],
+    ['lit', 700 + 150 * t],
+    ['runs', 35],
   ],
   (t) => [
-    ['perfs', 60 + 30 * t],
-    ['climb', 5000 + 3000 * t],
-    ['gates', 8 + 4 * t],
+    ['perfs', 150 + 40 * t],
+    ['climb', 15000 + 5000 * t],
+    ['gates', 14 + 5 * t],
   ],
   (t) => [
-    ['fire', 4 + 2 * t],
-    ['loot', 8 + t],
+    ['fire', 8 + 3 * t],
+    ['loot', 12 + 2 * t],
     ['days', 4],
   ],
 ]

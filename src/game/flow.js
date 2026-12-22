@@ -16,12 +16,14 @@ const sameDay = (q) => new Date(q.t).toDateString() === new Date().toDateString(
 
 const die = () => {
   if (state !== 'play') return
+  track('run.end', { score: climbed(), secs: Math.round(G.time), place: G.stage, why: G.cause })
+  speedNote()
   air(0, 300, 0)
   state = 'dead'
   deadAt = clock
   const more = G.second,
-    top = best()
-  fresh = !more && climbed() > top
+    top = twist ? twistBest() : best()
+  fresh = twist ? twistOver(climbed()) && !more : !more && climbed() > top
   const was = Object.values(closet).flatMap(([, l]) => l.filter(open)),
     t = mem.stat,
     gr = graded()
@@ -34,25 +36,27 @@ const die = () => {
   if (!more) {
     if (gr === 'S') t.s++
     mine = { s: climbed(), w: G.first, g: gr, t: Date.now(), d: 0 }
-    mem.runs.push(mine)
+    if (!twist) mem.runs.push(mine)
   }
   mem.runs.sort((a, b) => b.s - a.s)
   mem.runs = mem.runs.filter((q, i) => i < 10 || sameDay(q)).slice(0, 60)
   const from = mem.bank
   haul = more ? { won: 0, did: [], chests: 0 } : settle()
   haul.best = top
-  const usual = !more && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
+  const usual =
+    !more && !twist && mem.recent.length > 2 ? mem.recent.reduce((a, b) => a + b, 0) / mem.recent.length : 0
   haul.up = usual && climbed() > usual ? Math.min(25, 5 + Math.round((climbed() / usual - 1) * 20)) : 0
-  if (!more) mem.recent = [...mem.recent, climbed()].slice(-5)
+  if (!more && !twist) mem.recent = [...mem.recent, climbed()].slice(-5)
   haul.won += haul.up
   haul.gain = earned() + haul.won - (more?.gain || 0)
   mem.bank += haul.gain
   haul.from = from
   haul.to = mem.bank
   haul.need = price()
-  if (fresh) keep(G)
+  if (fresh && !twist) keep(G)
   save()
-  mem.chests += G.chests - (more?.chests || 0)
+  boxes().push(...G.boxes.slice(more?.chests || 0))
+  mem.chests = mem.boxes.length
   save()
   news = [
     ...G.prizes,
@@ -88,10 +92,12 @@ const start = () => {
   document.body.classList.remove('boot')
   const p = G.p,
     g = G.hook
-  leapTo(starts())
+  leapTo(twist ? 0 : starts())
   vary()
+  bend()
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
+  track('run.start', { from: G.stage, twist: twist?.id || 'none' })
   if (trying) trying.used = true
   G.tide = Math.min(G.tide, H * 0.4 + 60)
   dress()
@@ -102,14 +108,22 @@ let shown = []
 const offer = () => {
   const free = (w) =>
       Object.keys(BUILD).filter(
-        (k) => !BUILD[k].wild === !w && G.lv(k) < (w ? 1 : 3) && (BUILD[k].from || 0) <= (mem.far || 0),
+        (k) =>
+          (k !== 'glass' || G.safe > 1) &&
+          !BUILD[k].wild === !w &&
+          G.lv(k) < (w ? 1 : 3) &&
+          (BUILD[k].from || 0) <= (mem.far || 0),
       ),
     l = free(),
-    wild = wilds(G) < 3 ? free(1) : [],
+    wild = wilds(G) < 4 ? free(1) : [],
     rested = wild.filter((k) => !shown.includes(k)),
-    from = rested.length ? rested : wild,
-    o = from.length ? [from[Math.floor(Math.random() * from.length)]] : []
-  if (o[0]) shown = [o[0], ...shown.filter((k) => k !== o[0])].slice(0, 4)
+    from = [...rested, ...rested, ...rested, ...wild],
+    o = []
+  while (o.length < 2 && from.some((k) => !o.includes(k))) {
+    const k = from[Math.floor(Math.random() * from.length)]
+    if (!o.includes(k)) o.push(k)
+  }
+  shown = [...o, ...shown.filter((k) => !o.includes(k))].slice(0, 4)
   while (o.length < 3 && l.length) o.push(l.splice(Math.floor(Math.random() * l.length), 1)[0])
   return o
 }
@@ -119,7 +133,7 @@ const take = (k) => {
   if (k === 'glass') G.safe = 1
 }
 
-const earned = () => (G.lit.length + G.paid) * (1 + G.lv('glass'))
+const earned = () => (G.lit.length + G.paid) * (1 + G.lv('glass')) * (G.twist ? 2 : 1)
 
 const SWAP = 10
 
@@ -127,6 +141,7 @@ const swapCards = () => {
   if (G.lit.length + G.paid < SWAP || G.swapped) return
   G.paid -= SWAP
   G.swapped = true
+  track('card.swap')
   G.hand = offer()
   G.shown = performance.now()
   climb5(3, 3, 0.16)
@@ -135,6 +150,7 @@ const swapCards = () => {
 
 const choose = (k) => {
   if (panel !== 'pick') return
+  track('card.pick', { card: k, score: G.score })
   take(k)
   G.hand = []
   const p = G.p,
@@ -198,6 +214,7 @@ const home = () => leave(homeward)
 const homeward = () => {
   paused = false
   count = 0
+  twist = null
   hide()
   reset()
   greetDay()
@@ -215,7 +232,11 @@ const goBack = () => {
     if (paused) show('pause')
     return true
   }
-  if (panel === 'pause' || state === 'dead') {
+  if (panel === 'pause') {
+    bank()
+    return true
+  }
+  if (state === 'dead') {
     home()
     return true
   }

@@ -6,6 +6,10 @@ The build joins every file in the order of `src/order.json` into one script insi
 | --- | --- |
 | Biomes: heights, colours, dangers, challenges | `content/biomes.js` |
 | Balls, biome balls | `content/balls.js` |
+| Moving scenes on the cards | `menus/demos.js` |
+| Chest designs, odds and contents | `menus/chests.js` |
+| Swing sounds to choose from | `content/voices.js` |
+| Event log and problem report | `core/log.js` |
 | Trails, auras, extras, and what each costs in rarity | `content/looks.js` |
 | Power-ups | `content/powerups.js` |
 | Perks to pick during a run | `content/builds.js` |
@@ -19,11 +23,15 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Being hit, hearts | `run/hits.js` |
 | Special stretches | `run/stretches.js` |
 | Halfway prizes and first-time labels | `run/halfway.js` |
+| Moving spikes | `run/spikes.js` |
+| Daily twist | `game/twist.js` |
 | Danger look and the water in a run | `draw/danger.js` |
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
+| Sharpness and frame times | `app/sharpness.js` |
+| Rivals to pass, their names, scores and rewards | `game/rivals.js` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
-| Sets, tries and purchases | `content/sets.js`, `game/store.js`, `menus/sets.js` |
+| Sets, tries and purchases | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces, prices and rarity of all sets), `game/store.js`, `menus/sets.js` |
 | Ads | `game/ads.js`, `android/app/src/full` |
 | Menu background | `menus/look.js` |
 | Biome challenge progress | `run/quests.js` |

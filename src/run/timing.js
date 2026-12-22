@@ -88,7 +88,7 @@ Object.assign(swing, {
       }
     }
     x.globalAlpha = clamp((0.7 - t) * 4, 0, 1)
-    if (h.g) this.band(h.g, false, true)
+    if (h.g && !this.gate) this.band(h.g, false, true)
     x.globalAlpha = fade
     disc(h.x, h.y + 3, 17 * k, 'rgba(28,32,96,.2)')
     disc(h.x, h.y, 17 * k, '#ffffff')

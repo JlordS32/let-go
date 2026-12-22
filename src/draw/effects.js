@@ -29,9 +29,9 @@ const sprite = (c) => {
     m = [n >> 16, (n >> 8) & 255, n & 255].join()
   for (const [t, a] of [
     [0, 0.95],
-    [0.18, 0.55],
-    [0.45, 0.2],
-    [0.75, 0.05],
+    [0.19, 0.55],
+    [0.5, 0.2],
+    [0.78, 0.05],
     [1, 0],
   ])
     g.addColorStop(t, 'rgba(' + m + ',' + a + ')')
@@ -40,11 +40,13 @@ const sprite = (c) => {
   return (sprites[c] = e)
 }
 
+const TRIM = 0.82
+
 const streak = (c, px, py, w, h, color, a) => {
   if (a <= 0) return
   c.save()
   c.globalAlpha = Math.min(1, a * 0.55)
-  c.drawImage(sprite(color), px - w, py - h, w * 2, h * 2)
+  c.drawImage(sprite(color), px - w * TRIM, py - h * TRIM, w * 2 * TRIM, h * 2 * TRIM)
   c.restore()
 }
 

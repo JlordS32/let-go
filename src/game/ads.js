@@ -9,6 +9,7 @@ const canAd = (kind) => MONEY && !!window.Phone?.hasAd?.(kind)
 const watch = (kind, f) => {
   if (watching || !canAd(kind)) return false
   watching = f
+  track('ad.show', { kind })
   ac?.suspend()
   window.Phone.showAd(kind)
   return true
@@ -16,6 +17,7 @@ const watch = (kind, f) => {
 
 window.adDone = (won) => {
   const f = watching
+  track(won ? 'ad.done' : 'ad.skip')
   watching = null
   mem.ads.last = Date.now()
   save()
@@ -90,6 +92,7 @@ const revive = () => {
   G.tide = G.sea = g.y + H * 0.8
   G.cam = p.y - H * 0.5
   state = 'play'
+  track('run.revive')
   news = []
   G.grab()
   dress()

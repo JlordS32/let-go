@@ -23,6 +23,7 @@ public class MainActivity extends Activity {
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setMediaPlaybackRequiresUserGesture(false);
+        web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         ads = new Ads(this, web);
         if (Build.VERSION.SDK_INT >= 29) web.addJavascriptInterface(new Phone(this, ads), "Phone");
         setContentView(web);

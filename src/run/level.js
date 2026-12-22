@@ -2,11 +2,11 @@ Object.assign(swing, {
   kind(h) {
     const R = (a, b) => a + this.rand() * (b - a)
     if (--this.toGold <= 0) {
-      this.toGold = Math.round(R(30, 60))
+      this.toGold = Math.round(this.twist === 'gold' ? R(2, 5) : R(30, 60))
       return 'gold'
     }
     if (--this.toBoost <= 0) {
-      this.toBoost = Math.round(R(6, 9))
+      this.toBoost = Math.round(this.twist === 'boost' ? R(2, 3) : R(6, 9))
       return 'boost'
     }
     if (--this.toIce <= 0 && h > 60) {
@@ -16,7 +16,7 @@ Object.assign(swing, {
     const u = this.rand()
     const w = worlds[worldAt(h)]
     if (h > 400 && --this.toGift <= 0) {
-      this.toGift = Math.round(R(7, 11) * (1 - this.lv('charm') * 0.13))
+      this.toGift = Math.round(R(7, 11) * (1 - this.lv('charm') * 0.18))
       const known = [...worlds.slice(1, worldAt(h) + 1).map((q) => q.buff)]
       if (this.rand() < 0.01) return 'comet'
       if (!known.length) return 'plain'
@@ -69,6 +69,7 @@ Object.assign(swing, {
     }
   },
   furnish(g, l, h, ob) {
+    this.plant(g, l, h)
     const R = (a, b) => a + this.rand() * (b - a),
       k = this.pegs.at(-3)
     if ((ob.bump && this.rand() < 0.34) || (ob.planet && this.rand() < 0.3)) {
@@ -94,7 +95,7 @@ Object.assign(swing, {
           hitAt: -9,
         })
     }
-    if (ob.drift && g.n % 3 === 0) {
+    if (ob.drift && g.n % 5 === 0) {
       const v = ob.drift === 'jelly' ? 46 : ob.drift === 'ghost' ? 58 : ob.drift === 'drone' ? 88 : 78
       this.things.push({
         x: R(60, 540),
@@ -137,6 +138,7 @@ Object.assign(swing, {
   arrive(st) {
     this.from = this.turn < 1 ? this.from : this.stage
     this.stage = st
+    track('place.arrive', { place: st, score: this.score, secs: Math.round(this.time) })
     this.w = worlds[st]
     this.turn = 0
     this.nextRock = 6.5
@@ -151,8 +153,7 @@ Object.assign(swing, {
     this.torn = { y: -this.w.at * 10, t: 0 }
     const first = (mem.far || 0) < st
     this.paid += 10
-    this.chests++
-    this.chestPop = 1
+    this.crate()
     this.due = 1.2
     this.ask()
     for (const k of obsOf(this.w.ob)) meet('d:' + k)
@@ -185,6 +186,10 @@ Object.assign(swing, {
     const p = this.p,
       ob = this.w.ob
     for (const q of this.things) {
+      if (q.k === 'spike') {
+        this.stalk(q, d)
+        continue
+      }
       const m = dist(q, p),
         big = this.on.giant > 0,
         near = m < q.r + (big ? 46 : 20)
@@ -218,7 +223,7 @@ Object.assign(swing, {
         } else this.bounceOff(q, p)
       }
     }
-    this.things = this.things.filter((q) => !q.dead && q.y < this.tide + 80)
+    this.things = this.things.filter((q) => !q.dead && (q.by ?? q.y) < this.tide + 80)
     if (ob.bolt) {
       this.nextBolt -= d
       if (this.nextBolt <= 0) {

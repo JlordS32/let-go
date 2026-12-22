@@ -660,9 +660,36 @@ const skins = {
     puff('#5f3a50', [-5, -4, 5], [7, 5, 4])
   },
   icicle(q) {
-    soft('#ffffff', 9, -q.r * 0.6, -q.r, q.r * 0.6, -q.r, 0, q.r * 1.7)
-    poly('#a9dcff', -q.r * 0.5, -q.r * 0.9, q.r * 0.5, -q.r * 0.9, 0, q.r * 1.4)
-    poly('#d9f1ff', -q.r * 0.5, -q.r * 0.9, 0, -q.r * 0.9, 0, q.r * 1.4)
+    const r = q.r
+    x.save()
+    x.scale(r / 22, r / 22)
+    x.lineCap = x.lineJoin = 'round'
+    const shape = () => {
+      x.beginPath()
+      x.moveTo(-17, -25)
+      x.lineTo(17, -25)
+      x.lineTo(14, -4)
+      x.lineTo(7, 4)
+      x.lineTo(1, 36)
+      x.lineTo(-6, 10)
+      x.lineTo(-14, 0)
+      x.closePath()
+    }
+    shape()
+    x.strokeStyle = DANGER
+    x.lineWidth = 17
+    x.stroke()
+    x.strokeStyle = PIT
+    x.lineWidth = 7
+    x.stroke()
+    x.fillStyle = '#8fd4ff'
+    x.fill()
+    poly('#d9f3ff', -14, -22, -3, -22, 0, 26, -5, 8, -12, -2)
+    poly('#5fb4f0', 9, -22, 15, -22, 12, -5, 6, 2)
+    ln(9, '#ffffff', -15, -26, 15, -26)
+    disc(-9, -23, 6, '#ffffff')
+    disc(4, -22, 7, '#ffffff')
+    x.restore()
   },
   comet(q) {
     glow(x, 0, 0, 60, '#bff6ff', 0.8)

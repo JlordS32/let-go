@@ -67,6 +67,23 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 - **A playtest with real people** before adding much more.
 - **A new subtitle** for the store, because "Let Go" alone is hard to find.
 
+## Later on 22 December
+
+- **Blue water.** "why is it red it doesn't fit the theme quite well", "back to blue". Spikes and other dangers stay dark red
+- **First card at 500 points.** "nah make the first one at 500"
+- **Water and later places.** "it's catching up too fast in latest level and also it's annoying with wider swings", "It's hard to get past the honey hive". Only the hunting wave ends a run at once, other touches cost a heart
+- **Sets.** "give more set skins also i can't really tell if smething is a set or not"
+- **Sounds.** "a customisable sfx that too". Marimba stays the default
+- **Mythic.** "an extremely rare tier this one needs to be mega ultra look good", "3 new sets for this rarity", "take inspiration from the gods and cosmic", "0.1% to pull them"
+- **More sets.** "5 more sets"
+- **Chests.** "make chest look different based on the rarity"
+- **Mythic card.** "for the mythic card make it rainbow". It uses bands of solid colour, because gradients are out
+- **Rarity outlines.** "start adding outlines based on the rarity", "orange for legendary", "purple epic", "Common no outline"
+- **Bigger sets.** "why is set only set of two, mix them, mythic should be a set of 3 or 4"
+- **Settings and pause.** "settings page UI, let's upgrade that", "pause too"
+- **Cards.** "Gamers hate it when they have to read. the rng abilities should be clear on what abilities it gives without reading the description."
+- **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
+
 ## Tried and dropped
 
 - Lanterns, a moth, woodblock art and the "Lantern Song" subtitle
