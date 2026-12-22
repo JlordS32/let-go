@@ -5,6 +5,7 @@ Newest first. The design document has the full rules. Versions 0.10 to 0.12 were
 ## Publishing, no version
 
 - Google Play files in `store/`, a guide in `docs/publishing.md`, and `npm run bundle` for a signed store build. The game itself is unchanged
+- `npm run itch` makes the file for itch.io, with its page text in `store/itch.md`
 
 ## Next
 

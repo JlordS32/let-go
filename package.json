@@ -13,6 +13,7 @@
     "climb": "node scripts/build.js && node tests/climb.js",
     "android": "node scripts/android.js",
     "bundle": "node scripts/bundle.js",
+    "itch": "node scripts/itch.js",
     "store-art": "node scripts/store-art.js",
     "format": "prettier --write src scripts tests"
   },

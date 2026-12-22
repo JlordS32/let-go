@@ -4,6 +4,8 @@ Checked against Google's help pages on 22 December 2026. Check again if this is 
 
 ## Where it stands
 
+**itch.io comes first** (Jaylou, 22 December 2026). Everything for that page is in `store/itch.md`. Google Play is on hold until players like the game there.
+
 Jaylou wanted to publish by 23 December 2026. They have no developer account yet, and [new personal accounts must run a closed test](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) with at least 12 testers opted in for 14 days in a row. Google's review after that usually takes 7 days or less. So the first release is an internal test, and the public one is mid-January 2027 at the earliest.
 
 ## The order

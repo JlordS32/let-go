@@ -50,24 +50,37 @@ const paint = async () => {
     c.fill()
   }
 
-  const banner = sheet(1024, 500)
-  wave(banner, 432, 11, 62, 90, '#2743d1')
-  wave(banner, 456, 9, 48, 0, '#86e8ff')
-  banner.font = '700 232px Fredoka'
-  const wide = banner.measureText('Let G').width
-  const left = 512 - (wide + 134) / 2
-  for (const [drop, colour] of [
-    [13, '#2743d1'],
-    [0, '#ffffff'],
-  ]) {
-    banner.fillStyle = colour
-    banner.fillText('Let G', left, 322 + drop)
+  const title = (c, mid, base, size) => {
+    const k = size / 232
+    c.font = '700 ' + size + 'px Fredoka'
+    const wide = c.measureText('Let G').width
+    const left = mid - (wide + 134 * k) / 2
+    for (const [drop, colour] of [
+      [13 * k, '#2743d1'],
+      [0, '#ffffff'],
+    ]) {
+      c.fillStyle = colour
+      c.fillText('Let G', left, base + drop)
+    }
+    const ball = left + wide + 70 * k
+    swinger(c, [ball, base - 64 * k], [ball + 76 * k, base - 218 * k], 64 * k, 12 * k)
   }
-  swinger(banner, [left + wide + 70, 258], [left + wide + 146, 104], 64, 12)
+
+  const poster = (w, h, base, size) => {
+    const c = sheet(w, h)
+    wave(c, h - 68, 11, 62, 90, '#2743d1')
+    wave(c, h - 44, 9, 48, 0, '#86e8ff')
+    title(c, w / 2, base, size)
+    return c.canvas.toDataURL('image/jpeg', 0.95)
+  }
 
   const icon = sheet(512, 512)
   swinger(icon, [212, 316], [366, 144], 132, 26)
-  return { banner: banner.canvas.toDataURL('image/jpeg', 0.95), icon: icon.canvas.toDataURL('image/png') }
+  return {
+    banner: poster(1024, 500, 322, 232),
+    cover: poster(1260, 1000, 610, 330),
+    icon: icon.canvas.toDataURL('image/png'),
+  }
 }
 
 const main = async () => {
@@ -75,6 +88,7 @@ const main = async () => {
   const { browser, tab } = await open(412, 915)
   const art = await tab.evaluate(paint)
   save('banner.jpg', art.banner)
+  save('cover.jpg', art.cover)
   save('icon.png', art.icon)
   await browser.close()
 }

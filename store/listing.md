@@ -56,6 +56,6 @@ Three hearts. No refills. Let go.
 | --- | --- |
 | `icon.png` | App icon, 512 x 512 |
 | `banner.jpg` | Feature graphic, 1024 x 500 |
-| `shots/` | Eight phone screenshots, 1080 x 1920, from the store version of 0.17. Upload them in number order |
+| `shots/` | Eight phone screenshots, 1080 x 1920, from the store version of 0.23.2. Upload them in number order |
 
 Run `npm run store-art` to draw the icon and banner again.

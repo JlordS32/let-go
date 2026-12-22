@@ -61,6 +61,7 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 | GitHub | Private repository, no co-author lines | "remove the co-authorship" |
 | Code | Unit tests everywhere, 95% coverage, typed event logs, a speed benchmark, save repair, error recovery, random tapping and long session tests | "make sure that nothing goes wrong" "95% coverage" "make the logs event types" |
 | Folder | Its own project, apart from the Sabivoid channel | "sabivoid is a project for my channel we can't make the game here" |
+| Where to release | itch.io first, to see if people like it. Mobile or Steam only after that | "itch.io is good call" "validate it. if everyone likes it i'll publish it to mobile or steam" |
 
 ## Proposed, not agreed
 
