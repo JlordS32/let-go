@@ -73,6 +73,7 @@ Object.assign(swing, {
     tone(330, 240, 0.16, 'sine', 0.1, 0.09)
     if (g.kind === 'boost') this.dry ??= this.score
     this.hook = g
+    this.perch = 0
     g.hold = 0
     this.charge = 0
     this.glide = 0
@@ -278,8 +279,9 @@ Object.assign(swing, {
   chase(d) {
     const calmed = this.ice > 0 || this.on.drain > 0 || this.comet > 0
     this.idle = calmed ? 0 : this.rest > 0 ? this.idle : this.idle + d
+    this.perch = calmed || !this.hook ? 0 : this.rest > 0 ? this.perch : this.perch + d
     const was = this.hunt,
-      late = this.idle - GRACE
+      late = Math.max(this.perch - GRACE * clamp(this.L / 112, 1, 1.5), this.idle - DRY)
     this.hunt = late > 0 ? Math.min(1, late / 2.2) : Math.max(0, was - d * 4)
     if (this.hunt && !was) {
       this.warn = 1
@@ -371,8 +373,9 @@ Object.assign(swing, {
       this.path.push([Math.round(p.x), Math.round(p.y)])
     let lift = 0
     if (ob.wave || (this.stage && this.comet <= 0)) {
-      this.surge += this.ice > 0 ? 0 : d
-      const every = ob.wave ? lerp(7, 4.2, rush) : lerp(24, 13, clamp(this.score / 12000, 0, 1)),
+      this.surge +=
+        this.ice > 0 || (this.surge < 1 && this.tide - p.y < 260) || this.leg?.k === 'giant' ? 0 : d
+      const every = ob.wave ? lerp(7, 4.2, rush) : lerp(30, 20, clamp(this.score / 20000, 0, 1)),
         w = this.surge - every + 1.5
       if (w > 0 && !this.told) {
         this.told = 1
@@ -385,7 +388,7 @@ Object.assign(swing, {
       if (w > 0.6)
         lift =
           Math.sin(clamp((w - 0.6) / 2.4, 0, 1) * Math.PI) *
-          (ob.wave ? lerp(50, 130, rush) : lerp(110, 200, clamp(this.score / 12000, 0, 1)))
+          (ob.wave ? lerp(50, 130, rush) : lerp(60, 120, clamp(this.score / 20000, 0, 1)))
       if (w > 3) {
         this.surge = 0
         this.told = 0
@@ -661,7 +664,7 @@ Object.assign(swing, {
       buzz([15, 30, 30])
     }
     this.grow()
-    this.pegs = this.pegs.filter((g) => g.y < this.tide + 60 || g === this.hook)
+    this.pegs = this.pegs.filter((g, i, l) => g.y < this.tide + 60 || g === this.hook || i === l.length - 1)
     this.steps++
     this.trail.push({ x: p.x, y: p.y, hot: this.glide > 0 || this.charge > 0.3 || this.comet > 0 })
     if (this.trail.length > 38 + Math.min(8, this.chain) * 4) this.trail.shift()
@@ -685,14 +688,17 @@ Object.assign(swing, {
       tone(220, 880, 0.3, 'sine', 0.25)
       buzz(25)
     }
-    const swept = lift > 12 || (!!this.hook && this.sea < this.hook.y - 10)
+    const swept = this.hunt > 0.6
     if (
       p.y > this.sea + (this.hook ? 10 : 0) &&
       !swept &&
       (this.safe > 1 || (this.lv('surf') && this.surfed !== this.stage))
     ) {
       if (this.lv('surf') && this.surfed !== this.stage) this.surfed = this.stage
-      else this.safe--
+      else {
+        this.safe--
+        track('heart.lost', { left: this.safe, score: this.score })
+      }
       this.beatHp = 1
       this.popped = 1
       this.hook = null

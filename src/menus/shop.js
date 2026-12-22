@@ -39,7 +39,11 @@ const reveal = (got, chest) => {
 
 const pull = (n, free) => {
   const cost = free ? 0 : n > 1 ? TEN : PULL
-  if (mem.bank < cost) return
+  if (mem.bank < cost) {
+    track('shop.short', { bank: mem.bank, cost })
+    return
+  }
+  track('shop.pull', { n, cost })
   wake()
   mem.bank -= cost
   const got = Array.from({ length: n }, () => draw1())
@@ -64,6 +68,7 @@ const unbox = () => {
   wake()
   const got = Array.from({ length: Math.min(10, mem.chests) }, inside)
   mem.chests -= got.length
+  track('chest.open', { n: got.length })
   save()
   dress()
   reveal(got, 1)

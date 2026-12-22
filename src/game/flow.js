@@ -16,6 +16,7 @@ const sameDay = (q) => new Date(q.t).toDateString() === new Date().toDateString(
 
 const die = () => {
   if (state !== 'play') return
+  track('run.end', { score: climbed(), secs: Math.round(G.time), place: G.stage, why: G.cause })
   air(0, 300, 0)
   state = 'dead'
   deadAt = clock
@@ -94,6 +95,7 @@ const start = () => {
   bend()
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
+  track('run.start', { from: G.stage, twist: twist?.id || 'none' })
   if (trying) trying.used = true
   G.tide = Math.min(G.tide, H * 0.4 + 60)
   dress()
@@ -133,6 +135,7 @@ const swapCards = () => {
   if (G.lit.length + G.paid < SWAP || G.swapped) return
   G.paid -= SWAP
   G.swapped = true
+  track('card.swap')
   G.hand = offer()
   G.shown = performance.now()
   climb5(3, 3, 0.16)
@@ -141,6 +144,7 @@ const swapCards = () => {
 
 const choose = (k) => {
   if (panel !== 'pick') return
+  track('card.pick', { card: k, score: G.score })
   take(k)
   G.hand = []
   const p = G.p,

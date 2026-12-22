@@ -191,7 +191,7 @@ const worlds = [
     quest: ['row', 4],
     name: 'Snow Peaks',
     tip: 'Everything slides faster on ice',
-    law: { speed: 1.12 },
+    law: { speed: 1.08 },
     buff: 'focus',
     sky: ['#2f62b8', '#7db4ea'],
     sea: ['#ffffff', '#dff2ff', '#86b9e8', '#ffffff'],

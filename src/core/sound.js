@@ -7,7 +7,9 @@ const wake = () => {
     ac = ac || new AudioContext()
     if (ac.state === 'suspended') ac.resume()
     if ((window.LOOP || tape.p) && !loop1) band()
-  } catch {}
+  } catch (e) {
+    track('sound.fail', { words: String(e.message).slice(0, 80) })
+  }
 }
 
 const tape = () => {
@@ -40,7 +42,9 @@ const band = async () => {
     n.start(0, n.loopStart)
     loop1.from = ac.currentTime
     loop1.on = true
-  } catch {}
+  } catch (e) {
+    track('sound.fail', { words: String(e.message).slice(0, 80) })
+  }
 }
 
 const tone = (f, to, d, type = 'sine', v = 0.15, at = 0) => {

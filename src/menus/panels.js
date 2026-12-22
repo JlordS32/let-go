@@ -17,6 +17,7 @@ const show = (k) => {
   if (k !== 'shop') roll = null
   if (k === 'shop' && !same && !roll) roll = null
   panel = k
+  if (!same) track('menu.open', { menu: k })
   $('veil').className = full
     ? 'full' + (k === 'shop' ? ' vault' : k === 'sets' ? ' rack' : '')
     : k === 'goal' || k === 'gift'

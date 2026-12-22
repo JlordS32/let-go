@@ -2,6 +2,14 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.19.2
+
+- Fairer water: it speeds up about half as fast with height, a wide or long swing gets up to a second and a half more before the water hunts, and winding up no longer makes it rush as much
+- Reaching no new star for 12 seconds also brings the hunting wave, so circling old stars still ends a run
+- Big waves come every 30 seconds after Beach and every 20 seconds higher up, rise less, wait when the water is already close, and cost a heart. Only the hunting wave ends the run at once
+- The ball gets faster more slowly with height, so Honey Hive and the places after it can be passed. Fewer drifting stars there, and Snow Peaks is a little slower
+- A second copy of the save, repair of damaged parts, an event log with "Copy problem report" in Settings, and a way back to the menu when something breaks
+
 ## 0.19.1
 
 - Neon, Plasma, Supernova and Celestial are painted in flat colours, with no gradients. The stand behind a ball has flat rings instead of a soft light

@@ -29,7 +29,7 @@ const swing = {
     this.steps = 0
     this.combo = 0
     this.slop = 0
-    this.idle = 0
+    this.idle = this.perch = 0
     this.hunt = 0
     this.comboTop = 0
     this.runTop = 0

@@ -95,7 +95,7 @@ Object.assign(swing, {
           hitAt: -9,
         })
     }
-    if (ob.drift && g.n % 3 === 0) {
+    if (ob.drift && g.n % 5 === 0) {
       const v = ob.drift === 'jelly' ? 46 : ob.drift === 'ghost' ? 58 : ob.drift === 'drone' ? 88 : 78
       this.things.push({
         x: R(60, 540),
@@ -138,6 +138,7 @@ Object.assign(swing, {
   arrive(st) {
     this.from = this.turn < 1 ? this.from : this.stage
     this.stage = st
+    track('place.arrive', { place: st, score: this.score, secs: Math.round(this.time) })
     this.w = worlds[st]
     this.turn = 0
     this.nextRock = 6.5

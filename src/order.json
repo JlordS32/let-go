@@ -1,5 +1,6 @@
 [
   "core/setup.js",
+  "core/log.js",
   "core/save.js",
   "core/state.js",
   "core/chores.js",

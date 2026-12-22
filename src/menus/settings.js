@@ -83,6 +83,22 @@ Object.assign(views, {
             : ''),
       ),
     )
+    const log = act('Copy problem report', async () => {
+      const words = report()
+      try {
+        await navigator.clipboard.writeText(words)
+        log.textContent = 'Copied'
+      } catch {
+        const t = make('textarea')
+        t.value = words
+        document.body.append(t)
+        t.select()
+        const ok = document.execCommand('copy')
+        t.remove()
+        log.textContent = ok ? 'Copied' : 'Could not copy'
+      }
+    })
+    box.append(log)
     if (!paused) {
       let sure = false
       const z = act('Erase scores and unlocks', () => {

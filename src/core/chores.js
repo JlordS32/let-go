@@ -9,7 +9,9 @@ const tidy = (ms) => {
     let more = false
     try {
       more = f()
-    } catch {}
+    } catch (e) {
+      track('chore.fail', { words: String(e.message).slice(0, 80) })
+    }
     if (!more) chores.splice(chores.indexOf(f), 1)
   }
 }

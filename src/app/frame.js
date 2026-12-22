@@ -601,6 +601,34 @@ const steady = (d) => {
   beats.quick = beats.late = 0
 }
 
+const falls = []
+
+const rescueGame = () => {
+  const now = performance.now()
+  left = 0
+  x = cv.getContext('2d', { alpha: false })
+  x.setTransform(1, 0, 0, 1, 0, 0)
+  x.globalAlpha = 1
+  while (falls.length && now - falls[0] > 4000) falls.shift()
+  falls.push(now)
+  if (falls.length < 3) return
+  falls.length = 0
+  track('recover', { state, panel: panel || 'none' })
+  try {
+    if (state === 'play') die()
+  } catch (e) {
+    trouble(e, 'rescue')
+  }
+  trying = twist = null
+  paused = false
+  count = 0
+  chores.length = 0
+  hide()
+  reset()
+  save()
+  stash()
+}
+
 const loop = (t) => {
   const real = clamp((t - then) / 1000, 0, 0.25),
     d = Math.min(state === 'play' ? 0.066 : 0.25, real)
@@ -609,6 +637,7 @@ const loop = (t) => {
   slowFor = pace > 0.0185 ? slowFor + 1 : 0
   if (slowFor > 24 && res > LOW) {
     res = Math.max(LOW, res - (pace > 0.027 ? 0.5 : 0.25))
+    track('speed.drop', { res, state })
     slowFor = 0
     pace = STEP
   }
@@ -628,8 +657,7 @@ const loop = (t) => {
     steady(d)
   } catch (e) {
     console.error(e)
-    left = 0
-    x.setTransform(1, 0, 0, 1, 0, 0)
-    x.globalAlpha = 1
+    trouble(e, state + (panel ? '/' + panel : ''))
+    rescueGame()
   }
 }

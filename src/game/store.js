@@ -32,6 +32,7 @@ const paidFor = (id) => {
   }
   mem.seen = [...(mem.seen || []), keyOf(wings, q.ball), keyOf(trails, q.trail)]
   trying = null
+  track('set.buy', { id })
   dressIn(q)
   dress()
   return true
@@ -43,6 +44,7 @@ const tryOn = (q) => {
   mem.tried = [...new Set([...mem.tried, q.id])]
   save()
   trying = { q, used: false }
+  track('set.try', { id: q.id })
   hide()
   reset()
   start()

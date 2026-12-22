@@ -1,3 +1,5 @@
+track('app.start', { runs: mem.stat.runs, far: mem.far || 0 })
+
 prep()
 
 fit()
@@ -13,10 +15,15 @@ addEventListener('resize', () => {
 
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) {
+    track('app.hide', { state })
     pause()
     flush()
+    stash()
     ac?.suspend()
-  } else ac?.resume()
+  } else {
+    track('app.show')
+    ac?.resume()
+  }
 })
 
 if (window.Phone) wake()
@@ -26,6 +33,16 @@ document.fonts?.load('600 40px Fredoka')
 document.fonts?.load('700 40px Fredoka')
 
 window.lab = {
+  track,
+  report,
+  diary,
+  EVENTS,
+  repair,
+  loadSave,
+  save,
+  stash,
+  rescueGame,
+  loop,
   takeGift,
   giftReady,
   starts,

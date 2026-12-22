@@ -14,7 +14,7 @@ Object.assign(swing, {
   },
   speed() {
     return (
-      Math.min(900, 500 + this.score * 0.06) *
+      Math.min(820, 500 + this.score * 0.014) *
       (this.on.turbo > 0 ? 1.22 : 1) *
       (1 + this.lv('fast') * 0.16) *
       this.law('speed')
