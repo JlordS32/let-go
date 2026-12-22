@@ -1,9 +1,9 @@
 const SAVE = 'let-go',
   SPARE = 'let-go-2'
 
-const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'half', 'ghost', 'seen'],
+const LISTS = ['runs', 'kept', 'met', 'claimed', 'own', 'recent', 'half', 'ghost', 'seen', 'due'],
   COUNTS = ['bank', 'far', 'swing', 'done', 'chests', 'from', 'menu', 'wound', 'rival'],
-  BAGS = ['set', 'look', 'stat', 'pity', 'pity2', 'streak', 'told', 'gift', 'day', 'week', 'twist']
+  BAGS = ['set', 'look', 'stat', 'pity', 'pity2', 'streak', 'told', 'gift', 'day', 'week', 'twist', 'me']
 
 const isBag = (q) => !!q && typeof q === 'object' && !Array.isArray(q)
 

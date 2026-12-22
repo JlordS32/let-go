@@ -46,6 +46,7 @@
   "run/spikes.js",
   "run/halfway.js",
   "game/rivals.js",
+  "game/league.js",
   "run/flight.js",
   "run/timing.js",
   "run/boosts.js",

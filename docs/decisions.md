@@ -82,6 +82,10 @@ What Jaylou decided, in their words where we have them, and what is only an idea
 - **Cards.** "Gamers hate it when they have to read. the rng abilities should be clear on what abilities it gives without reading the description."
 - **Player rounds stop at 8.5.** "u stop after we reach at least 8.5"
 
+- **World leaderboard.** "for people to compete with each other", "just follow all best security practices"
+- **No login.** Players only pick a name. "Good idea, go for it"
+- **Progress stays in the browser.** "for the player progress, such as stars, cosmetics etc. we can leave that stored in their browser"
+
 ## Tried and dropped
 
 - Lanterns, a moth, woodblock art and the "Lantern Song" subtitle

@@ -90,6 +90,7 @@ const dress = () => {
   $('b-less').disabled = !k
   $('b-more').disabled = k === mem.far
   $('b-shop').classList.toggle('ripe', ready)
+  rankCard()
   $('pic').hidden = !canShare
   $('fresh').hidden = true
   $('dot').hidden = !owing()

@@ -29,6 +29,7 @@ The build joins every file in the order of `src/order.json` into one script insi
 | Rule-changing cards, and those unlocked by biomes | `content/wilds.js`, `content/feats.js` |
 | Sharpness and frame times | `app/sharpness.js` |
 | Rivals to pass, their names, scores and rewards | `game/rivals.js` |
+| World leaderboard: sending runs, names, places | `game/league.js`, page in `menus/scores.js`, database in `server/league.sql` |
 | Starting biome, score climbed, first cards | `game/launch.js` |
 | Daily gifts | `game/daily-gift.js` |
 | Sets | `content/sets.js`, `content/more-sets.js`, `content/fun-sets.js`, `content/mythic.js` (Mythic sets), `content/set-pieces.js` (auras, outlines and extras that belong to sets), `content/all-sets.js` (pieces and rarity of all sets), `game/wardrobe.js` (what is worn), `draw/comet.js` (nitro and comet flames) |

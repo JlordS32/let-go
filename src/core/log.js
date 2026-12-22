@@ -24,6 +24,8 @@ const EVENTS = [
   'speed.raise',
   'speed.run',
   'share.fail',
+  'league.offline',
+  'league.refused',
   'error',
   'recover',
 ]

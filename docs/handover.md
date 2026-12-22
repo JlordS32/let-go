@@ -4,9 +4,9 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 ## Where things stand
 
-- The game is at **0.25**. 21 biomes, 24 rivals, momentum, 19 perk cards, stretches, sets, and a private GitHub repository.
+- The game is at **0.26**. 21 biomes, 24 rivals, momentum, 19 perk cards, stretches, sets, and a private GitHub repository.
 - Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5, 7, 7.5, 7, 7.5, 7.5, 7.5 and 7 out of 10. All said "almost" addictive. Rounds go on until one gives at least 8.5 (Jaylou, 22 December).
-- The game is free. Jaylou shares it on X first, with the browser link, before investing more. Google Play and itch.io wait.
+- The game is free. It is public on itch.io since 22 December. Jaylou shares that link on X before investing more. Google Play waits.
 
 ## Open
 
@@ -19,6 +19,9 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 | What | Where |
 | --- | --- |
+| Play on itch.io, the public link to share | https://jlords32.itch.io/let-go |
+| Edit the itch.io page | https://itch.io/game/edit/5705079 |
+| Leaderboard database | https://supabase.com/dashboard/project/wlkeefewwdowvdtsrqgd |
 | Play in a browser, public | https://claude.ai/artifact/VVhyNe1gDV2bYm9HCt4Tbi |
 | The same game, private test page | https://claude.ai/artifact/8AfophxHikNJ743gGj3sBG |
 | Design document | https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv |
@@ -31,7 +34,7 @@ The Claude pages were made in the Sabivoid project. The game page is public. Upd
 
 ## Good to know
 
-- Scores and progress live only on the device. An online leaderboard would need a server.
+- Stars, looks and other progress live only on the device. Names, scores and the ball worn go to the leaderboard, see [leaderboard.md](leaderboard.md).
 - The app is signed with a test key. Every build must use it, or the phone will refuse to update and Jaylou would have to uninstall and lose progress. The Play Store needs a proper key.
 - A new personal Play Store account must run a test with 12 people for 14 days before release.
 - The music was made with ElevenLabs on Jaylou's subscription. That key is not in this project.

@@ -34,6 +34,9 @@ document.fonts?.load('700 40px Fredoka')
 
 window.lab = {
   track,
+  sign,
+  post,
+  online,
   report,
   diary,
   EVENTS,
@@ -169,5 +172,7 @@ window.lab = {
 stock().mix.forEach((o) => chore(() => capsule(o.q.rare, 0, o)))
 
 tuneUp(pickOf('voice'))
+
+if (online()) post()
 
 requestAnimationFrame(loop)

@@ -22,7 +22,7 @@ $('b-moth').addEventListener('click', () => {
 })
 
 $('b-runs').addEventListener('click', () => {
-  board = 'all'
+  board = online() ? 'world' : 'all'
   show('runs')
 })
 
@@ -82,6 +82,11 @@ $('gift').addEventListener('click', () => {
     if (!pool(booth).some((o) => !open(o.q))) booth = booth === 'ball' ? 'style' : 'ball'
     show('shop')
   }
+})
+
+$('rank').addEventListener('click', () => {
+  board = 'now'
+  show('runs')
 })
 
 $('out').addEventListener('click', home)
@@ -161,6 +166,7 @@ cv.addEventListener('contextmenu', (e) => e.preventDefault())
 
 addEventListener('keydown', (e) => {
   if (e.ctrlKey || e.metaKey || e.altKey) return
+  if (e.target.tagName === 'INPUT' && e.code !== 'Escape') return
   if (e.code === 'KeyM') {
     mem.mute = !mem.mute
     save()

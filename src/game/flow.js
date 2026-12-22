@@ -62,6 +62,7 @@ const die = () => {
   Object.assign(song, { i: 0, wait: 0, hit: -9, done: false })
   shake = 22
   buzz(90)
+  if (!twist) rankRun(climbed())
   tone(300, 45, 0.45, 'sawtooth', 0.14)
 }
 
@@ -92,6 +93,7 @@ const start = () => {
   bend()
   G.sense = (p.x - g.x) * p.vy - (p.y - g.y) * p.vx >= 0 ? 1 : -1
   state = 'play'
+  enter()
   track('run.start', { from: G.stage, twist: twist?.id || 'none' })
   G.tide = Math.min(G.tide, H * 0.4 + 60)
   dress()

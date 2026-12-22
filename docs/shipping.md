@@ -18,6 +18,7 @@ The app's internal number is worked out from `package.json` (0.14.0 becomes 1400
 - `tests/check.js` checks rewards, the shop's guarantees, hearts, menus, perk picking and old saves.
 - `tests/return.js` checks starting biomes, the menu background, the best score and daily gifts. `tests/cards.js` checks the perk cards, stretches, momentum, halfway prizes and the 3 second rule. `tests/twist.js` checks spikes, the comeback star and the daily twists.
 - `tests/safety.js` checks the event log, save repair and recovery. `tests/sets.js` checks sets, Mythic odds, chests, swing sounds and the free splashes.
+- `tests/league.js` checks the leaderboard page against a pretend server. No test ever sends a score to the real one.
 - `tests/spam.js` and `tests/idle.js` make sure that tapping without timing and circling one star get nowhere.
 - `tests/bots.js` plays many runs with three skill levels. Use `npm run bots -- 60` for a longer sample.
 - `tests/climb.js` uses a bot that cannot die and times each biome.

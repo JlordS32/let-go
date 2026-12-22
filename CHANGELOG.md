@@ -2,6 +2,14 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.26
+
+- World leaderboard in the browser game: the top 30 of all time and of today, with your own place below them
+- Pick a name once to join. No login, and no two players share a name
+- The game over page shows your place today
+- A score waits on the device if the internet drops at the end of a run
+- The Android build stays offline and does not show it
+
 ## 0.25
 
 - The game is free, and everything in it is earned by playing
