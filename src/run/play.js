@@ -663,10 +663,13 @@ Object.assign(swing, {
     if (this.ice <= 0 && gap < 30 && Math.random() < 0.2) burst(p.x, this.sea, 1, '#d9f6ff', 300, 8)
     if (gap > 120 && this.close) {
       this.close = 0
-      this.nears++
-      this.paid += 3
-      this.orb(p.x, p.y, 3, '#ffd21f')
-      this.say('Saved!', true, '#8fe6ff')
+      if (this.lit.length > this.savedAt) {
+        this.savedAt = this.lit.length
+        this.nears++
+        this.paid += 3
+        this.orb(p.x, p.y, 3, '#ffd21f')
+        this.say('Saved!', true, '#8fe6ff')
+      }
       if (!this.hook) {
         p.vy *= 1.12
       }

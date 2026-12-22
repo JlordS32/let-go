@@ -226,12 +226,18 @@ const scene = () => {
   }
   if (state === 'play' && mem.stat.runs < 3 && G.lit.length < 5 && G.comet <= 0) {
     const go = G.hook && G.plan && G.time >= G.plan.t - 0.1,
-      down = G.held && !go,
+      down = !!G.hook && !go,
       y = H * 0.8,
       p = (clock * 1.6) % 1
-    if (G.lit.length < 3 && mem.stat.runs < 2) {
+    if (G.lit.length < 3 && mem.stat.runs < 2 && (G.p.y - G.cam < y - 40 || go)) {
       box(go ? '#ffdf3d' : '#1c2060', 160, y + 74, 280, 60, 30)
-      text(go ? 'Let go!' : down ? 'Keep holding' : 'Press and hold', 300, y + 105, 32, go ? INK : '#ffffff')
+      text(
+        go ? 'Let go!' : G.hook ? 'Keep holding' : 'Hold to grab a star',
+        300,
+        y + 105,
+        32,
+        go ? INK : '#ffffff',
+      )
     }
     x.save()
     x.translate(300, y)

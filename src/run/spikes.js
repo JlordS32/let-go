@@ -59,7 +59,7 @@ Object.assign(swing, {
       return
     }
     this.planted = at
-    this.toSpike = Math.round((wild ? 2 : lerp(6, 4, rushOf(h))) + this.rand() * 3)
+    this.toSpike = Math.round((wild ? 2 : lerp(5, 3, clamp(h / 12000, 0, 1))) + this.rand() * 3)
     for (let i = 0; i < SPIKES[s].n; i++) {
       const q = { k: 'spike', s, i, mx, by: y, r: SPIKES[s].r, n: g.n, t: 0, hitAt: -9 }
       ;[q.x, q.y] = spot2(q, 0)

@@ -1,7 +1,7 @@
 const LOOT = [
-  { look: 0.1, least: 0, low: 30, more: 4 },
-  { look: 0.28, least: 0, low: 80, more: 5 },
-  { look: 0.6, least: 1, low: 180, more: 8 },
+  { look: 0.35, least: 0, low: 20, more: 3 },
+  { look: 0.6, least: 0, low: 50, more: 4 },
+  { look: 0.9, least: 1, low: 120, more: 6 },
   { look: 1, least: 2 },
   { look: 1, least: 4 },
 ]
