@@ -2,6 +2,15 @@
 
 Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
 
+## 0.19
+
+- Places change how the swing feels: wide vines in Jungle, springy sides in Candy Land, floating in Coral Reef, quick wind-up in Honey Hive, faster swings on Snow Peaks, short ropes in Crystal Cave, heavy air in Volcano, light air in Cloud Kingdom and on The Moon
+- A big wave every 24 seconds after Beach, with a warning, and every 13 seconds higher up
+- A full swing always throws the ball up and is never rated Late
+- Fewer, bigger cards: every hand has two rule changers and one perk, up to four rule changers in a run, and no card at the halfway point any more. Sharp eye is part of Magic hands, Low tide of Light body and Long burn of Lucky charm
+- Daily twists name their own best score. Card storm starts at 400 points
+- Cleaner screen: things fade out below the counters, one gold mark at a time, a softer nitro flash and no floating Best run label
+
 ## 0.18
 
 - Moving spikes from Jungle on, a new kind for each of the first four places: one that paces, a pair that closes like jaws, a turning wheel and one that lunges up and down. They hit only in flight and break the combo. The gold never points into one

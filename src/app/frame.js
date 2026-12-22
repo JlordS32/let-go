@@ -133,7 +133,7 @@ const scene = () => {
     const c = G.cine,
       a = c.t - c.wind,
       t = v.oy / v.k,
-      f = Math.max(0, 1 - a / (c.big ? 0.55 : 0.28)) * (calm ? 0.12 : c.big ? 0.92 : 0.45)
+      f = Math.max(0, 1 - a / (c.big ? 0.55 : 0.28)) * (calm ? 0.12 : c.big ? 0.8 : 0.22)
     if (G.comet > 0) {
       const g = x.createRadialGradient(300, H / 2, H * 0.3, 300, H / 2, H * 0.68)
       g.addColorStop(0, c.big ? 'rgba(95,200,255,0)' : 'rgba(255,190,60,0)')

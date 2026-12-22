@@ -12,7 +12,7 @@ const WET = (g) =>
   g.on.drain > 0 || g.rest > 0 || g.learning()
     ? 0
     : (22 + Math.min(g.score, 5000) * 0.0072 + clamp(g.score - 5000, 0, 55000) * 0.0046) *
-        (1 - g.lv('low') * 0.12) *
+        (1 - g.lv('light') * 0.12) *
         (1 + g.lv('gold') * 0.12) *
         (1 + wilds(g) * 0.1) *
         (1 + g.charge * (g.hook?.kind === 'boost' ? 0 : 0.45)) *

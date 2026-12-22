@@ -107,11 +107,15 @@ const offer = () => {
         (k) => !BUILD[k].wild === !w && G.lv(k) < (w ? 1 : 3) && (BUILD[k].from || 0) <= (mem.far || 0),
       ),
     l = free(),
-    wild = wilds(G) < 3 ? free(1) : [],
+    wild = wilds(G) < 4 ? free(1) : [],
     rested = wild.filter((k) => !shown.includes(k)),
-    from = rested.length ? rested : wild,
-    o = from.length ? [from[Math.floor(Math.random() * from.length)]] : []
-  if (o[0]) shown = [o[0], ...shown.filter((k) => k !== o[0])].slice(0, 4)
+    from = [...rested, ...rested, ...rested, ...wild],
+    o = []
+  while (o.length < 2 && from.some((k) => !o.includes(k))) {
+    const k = from[Math.floor(Math.random() * from.length)]
+    if (!o.includes(k)) o.push(k)
+  }
+  shown = [...o, ...shown.filter((k) => !o.includes(k))].slice(0, 4)
   while (o.length < 3 && l.length) o.push(l.splice(Math.floor(Math.random() * l.length), 1)[0])
   return o
 }

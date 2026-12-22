@@ -275,7 +275,7 @@ Object.assign(swing, {
       if (q.y < this.cam - 60 || q.y > this.cam + H + 60) continue
       const z = this.time - q.hitAt
       x.save()
-      x.globalAlpha = clamp((q.y - this.cam - 105) / 90, 0.1, 1)
+      x.globalAlpha = clamp((q.y - this.cam - 150) / 80, 0, 1)
       if (q.k === 'spike') this.rail(q)
       x.translate(q.x, q.y)
       if (q.k === 'drift') barb(q.r)
@@ -536,7 +536,6 @@ Object.assign(swing, {
       x.globalAlpha = 0.3
       body({ x: gx, y: gy, vx: 0, vy: 0 }, 19, '#cfd8ff', this.ink, gn[0] - gh[0], gn[1] - gh[1])
       x.globalAlpha = 1
-      if (gy < this.cam + 10) text('Best run', clamp(gx, 60, 540), this.cam + 235, 16, '#ffffff88')
     }
     glow(
       x,

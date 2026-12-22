@@ -26,8 +26,8 @@ const BUILD = {
     },
   },
   hands: {
-    name: 'Magnet hands',
-    tip: 'Grab stars from further away',
+    name: 'Magic hands',
+    tip: 'Longer reach and a wider gold mark',
     c: '#ff5d7a',
     draw() {
       x.scale(1.7, 1.7)
@@ -51,24 +51,9 @@ const BUILD = {
       x.restore()
     },
   },
-  eye: {
-    name: 'Sharp eye',
-    tip: 'A wider gold mark',
-    c: '#a46bff',
-    draw() {
-      x.fillStyle = '#ffffff'
-      x.beginPath()
-      x.moveTo(-30, 0)
-      x.quadraticCurveTo(0, -32, 30, 0)
-      x.quadraticCurveTo(0, 32, -30, 0)
-      x.fill()
-      disc(0, 0, 11, '#a46bff')
-      disc(0, 0, 5, '#ffffff')
-    },
-  },
   light: {
     name: 'Light body',
-    tip: 'You fall more slowly',
+    tip: 'You and the water both move slower',
     c: '#2fc9a2',
     draw() {
       x.save()
@@ -79,35 +64,9 @@ const BUILD = {
       x.restore()
     },
   },
-  burn: {
-    name: 'Long burn',
-    tip: 'Your boosts last longer',
-    c: '#ff5a3c',
-    draw() {
-      x.fillStyle = '#ffffff'
-      x.beginPath()
-      x.moveTo(0, -31)
-      x.bezierCurveTo(6, -14, 23, -8, 21, 11)
-      x.bezierCurveTo(19, 29, -19, 29, -21, 11)
-      x.bezierCurveTo(-22, 0, -12, -4, -11, -14)
-      x.bezierCurveTo(-4, -10, -2, -18, 0, -31)
-      x.fill()
-      disc(0, 14, 8, '#ff5a3c')
-    },
-  },
-  low: {
-    name: 'Low tide',
-    tip: 'The water rises more slowly',
-    c: '#3d8bff',
-    draw() {
-      for (const v of [-20, -6]) ln(6, '#ffffff', -24, v, -12, v - 6, 0, v, 12, v - 6, 24, v)
-      ln(7, '#ffffff', 0, 6, 0, 26)
-      ln(7, '#ffffff', -10, 17, 0, 27, 10, 17)
-    },
-  },
   charm: {
     name: 'Lucky charm',
-    tip: 'Power-ups show up more often',
+    tip: 'More power-ups, and boosts last longer',
     c: '#35b45c',
     draw() {
       for (let i = 0; i < 4; i++) {

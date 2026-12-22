@@ -168,7 +168,7 @@ const swing = {
     const a = this.aim
     if (a && this.time < this.aimEnd) return dist(a, this.p) < 165 ? a : null
     const reach =
-      (this.on.magnet > 0 ? 400 : 250 - Math.max(0, this.slop - EASE) * GRIP) + this.lv('hands') * 55
+      (this.on.magnet > 0 ? 400 : 250 - Math.max(0, this.slop - EASE) * GRIP) + this.lv('hands') * 60
     let b = null,
       m = 1200
     for (const g of this.pegs) {

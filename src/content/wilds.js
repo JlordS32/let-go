@@ -46,7 +46,15 @@ Object.assign(BUILD, {
     c: '#7a3cff',
     wild: 1,
     draw() {
-      BUILD.burn.draw()
+      x.fillStyle = '#ffffff'
+      x.beginPath()
+      x.moveTo(0, -31)
+      x.bezierCurveTo(6, -14, 23, -8, 21, 11)
+      x.bezierCurveTo(19, 29, -19, 29, -21, 11)
+      x.bezierCurveTo(-22, 0, -12, -4, -11, -14)
+      x.bezierCurveTo(-4, -10, -2, -18, 0, -31)
+      x.fill()
+      disc(0, 14, 8, '#7a3cff')
       ln(4, '#7a3cff', -12, 2, -5, 5)
       ln(4, '#7a3cff', 12, 2, 5, 5)
     },

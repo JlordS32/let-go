@@ -16,7 +16,7 @@ Object.assign(swing, {
     const u = this.rand()
     const w = worlds[worldAt(h)]
     if (h > 400 && --this.toGift <= 0) {
-      this.toGift = Math.round(R(7, 11) * (1 - this.lv('charm') * 0.13))
+      this.toGift = Math.round(R(7, 11) * (1 - this.lv('charm') * 0.18))
       const known = [...worlds.slice(1, worldAt(h) + 1).map((q) => q.buff)]
       if (this.rand() < 0.01) return 'comet'
       if (!known.length) return 'plain'

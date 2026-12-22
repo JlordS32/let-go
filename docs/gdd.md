@@ -1,8 +1,8 @@
 # Let Go: game design document
 
-A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.18, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
+A copy of the [design document](https://claude.ai/artifact/BoC8K4Ve7HD3zPCp8aJRkv) at version 0.19, taken on 22 December 2026. The linked page is the source of truth. Refresh this copy with every version.
 
-Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.18 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
+Let Go is a one-thumb climbing game with rhythm timing. Hold to swing around a star, let go as you cross the gold mark, and stay above the rising water. This document describes version 0.19 and is the source of truth. If the game and this page disagree, one of them is a bug. Version 1.0 is the one Jaylou is happy with and that gets published.
 
 ## Rules every change must pass
 
@@ -145,18 +145,16 @@ Shortly after each new biome the game pauses with three cards, and the player pi
 | Perk | Each level |
 | --- | --- |
 | Long rope | Reaches stars further away |
-| Magnet hands | Grabs from further away |
+| Quick swing | Spins 20% faster |
+| Magic hands | Grabs from further away, and the gold mark is 20% wider |
 | Gold digger | More water coins, but the water rises 12% faster |
-| Sharp eye | Gold mark 20% wider |
-| Light body | 9% less gravity |
-| Long burn | Boosts last 15% longer |
-| Low tide | Water rises 12% slower |
-| Lucky charm | 13% more power-ups |
+| Light body | 12% less gravity, and the water rises 12% slower |
+| Lucky charm | 18% more power-ups, and boosts last 20% longer |
 | Rich swings | 1 more star for each Perfect |
 
 ### Rule-changing cards
 
-One of the three cards in a hand can change the rules, up to three in a run. Each one makes the water 10% faster. Six are open from the start: Bouncy walls, Second jump, Glass heart, Speed demon, Revenge and Chain spark. Six more open by reaching biomes 1 to 6: Wild sky, Slow hands, Star sweeper, Echo, Surfer and Snowball. The first card comes 500 points into a run, after the first run ever. After that there is one at each new place, and one at the halfway point of every place after Beach. Once a pick, 10 stars from the run swap the hand for three new cards.
+Two of the three cards in a hand change the rules, up to four in a run. Each one makes the water 10% faster. Six are open from the start: Bouncy walls, Second jump, Glass heart, Speed demon, Revenge and Chain spark. Six more open by reaching biomes 1 to 6: Wild sky, Slow hands, Star sweeper, Echo, Surfer and Snowball. The first card comes 500 points into a run, after the first run ever. After that there is one at each new place. Once a pick, 10 stars from the run swap the hand for three new cards.
 
 **Quick swing** is a normal perk. Each level spins the ball 20% faster and shows the gold mark sooner, with a slightly wider window to match.
 
@@ -205,6 +203,30 @@ After a lost heart, the next plain star above becomes a boost star. Escaping the
 ### Daily twist
 
 The menu offers one special run each day, with double stars. It starts from Beach and has its own best score for the day, so it never touches the main best list. The seven are Moon day (slow falling), Strange stars (special stretches all the way), Spike day, Fast day, Boost day, Card storm (a card every 400 points) and Gold rush.
+
+### How places feel
+
+Some places change the swing itself, so the player has to relearn it.
+
+| Place | Change |
+| --- | --- |
+| Jungle | 30% wider swings |
+| Candy Land | The sides of the screen throw the ball up |
+| Coral Reef | Half the gravity, slightly slower |
+| Honey Hive | A full swing winds up almost twice as fast |
+| Snow Peaks | Everything 12% faster |
+| Crystal Cave | 22% shorter swings |
+| Volcano | 20% more gravity, slightly faster |
+| Cloud Kingdom | 35% less gravity |
+| The Moon | 55% less gravity |
+
+### Big waves
+
+After Beach, a big wave rises every 24 seconds, and every 13 seconds from about 12,000 points. A flash, a sound and a buzz come first. A player who keeps climbing stays clear of it.
+
+### A full swing always pays
+
+Letting go with a full ring always throws the ball up, and it is never rated Late. Letting go on the gold still flies best.
 
 ## Biomes
 
@@ -445,7 +467,9 @@ A daily gift runs for 7 days: 60 stars, a chest, 120 stars, 2 chests, 200 stars,
 | 0.2 | Boost, crumbling and drifting stars, Perfect release, combo, star melody and close calls |
 | 0.1 | First playable: swing, fly, rising water and best line |
 
-**0.18:** moving spikes for each place, a boost star after a fall, a reward for last-second saves, a card at every halfway point and a daily twist.
+**0.19:** places that change how the swing feels, regular big waves, a full swing that always pays, fewer and bigger cards, and a cleaner screen.
+
+**0.18:** moving spikes for each place, a boost star after a fall, a reward for last-second saves and a daily twist.
 
 **0.17.2:** blue water, and the first card at 500 points.
 

@@ -124,10 +124,12 @@ const print = (c, h, upto, pulse, stamp, thud) => {
   const note = G.second
       ? 'Extra chance'
       : fresh
-        ? 'New best!'
+        ? twist
+          ? twist.name + ' best!'
+          : 'New best!'
         : climbed() > b * 0.7
           ? b - climbed() + ' below your best'
-          : 'Best ' + b,
+          : (twist ? 'Best today ' : 'Best ') + b,
     gain = coins(earned() * (haul.twice ? 2 : 1))
   c.font = face(27)
   const spare = 500 - c.measureText(gain).width

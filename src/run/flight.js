@@ -1,16 +1,23 @@
 Object.assign(swing, {
+  law(k, plain = 1) {
+    return this.w?.law?.[k] ?? plain
+  },
   pull() {
     return (
       560 *
       (this.speed() / 510) ** 2 *
       (this.on.feather > 0 ? 0.6 : 1) *
       (this.twist === 'moon' ? 0.6 : 1) *
-      (1 - this.lv('light') * 0.09)
+      (1 - this.lv('light') * 0.12) *
+      this.law('pull')
     )
   },
   speed() {
     return (
-      Math.min(900, 500 + this.score * 0.06) * (this.on.turbo > 0 ? 1.22 : 1) * (1 + this.lv('fast') * 0.16)
+      Math.min(900, 500 + this.score * 0.06) *
+      (this.on.turbo > 0 ? 1.22 : 1) *
+      (1 + this.lv('fast') * 0.16) *
+      this.law('speed')
     )
   },
   launch(
@@ -22,7 +29,7 @@ Object.assign(swing, {
   },
   wound(g, charge, hold, d) {
     if (g.kind === 'boost') return Math.min(1, charge + d / 1.05)
-    const k = 1 + this.lv('quick') * 0.2
+    const k = (1 + this.lv('quick') * 0.2) * this.law('wind')
     return hold > 0.65 / k && !(g.ride > 0) ? Math.min(1, charge + (d * k) / 1.6) : charge
   },
   orbit(p, g, hold, charge, d) {
@@ -149,7 +156,7 @@ Object.assign(swing, {
   tight() {
     return (
       lerp(0.055, 0.042, rushOf(this.score)) *
-      (1 + this.lv('eye') * 0.2 + this.lv('quick') * 0.18) *
+      (1 + this.lv('hands') * 0.2 + this.lv('quick') * 0.18) *
       (this.learning() ? 1.7 : 1) *
       (this.on.focus > 0 ? 1.7 : 1)
     )

@@ -41,7 +41,6 @@ Object.assign(swing, {
       this.say('Halfway, +10 stars', true, '#ffdf3d')
     }
     this.rays = Math.max(this.rays, 0.8)
-    if (this.stage) this.due = 1
     climb5(4, 5, 0.2)
     buzz([20, 30, 50])
   },

@@ -193,7 +193,7 @@ const INDEX = {
       }))),
   },
   risk: {
-    name: 'Dangers',
+    name: 'Obstacles',
     list: () =>
       (pages.risk ??= OBS.map(([id, name, tip, f]) => {
         const i = worlds.findIndex((w) => obsOf(w.ob).includes(id))

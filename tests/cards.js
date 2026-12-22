@@ -16,8 +16,8 @@ const main = async () => {
     }
     begin()
     const hands = Array.from({ length: 60 }, () => lab.offer())
-    r['every hand holds one rule changer'] = hands.every(
-      (h) => h.filter((k) => lab.BUILD[k].wild).length === 1,
+    r['every hand holds two rule changers'] = hands.every(
+      (h) => h.filter((k) => lab.BUILD[k].wild).length === 2,
     )
     r['a hand has no repeats'] = hands.every((h) => new Set(h).size === 3)
     g.build = Object.fromEntries(Object.keys(lab.BUILD).map((k) => [k, lab.BUILD[k].wild ? 1 : 3]))
