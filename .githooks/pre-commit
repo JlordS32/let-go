@@ -1,0 +1,7 @@
+#!/bin/sh
+if git diff --cached --name-only --diff-filter=D | grep -q '^android/debug.keystore$'; then
+  echo "pre-commit: android/debug.keystore must stay, or the app can no longer update on the phone" >&2
+  exit 1
+fi
+command -v node >/dev/null 2>&1 || exit 0
+node tests/rules.js

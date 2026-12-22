@@ -1,0 +1,51 @@
+const closet = {
+  wing: ['Balls', wings],
+  trail: ['Trails', trails],
+  aura: ['Auras', auras],
+  hat: ['Extras', hats],
+}
+
+const asks = {
+  best: (n) => 'Reach a height of ' + n,
+  lanterns: (n) => 'Grab ' + n + ' stars in total',
+  perfects: (n) => 'Get ' + n + ' Perfects in total',
+  blazes: (n) => 'Set off nitro ' + n + ' times',
+  runs: (n) => 'Play ' + n + ' runs',
+  days: (n) => 'Finish a daily challenge on ' + n + ' days',
+  s: () => 'Earn an S for timing',
+  streak: (n) => 'Finish a daily challenge ' + n + ' days in a row',
+  egg: () => 'Win it in the shop',
+  pull: () => 'Win it in the shop',
+  world: (n) => 'Reach ' + worlds[n].name + ' at ' + worlds[n].at,
+}
+
+const pool = (b) => prizes().filter((o) => (o.k === 'wing') === (b === 'ball'))
+
+let booth = 'ball'
+
+const prizes = () =>
+    Object.entries(closet).flatMap(([k, [, l]]) =>
+      l.filter((q) => q.need[0] === 'egg' || q.need[0] === 'pull').map((q) => ({ k, q })),
+    ),
+  eggs = () => prizes().filter((o) => !open(o.q)),
+  price = () => PULL
+
+const have = (k) =>
+  k === 'world'
+    ? mem.far || 0
+    : k === 'streak'
+      ? mem.streak.best
+      : k === 'best'
+        ? Math.max(mem.swing || 0, ...mem.runs.map((q) => q.s))
+        : mem.stat[k]
+
+const shopKey = (q) => (trails.includes(q) ? 't:' : auras.includes(q) ? 'a:' : 'h:') + q.id
+
+const open = (q) =>
+  q.need[0] === 'pull'
+    ? mem.own.includes(shopKey(q))
+    : mem.kept?.includes(q.name) || q.need[0] === 'egg'
+      ? mem.own.includes(q.id)
+      : !q.need.length || have(q.need[0]) >= q.need[1]
+
+const pickOf = (k) => closet[k][1].find((q) => q.id === mem.look[k] && open(q)) || closet[k][1][0]

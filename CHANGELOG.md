@@ -1,0 +1,72 @@
+# Changelog
+
+Newest first. The design document has the full rules. Versions 0.10 to 0.12 were first called 1.0 to 1.2. All of them were made on 22 December 2026.
+
+## 0.14
+
+- Two shop machines (balls, and trails, auras and extras) with a large result card
+- Three daily and three weekly challenges at the side of home, always on
+- Streak levels, water coins, near misses, mystery chests
+- Builds: pick one of three perks after each new biome
+- Source split into files with this project folder. It plays exactly like the single-file version
+
+## 0.13.1
+
+- Fixes for possible freezing: smaller canvas on big screens, faster drop in quality, errors no longer stop the game
+- Trails no longer have a cut-off front
+
+## 0.13
+
+- Darker play screen, outlined ball, clear danger and power-up shapes
+- Water far more visible and pressing, no heart refills
+- Dramatic nitro and comet scenes, comet star at 1%
+- About 30 minutes to the last biome
+
+## 0.12
+
+- Nearly all text removed from play. Pictures and motion instead
+
+## 0.11
+
+- Biomes as milestones with gates and challenges, three hearts, combo and Perfect streak
+- Character page, auras, rarity, capsule shop, Index
+
+## 0.10
+
+- 21 biomes, new dangers, ten power-ups, nitro, hidden comet mode, 20 biome balls
+
+## 0.9
+
+- Stars as currency, 40 balls, goals, streaks, slime ball, fairer difficulty
+
+## 0.8
+
+- New simple look, logo, icon and menus. Music loop. The Japanese style is gone
+
+## 0.7
+
+- Decluttered play screen
+
+## 0.6
+
+- Home menu, looks, scores, settings, pause, new game over
+
+## 0.5
+
+- Rated swings, song and picture of each run
+
+## 0.4
+
+- Elastic rope, weighted swing, ribbon trail
+
+## 0.3
+
+- Stages, comet mode, golden and freeze stars, ghost
+
+## 0.2
+
+- Boost star, crumbling stars, combo, star melody
+
+## 0.1
+
+- First playable

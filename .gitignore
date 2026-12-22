@@ -1,0 +1,11 @@
+node_modules/
+dist/
+releases/
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/
+android/local.properties
+.env
+*.local.json
+art/shots/

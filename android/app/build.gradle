@@ -1,0 +1,36 @@
+import groovy.json.JsonSlurper
+
+plugins { id 'com.android.application' }
+
+def game = new JsonSlurper().parse(file('../../package.json')).version
+def (major, minor, patch) = game.tokenize('.')*.toInteger()
+
+android {
+    namespace 'com.jaylou.letgo'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.jaylou.letgo'
+        minSdk 26
+        targetSdk 36
+        versionCode major * 10000 + minor * 100 + patch
+        versionName game
+    }
+    signingConfigs {
+        debug {
+            storeFile file('../debug.keystore')
+            storePassword 'android'
+            keyAlias 'androiddebugkey'
+            keyPassword 'android'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+tasks.register('copyGame', Sync) {
+    from '../../dist'
+    into 'src/main/assets'
+}
+preBuild.dependsOn copyGame
