@@ -6,7 +6,9 @@ Written 22 December 2026, when Let Go moved out of the Sabivoid project. Keep th
 
 - The game is at **0.26**. 21 biomes, 24 rivals, momentum, 19 perk cards, stretches, sets, and a private GitHub repository.
 - Cold players (fresh agents who know nothing about the game) scored it 6, 6.5, 6.5, 7, 7.5, 7, 7.5, 7, 7.5, 7.5, 7.5 and 7 out of 10. All said "almost" addictive. Rounds go on until one gives at least 8.5 (Jaylou, 22 December).
-- The game is free. It is public on itch.io since 22 December. Jaylou shares that link on X before investing more. Google Play waits.
+- The game is free. It is public on itch.io since 22 December, and Jaylou's post on X went up the same day: https://x.com/JlordS32/status/2135327503439044721
+- **Work is closed.** Jaylou, 22 December: "ok great done, we can close this project for good". Everything under Open is optional and only matters if Jaylou comes back to the game.
+- The leaderboard database pauses after about a week in which nobody plays. The game keeps working without it. Restore it from the leaderboard link below.
 
 ## Open
 
