@@ -5,6 +5,7 @@ Newest first. The design document has the full rules. Versions 0.10 to 0.12 were
 ## Not in a version
 
 - The source is open: MIT licence, credits for the font and music, a new README and a contributing guide
+- The README has more pictures: the game in motion, every named biome, the power-ups and the dangers
 - Leaderboard limits count the address Cloudflare reports, so they cannot be dodged with a made-up header
 
 ## 0.26
